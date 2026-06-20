@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luwiko | Masuk atau Daftar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coklat-tua: #4b2c20;
+      --coklat-mid: #7f5131;
+      --orange: #ff9f5a;
+      --hijau: #9bcf8b;
+      --cream: #f2e6d4;
+      --abu: #fff8f0;
+      --text: #31201a;
+      --muted: #75534b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(160deg, #3e251e 0%, #7f5131 55%, #c8895a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.2rem;
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 0.3rem;
+      margin-bottom: 2rem; text-decoration: none;
+    }
+
+    .brand img {
+      width: 86px; height: 86px;
+      border-radius: 18px;
+      background: #f7f2ec;
+      padding: 3px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+
+    .brand-text {
+      color: #fff; font-size: 1.6rem;
+      font-weight: 700; letter-spacing: 0.06em;
+    }
+
+    .login-card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 2.4rem 2rem;
+      width: 100%; max-width: 440px;
+      box-shadow: 0 30px 70px rgba(62,37,30,0.35);
+    }
+
+    /* â”€â”€ Tabs â”€â”€ */
+    .auth-tabs {
+      display: flex; gap: 0;
+      border-bottom: 2px solid rgba(75,44,32,0.1);
+      margin-bottom: 1.8rem;
+    }
+
+    .auth-tab {
+      flex: 1; padding: 0.75rem 1rem;
+      border: none; background: none;
+      font-weight: 700; font-size: 1rem;
+      cursor: pointer; color: var(--muted);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: color 0.2s, border-color 0.2s;
+      font-family: inherit;
+    }
+
+    .auth-tab.active {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    /* â”€â”€ Forms â”€â”€ */
+    .form-group { display: grid; gap: 0.4rem; margin-bottom: 1.1rem; }
+
+    .form-group label {
+      font-weight: 700; font-size: 0.88rem; color: var(--coklat-tua);
+    }
+
+    .form-group input {
+      border: 1.5px solid #e1cec2;
+      border-radius: 14px; padding: 0.9rem 1rem;
+      font-size: 0.97rem; background: var(--abu); color: var(--text);
+      transition: border-color 0.2s; font-family: inherit; width: 100%;
+    }
+
+    .form-group input:focus { outline: none; border-color: var(--orange); }
+
+    .btn-submit {
+      width: 100%; border: none; border-radius: 18px; padding: 1rem;
+      font-weight: 700; font-size: 1rem;
+      background: linear-gradient(135deg, var(--coklat-mid), var(--coklat-tua));
+      color: white; cursor: pointer; font-family: inherit;
+      transition: transform 0.2s, box-shadow 0.2s; margin-top: 0.3rem;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(75,44,32,0.3);
+    }
+
+    .error-msg {
+      background: rgba(224,82,82,0.1); border: 1px solid rgba(224,82,82,0.25);
+      border-radius: 12px; padding: 0.7rem 1rem;
+      color: #c0392b; font-size: 0.85rem;
+      margin-bottom: 1rem; display: none;
+    }
+
+    .success-msg {
+      background: rgba(155,207,139,0.15); border: 1px solid rgba(155,207,139,0.4);
+      border-radius: 12px; padding: 0.7rem 1rem;
+      color: #2e7d32; font-size: 0.85rem;
+      margin-bottom: 1rem; display: none;
+    }
+
+    .forgot-link {
+      display: block; text-align: right;
+      font-size: 0.82rem; color: var(--orange);
+      text-decoration: none; font-weight: 600;
+      margin-top: -0.6rem; margin-bottom: 1rem;
+    }
+
+    .divider {
+      display: flex; align-items: center; gap: 0.8rem;
+      margin: 1.2rem 0; color: rgba(75,44,32,0.3); font-size: 0.82rem;
+    }
+
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px; background: rgba(75,44,32,0.12);
+    }
+
+    .back-link {
+      display: block; text-align: center; margin-top: 1.6rem;
+      color: rgba(255,255,255,0.7); text-decoration: none;
+      font-size: 0.88rem; font-weight: 600; transition: color 0.2s;
+    }
+
+    .back-link:hover { color: #fff; }
+
+    @media (max-width: 480px) {
+      .login-card { padding: 1.8rem 1.4rem; border-radius: 22px; }
+      .brand-text { font-size: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="brand" href="index.html">
+    <img src="../assets/Logo Luwiko.png" alt="Luwiko" width="86" height="86" style="border-radius:18px;" />
+  </a>
+
+  <div class="login-card">
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabMasuk" onclick="switchTab('masuk')">Masuk</button>
+      <button class="auth-tab" id="tabDaftar" onclick="switchTab('daftar')">Daftar Akun</button>
+    </div>
+
+    <!-- â”€â”€ Form Masuk â”€â”€ -->
+    <div id="formMasuk">
+      <div class="error-msg" id="loginError">Email atau kata sandi salah. Coba lagi.</div>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" placeholder="email@kamu.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Kata Sandi</label>
+          <input id="loginPass" type="password" placeholder="Kata sandi kamu" required />
+        </div>
+        <a class="forgot-link" href="#">Lupa kata sandi?</a>
+        <button class="btn-submit" type="submit">Masuk Sekarang</button>
+      </form>
+    </div>
+
+    <!-- â”€â”€ Form Daftar â”€â”€ -->
+    <div id="formDaftar" style="display:none;">
+      <div class="success-msg" id="registerSuccess">Akun berhasil dibuat! Mengalihkan&hellip;</div>
+      <div class="error-msg" id="registerError">Pastikan semua kolom terisi dengan benar.</div>
+      <form onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="regNama">Nama Lengkap</label>
+          <input id="regNama" type="text" placeholder="Nama lengkap kamu" required />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email</label>
+          <input id="regEmail" type="email" placeholder="email@kamu.com" required />
+        </div>
+        <div class="form-group">
+          <label for="regHP">Nomor HP</label>
+          <input id="regHP" type="tel" placeholder="+62 812-xxxx-xxxx" required />
+        </div>
+        <div class="form-group">
+          <label for="regPass">Kata Sandi</label>
+          <input id="regPass" type="password" placeholder="Min. 8 karakter" minlength="8" required />
+        </div>
+        <div class="form-group">
+          <label for="regPass2">Ulangi Kata Sandi</label>
+          <input id="regPass2" type="password" placeholder="Ketik ulang kata sandi" required />
+        </div>
+        <button class="btn-submit" type="submit">Buat Akun Sekarang</button>
+      </form>
+    </div>
+  </div>
+
+
+  <script>
+    const _redirectTo = new URLSearchParams(location.search).get('redirect') || 'index.html';
+    if (sessionStorage.getItem('customer_login') === 'true') {
+      window.location.href = _redirectTo;
+    }
+
+    function switchTab(tab) {
+      const isMasuk = tab === 'masuk';
+      document.getElementById('tabMasuk').classList.toggle('active', isMasuk);
+      document.getElementById('tabDaftar').classList.toggle('active', !isMasuk);
+      document.getElementById('formMasuk').style.display  = isMasuk ? 'block' : 'none';
+      document.getElementById('formDaftar').style.display = isMasuk ? 'none'  : 'block';
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value;
+      const pass  = document.getElementById('loginPass').value;
+      const err   = document.getElementById('loginError');
+      err.style.display = 'none';
+
+      try {
+        const res  = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password: pass })
+        });
+        const data = await res.json();
+
+        if (!data.sukses) {
+          err.textContent = data.pesan || 'Email atau kata sandi salah.';
+          err.style.display = 'block';
+          return;
+        }
+        if (data.role !== 'customer') {
+          err.textContent = 'Akun ini bukan akun customer. Gunakan halaman login yang sesuai.';
+          err.style.display = 'block';
+          return;
+        }
+        simpanSesi(data.id, data.nama, data.email);
+      } catch {
+        err.textContent = 'Gagal terhubung ke server.';
+        err.style.display = 'block';
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const nama  = document.getElementById('regNama').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const pass  = document.getElementById('regPass').value;
+      const pass2 = document.getElementById('regPass2').value;
+      const err   = document.getElementById('registerError');
+      const ok    = document.getElementById('registerSuccess');
+      err.style.display = 'none';
+      ok.style.display  = 'none';
+
+      if (pass !== pass2) {
+        err.textContent = 'Kata sandi tidak cocok. Coba lagi.';
+        err.style.display = 'block';
+        return;
+      }
+
+      try {
+        const res  = await fetch('/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nama, email, password: pass, role: 'customer' })
+        });
+        const data = await res.json();
+
+        if (!data.sukses) {
+          err.textContent = data.pesan || 'Pendaftaran gagal.';
+          err.style.display = 'block';
+          return;
+        }
+        ok.style.display = 'block';
+        setTimeout(async () => {
+          const loginRes  = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password: pass }) });
+          const loginData = await loginRes.json();
+          simpanSesi(loginData.id, nama, email);
+        }, 1200);
+      } catch {
+        err.textContent = 'Gagal terhubung ke server.';
+        err.style.display = 'block';
+      }
+    }
+
+    function simpanSesi(id, nama, email) {
+      sessionStorage.setItem('customer_id',    id);
+      sessionStorage.setItem('customer_nama',  nama);
+      sessionStorage.setItem('customer_email', email);
+      sessionStorage.setItem('customer_login', 'true');
+      window.location.href = _redirectTo;
+    }
+  </script>
+  <script>(function(){if(localStorage.getItem("luwiko_theme")==="dark")document.documentElement.classList.add("dark")})()</script>
+</body>
+</html>
+
+

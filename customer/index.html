@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luwiko | Food Delivery Makanan Khas Surabaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900;1,14..32,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coklat-tua: #4b2c20;
+      --coklat-mid: #7f5131;
+      --orange: #ff9f5a;
+      --orange-soft: #fff1e6;
+      --hijau: #9bcf8b;
+      --cream: #f2e6d4;
+      --abu: #f7f2ec;
+      --text: #31201a;
+      --muted: #75534b;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 3px rgba(75,44,32,0.06), 0 2px 8px rgba(75,44,32,0.04);
+      --shadow-md: 0 4px 16px rgba(75,44,32,0.09);
+      --shadow-lg: 0 16px 48px rgba(75,44,32,0.13);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--abu);
+      color: var(--text);
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    /* ── Navbar ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(242, 230, 212, 0.96);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      border-bottom: 1px solid rgba(75,44,32,0.08);
+    }
+
+    .navbar {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+    }
+
+    .logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      text-decoration: none; color: var(--coklat-tua);
+      font-weight: 800; font-size: 1.9rem; letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .logo img { width: 72px; height: 72px; border-radius: 18px; object-fit: cover; }
+
+    .nav-links { display: flex; gap: 0.15rem; flex-wrap: wrap; }
+
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-weight: 500; font-size: 0.875rem;
+      padding: 0.45rem 0.85rem; border-radius: 999px;
+      transition: background 0.15s, color 0.15s;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links a:hover { background: rgba(75,44,32,0.06); color: var(--coklat-tua); }
+    .nav-links a.active { background: var(--orange); color: white; font-weight: 600; }
+
+    .user-chip-nav {
+      display: flex; align-items: center; gap: 0.4rem;
+      background: var(--white);
+      border: 1.5px solid rgba(75,44,32,0.12);
+      border-radius: 999px;
+      padding: 0.3rem 0.8rem 0.3rem 0.35rem;
+      text-decoration: none; color: var(--coklat-tua);
+      font-weight: 600; font-size: 0.85rem;
+      white-space: nowrap; flex-shrink: 0;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .user-chip-nav:hover { border-color: var(--orange); box-shadow: 0 2px 12px rgba(255,159,90,0.18); }
+
+    .avatar-sm {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--orange); color: white;
+      font-size: 0.72rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ── Hero ── */
+    .hero-wrap {
+      max-width: 1200px; margin: 2rem auto 0; padding: 0 1.5rem;
+    }
+
+    .hero {
+      border-radius: 24px;
+      background: #1e0e06;
+      color: white;
+      padding: 3.5rem 3rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+      box-shadow: 0 24px 64px rgba(30,14,6,0.35);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 100% 50%, rgba(255,159,90,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 0% 100%, rgba(155,207,139,0.06) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-label {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(255,159,90,0.15); color: rgba(255,200,150,0.95);
+      border: 1px solid rgba(255,159,90,0.25);
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.3rem 0.8rem; border-radius: 999px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-greeting {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.88rem; font-weight: 400;
+      margin-bottom: 0.5rem; letter-spacing: -0.01em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.2vw, 3.2rem);
+      font-weight: 800; letter-spacing: -0.04em;
+      line-height: 1.08; margin-bottom: 1rem;
+    }
+
+    .hero-sub {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.93rem; line-height: 1.7; font-weight: 400;
+      margin-bottom: 1.8rem; max-width: 400px;
+    }
+
+    .search-card {
+      background: white; border-radius: 14px;
+      padding: 1rem; display: grid; gap: 0.55rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    }
+
+    .search-card label {
+      color: var(--coklat-tua); font-weight: 600; font-size: 0.82rem;
+      letter-spacing: -0.01em;
+    }
+
+    .search-row { display: flex; gap: 0.45rem; }
+
+    .search-card input {
+      flex: 1; border: 1.5px solid #e8ddd6; border-radius: 10px;
+      padding: 0.7rem 0.9rem; font-size: 0.9rem;
+      background: var(--abu); color: var(--text);
+      font-family: inherit; outline: none;
+      transition: border-color 0.15s;
+      letter-spacing: -0.01em;
+    }
+
+    .search-card input:focus { border-color: var(--orange); background: white; }
+
+    .search-card button {
+      border: none; border-radius: 10px;
+      padding: 0.7rem 1.1rem;
+      background: var(--coklat-tua); color: white;
+      font-weight: 600; font-size: 0.85rem;
+      cursor: pointer; font-family: inherit;
+      white-space: nowrap; transition: background 0.15s;
+      letter-spacing: -0.01em;
+    }
+
+    .search-card button:hover { background: #3a2018; }
+
+    .hero-visual {
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 24px 56px rgba(0,0,0,0.4);
+      position: relative; min-height: 320px;
+    }
+
+    .hero-visual img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+    }
+
+    .hero-visual figcaption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.65rem; color: rgba(255,255,255,0.5);
+      text-align: right;
+      background: linear-gradient(transparent, rgba(0,0,0,0.5));
+    }
+
+    /* ── Layout helpers ── */
+    .container {
+      max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
+    }
+
+    .section-block {
+      margin-top: 3rem;
+    }
+
+    .section-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 1.5rem; gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(75,44,32,0.07);
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem; font-weight: 800;
+      color: var(--text); letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .section-header a {
+      font-size: 0.82rem; font-weight: 500;
+      color: var(--muted); text-decoration: none;
+      letter-spacing: -0.01em;
+      transition: color 0.15s;
+      white-space: nowrap;
+    }
+
+    .section-header a:hover { color: var(--coklat-tua); }
+
+    /* ── Kategori Utama ── */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .cat-card {
+      background: var(--white); border-radius: var(--radius);
+      overflow: hidden; text-decoration: none; color: var(--text);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(75,44,32,0.06);
+      transition: transform 0.2s cubic-bezier(.25,.46,.45,.94), box-shadow 0.2s;
+      display: flex; flex-direction: column;
+    }
+
+    .cat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+
+    .cat-card-bar { display: none; }
+
+    .cat-body { padding: 1.6rem; flex: 1; display: flex; flex-direction: column; gap: 0.7rem; }
+
+    .cat-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: grid; place-items: center; font-size: 1.5rem;
+    }
+
+    .cat-card.kuliner    { background: linear-gradient(120deg, #fff5ec 0%, #ffddb8 100%); border-color: rgba(255,159,90,0.25); }
+    .cat-card.buahtangan { background: linear-gradient(120deg, #f0fae8 0%, #cff0b8 100%); border-color: rgba(155,207,139,0.3); }
+    .cat-card.jasa       { background: linear-gradient(120deg, #eaf5fc 0%, #bce0f5 100%); border-color: rgba(100,170,220,0.25); }
+
+    .cat-card.kuliner    .cat-icon { background: rgba(255,159,90,0.22); }
+    .cat-card.buahtangan .cat-icon { background: rgba(155,207,139,0.3); }
+    .cat-card.jasa       .cat-icon { background: rgba(100,170,220,0.18); }
+
+    .cat-body h3 { font-size: 1rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+    .cat-body p  { font-size: 0.82rem; color: var(--muted); line-height: 1.6; flex: 1; font-weight: 400; }
+
+    .cat-link {
+      display: inline-flex; align-items: center; gap: 0.25rem;
+      font-size: 0.8rem; font-weight: 600; color: var(--orange);
+      margin-top: auto;
+    }
+
+    /* ── Promo Banner ── */
+    .promo-banner {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1.5rem;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #1e0a00 0%, #7a3510 60%, #b55520 100%);
+      color: white; padding: 2rem 2.2rem;
+      text-decoration: none;
+      box-shadow: 0 16px 48px rgba(30,10,0,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden;
+    }
+
+    .promo-banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 50% 100% at 100% 50%, rgba(255,159,90,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .promo-banner:hover { transform: translateY(-2px); box-shadow: 0 24px 56px rgba(30,10,0,0.35); }
+
+    .promo-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12); color: rgba(255,200,150,0.9);
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.2rem 0.65rem; border-radius: 999px;
+      margin-bottom: 0.7rem;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .promo-title { font-size: 1.45rem; font-weight: 800; margin-bottom: 0.4rem; letter-spacing: -0.03em; }
+
+    .promo-sub { font-size: 0.85rem; color: rgba(255,255,255,0.6); font-weight: 400; }
+
+    .promo-cta {
+      background: white; color: #5c2800;
+      border: none; border-radius: 12px;
+      padding: 0.85rem 1.8rem;
+      font-weight: 700; font-size: 0.88rem;
+      cursor: pointer; white-space: nowrap;
+      transition: transform 0.15s;
+      font-family: inherit; letter-spacing: -0.01em;
+      position: relative;
+    }
+
+    .promo-cta:hover { transform: scale(1.03); }
+
+    /* ── Filter pills ── */
+    .filter-pills {
+      display: flex; flex-wrap: wrap; gap: 0.45rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .pill {
+      border: 1.5px solid rgba(75,44,32,0.1);
+      background: var(--white); color: var(--muted);
+      padding: 0.45rem 0.95rem; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 500; cursor: pointer;
+      font-family: inherit; letter-spacing: -0.01em;
+      transition: all 0.15s;
+    }
+
+    .pill:hover { border-color: var(--orange); color: var(--coklat-tua); }
+    .pill.active { background: var(--coklat-tua); color: white; border-color: var(--coklat-tua); }
+
+    /* ── Menu cards ── */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+    }
+
+    .menu-card {
+      background: var(--white); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(75,44,32,0.06);
+      transition: transform 0.2s cubic-bezier(.25,.46,.45,.94), box-shadow 0.2s;
+    }
+
+    .menu-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+
+    .menu-card-thumb {
+      height: 110px; display: grid; place-items: center;
+      font-size: 3rem;
+      background: var(--orange-soft);
+    }
+
+    .menu-card-body {
+      padding: 1rem; flex: 1;
+      display: flex; flex-direction: column; gap: 0.35rem;
+    }
+
+    .menu-card-body h3 {
+      font-size: 0.9rem; font-weight: 700; color: var(--text);
+      line-height: 1.2; letter-spacing: -0.02em;
+    }
+
+    .menu-card-body p {
+      font-size: 0.76rem; color: var(--muted); line-height: 1.55; flex: 1; font-weight: 400;
+    }
+
+    .menu-meta {
+      display: flex; align-items: center;
+      justify-content: space-between; margin-top: 0.5rem;
+    }
+
+    .price {
+      font-size: 0.88rem; font-weight: 700; color: var(--coklat-tua); letter-spacing: -0.02em;
+    }
+
+    .rating {
+      display: flex; align-items: center; gap: 0.2rem;
+      background: #fff8e6; color: #a06800;
+      font-size: 0.72rem; font-weight: 700;
+      padding: 0.18rem 0.5rem; border-radius: 999px;
+    }
+
+    .menu-card-footer {
+      padding: 0.7rem 1rem;
+      border-top: 1px solid rgba(75,44,32,0.05);
+    }
+
+    .order-button {
+      width: 100%; border: 1.5px solid rgba(75,44,32,0.12); border-radius: 10px;
+      padding: 0.6rem;
+      background: transparent; color: var(--coklat-tua);
+      font-weight: 600; font-size: 0.82rem; cursor: pointer;
+      font-family: inherit; letter-spacing: -0.01em;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .order-button:hover { background: var(--orange-soft); border-color: var(--orange); }
+
+    /* ── Event Cards ── */
+    .event-scroll {
+      display: flex; gap: 1rem; overflow-x: auto;
+      padding-bottom: 0.75rem; scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .event-scroll::-webkit-scrollbar { height: 3px; }
+    .event-scroll::-webkit-scrollbar-track { background: transparent; }
+    .event-scroll::-webkit-scrollbar-thumb { background: rgba(75,44,32,0.15); border-radius: 99px; }
+
+    .event-card {
+      flex-shrink: 0; width: 270px;
+      background: var(--white); border-radius: var(--radius);
+      overflow: hidden; scroll-snap-align: start;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(75,44,32,0.06);
+      transition: transform 0.2s cubic-bezier(.25,.46,.45,.94), box-shadow 0.2s;
+    }
+
+    .event-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+
+    .event-cover {
+      height: 100px; display: flex; align-items: center; justify-content: center;
+      font-size: 2.8rem; position: relative;
+    }
+
+    .event-badge {
+      position: absolute; top: 0.65rem; right: 0.65rem;
+      font-size: 0.66rem; font-weight: 700; letter-spacing: 0.04em;
+      padding: 0.22rem 0.6rem; border-radius: 999px;
+    }
+
+    .badge-soon    { background: rgba(255,159,90,0.15); color: #a04500; border: 1px solid rgba(255,159,90,0.25); }
+    .badge-today   { background: rgba(76,175,80,0.12);  color: #2e7d32; border: 1px solid rgba(76,175,80,0.25); }
+    .badge-done    { background: rgba(120,120,120,0.08); color: #999;   border: 1px solid rgba(0,0,0,0.08); }
+
+    .event-body { padding: 1rem 1.1rem 1.2rem; }
+
+    .event-cat {
+      display: inline-block;
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 0.18rem 0.55rem; border-radius: 999px;
+      background: var(--orange-soft); color: #b05000;
+      margin-bottom: 0.4rem;
+    }
+
+    .event-name {
+      font-size: 0.92rem; font-weight: 700; color: var(--text);
+      line-height: 1.25; margin-bottom: 0.3rem; letter-spacing: -0.02em;
+    }
+
+    .event-desc {
+      font-size: 0.78rem; color: var(--muted); line-height: 1.55;
+      margin-bottom: 0.65rem; font-weight: 400;
+    }
+
+    .event-meta { display: flex; flex-direction: column; gap: 0.22rem; }
+
+    .event-meta-row {
+      display: flex; align-items: center; gap: 0.35rem;
+      font-size: 0.76rem; color: var(--muted); font-weight: 500;
+    }
+
+    /* ── Lokasi CTA ── */
+    .lokasi-cta {
+      border-radius: var(--radius);
+      background: var(--coklat-tua);
+      padding: 2rem 2.2rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem; align-items: center;
+      box-shadow: 0 16px 48px rgba(75,44,32,0.22);
+    }
+
+    .lokasi-cta-icon {
+      font-size: 2.2rem; margin-bottom: 0.5rem;
+    }
+
+    .lokasi-cta h3 {
+      font-size: 1.15rem; font-weight: 800; color: white;
+      margin-bottom: 0.4rem; letter-spacing: -0.03em;
+    }
+
+    .lokasi-cta p {
+      font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.65; max-width: 480px;
+      font-weight: 400;
+    }
+
+    .btn-lokasi {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1.5px solid rgba(255,255,255,0.3); border-radius: 12px;
+      padding: 0.85rem 1.6rem;
+      background: transparent; color: white;
+      font-weight: 600; font-size: 0.88rem;
+      text-decoration: none; cursor: pointer;
+      font-family: inherit; white-space: nowrap; letter-spacing: -0.01em;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-lokasi:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.5); }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--coklat-tua); color: #f7efe8;
+      padding: 3rem 1.5rem 3.5rem; margin-top: 4rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; gap: 2.5rem;
+      justify-content: space-between;
+    }
+
+    footer h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.8rem; color: #f7efe8; }
+    footer p, footer li { color: #c9b3a3; font-size: 0.88rem; line-height: 1.7; font-weight: 400; }
+    footer ul { list-style: none; }
+    footer a { color: #c9b3a3; text-decoration: none; font-size: 0.88rem; transition: color 0.15s; }
+    footer a:hover { color: white; }
+
+    .footer-brand { font-size: 1.1rem; font-weight: 800; color: white; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+
+    .footer-socials { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+
+    .social-btn {
+      padding: 0.35rem 0.8rem; border-radius: 999px;
+      background: rgba(255,255,255,0.1); color: #f2d7c5 !important;
+      font-size: 0.78rem; font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: background 0.15s !important;
+    }
+
+    .social-btn:hover { background: rgba(255,255,255,0.2) !important; }
+
+    .footer-bottom {
+      max-width: 1200px; margin: 1.8rem auto 0;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.8rem; color: rgba(201,179,163,0.7); font-weight: 400;
+    }
+
+    /* ── Nav right group ── */
+    .nav-right {
+      display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0;
+    }
+
+    /* ── Hamburger ── */
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer;
+      padding: 6px; flex-shrink: 0;
+    }
+
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--coklat-tua); border-radius: 99px;
+      transition: transform 0.22s, opacity 0.22s;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── Responsive ── */
+    @media (max-width: 1100px) {
+      .menu-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; padding: 2.5rem 2rem; }
+      .hero-visual { min-height: 240px; }
+      .menu-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+
+      /* Navbar: baris atas saja (logo + nav-right), nav-links tersembunyi di bawah */
+      .navbar { flex-wrap: wrap; align-items: center; }
+
+      .nav-links {
+        order: 10;
+        width: 100%;
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        gap: 0.15rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.28s ease, padding 0.28s ease;
+        padding: 0;
+      }
+
+      .nav-links.open {
+        max-height: 200px;
+        padding: 0.5rem 0 0.75rem;
+        border-top: 1px solid rgba(75,44,32,0.08);
+        margin-top: 0.4rem;
+      }
+
+      .nav-links a {
+        font-size: 0.8rem; font-weight: 600;
+        padding: 0.5rem 0.2rem; border-radius: 10px;
+        color: var(--coklat-tua); text-align: center;
+        display: flex; align-items: center; justify-content: center;
+        min-height: 2.4rem;
+      }
+
+      .nav-links a:hover { background: rgba(75,44,32,0.07); }
+      .nav-links a.active { background: var(--orange); color: white; }
+
+      .section-block { margin-top: 2rem; }
+      .cat-grid { grid-template-columns: 1fr 1fr; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { gap: 1.8rem; }
+    }
+
+    @media (max-width: 540px) {
+      .navbar { padding: 0.65rem 1rem; }
+      .logo img { width: 58px !important; height: 58px !important; }
+      .logo { font-size: 1.1rem; }
+      #namaNav { display: none; }
+
+      .hero-wrap { margin-top: 1rem; padding: 0 0.85rem; }
+      .hero { padding: 1.6rem 1.2rem; border-radius: 18px; gap: 1.4rem; }
+      .hero h1 { font-size: 1.6rem; }
+      .hero-sub { font-size: 0.88rem; margin-bottom: 1.2rem; }
+      .hero-visual { display: none; }
+
+      .container { padding: 0 0.85rem; }
+      .section-block { margin-top: 1.6rem; }
+      .section-header { padding-bottom: 0.75rem; }
+      .section-header h2 { font-size: 1.1rem; }
+
+      .cat-grid { grid-template-columns: 1fr; gap: 0.65rem; }
+      .cat-body { padding: 1rem 1.1rem; flex-direction: row; align-items: center; gap: 1rem; }
+      .cat-icon { width: 44px; height: 44px; font-size: 1.3rem; flex-shrink: 0; }
+      .cat-body h3 { font-size: 0.92rem; }
+      .cat-body p { display: none; }
+      .cat-link { margin-top: 0; }
+
+      .menu-grid { grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+      .menu-card-thumb { height: 90px; font-size: 2.5rem; }
+      .menu-card-body { padding: 0.75rem 0.75rem 0.5rem; }
+      .menu-card-body h3 { font-size: 0.82rem; }
+      .menu-card-body p { font-size: 0.72rem; }
+      .menu-card-footer { padding: 0.55rem 0.75rem; }
+
+      .promo-banner { padding: 1.4rem 1.2rem; border-radius: 14px; flex-direction: column; align-items: flex-start; }
+      .promo-title { font-size: 1.1rem; }
+      .promo-sub { font-size: 0.8rem; }
+      .promo-cta { width: 100%; text-align: center; }
+
+      .event-card { width: 225px; }
+      .event-cover { height: 80px; font-size: 2.2rem; }
+      .event-body { padding: 0.85rem; }
+      .event-name { font-size: 0.88rem; }
+      .event-desc { font-size: 0.76rem; }
+
+      .lokasi-cta { grid-template-columns: 1fr; padding: 1.4rem 1.2rem; border-radius: 14px; gap: 1rem; }
+      .lokasi-cta-icon { font-size: 1.8rem; margin-bottom: 0.2rem; }
+      .lokasi-cta h3 { font-size: 1rem; }
+      .btn-lokasi { width: 100%; justify-content: center; border-radius: 10px; }
+
+      footer { padding: 2rem 0.85rem 2.5rem; margin-top: 2.5rem; }
+      .footer-inner { gap: 1.5rem; }
+      .footer-bottom { margin-top: 1.2rem; }
+    }
+
+    @media (max-width: 380px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a class="logo" href="index.html">
+        <img src="../assets/Logo Luwiko.png" alt="Luwiko Logo" width="86" height="86" />
+        Luwiko
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Beranda</a>
+        <a href="menu.html">Kuliner</a>
+        <a href="buahtangan.html">Buah Tangan</a>
+        <a href="lokasi.html">Peta</a>
+        <a href="driver.html">Pesan Antar</a>
+        <a href="promo.html">Promo</a>
+        <a href="pesanan.html">Pesanan</a>
+        <a href="keranjang.html" id="cartLink">Keranjang</a>
+        <a href="pengaturan.html">Pengaturan</a>
+      </div>
+      <div class="nav-right">
+        <a href="akun.html" class="user-chip-nav">
+          <div class="avatar-sm" id="avatarNav">?</div>
+          <span id="namaNav">Akun</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <div class="hero-wrap">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="hero-greeting">👋 Halo, <span id="namaSapa">Pelanggan</span>!</p>
+          <div class="hero-label">🍜 Kuliner Khas Surabaya</div>
+          <h1>Rasakan cita rasa Surabaya, antar langsung ke rumah.</h1>
+          <p class="hero-sub">Pesan Rawon, Lontong Balap, Rujak Cingur, Sate Klopo, dan aneka sajian khas — cepat dalam satu platform.</p>
+          <div class="search-card">
+            <label for="searchInput">Cari menu atau kategori</label>
+            <div class="search-row">
+              <input id="searchInput" type="text" placeholder="Contoh: Rawon, Soto, Serabi…" />
+              <button id="searchButton" type="button">Cari</button>
+            </div>
+          </div>
+        </div>
+        <figure class="hero-visual">
+          <img src="../assets/Tugu%20Surabaya.jpg" alt="Tugu Sura dan Buaya Surabaya" />
+          <figcaption>Foto: Humas KBS.</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <!-- Kategori Utama -->
+    <div class="container">
+      <div class="section-block">
+        <div class="section-header">
+          <h2>Kategori Utama</h2>
+        </div>
+        <div class="cat-grid">
+          <a class="cat-card kuliner" href="menu.html">
+            <div class="cat-card-bar"></div>
+            <div class="cat-body">
+              <div class="cat-icon">🍲</div>
+              <h3>Kuliner</h3>
+              <p>Tempat makan khas Surabaya, filter harga & rating, pesan langsung.</p>
+            </div>
+          </a>
+          <a class="cat-card buahtangan" href="buahtangan.html">
+            <div class="cat-card-bar"></div>
+            <div class="cat-body">
+              <div class="cat-icon">🛍️</div>
+              <h3>Buah Tangan & UMKM</h3>
+              <p>Produk lokal autentik, snack, hampers, dan kue tradisional khas Surabaya.</p>
+            </div>
+          </a>
+          <a class="cat-card jasa" href="driver.html">
+            <div class="cat-card-bar"></div>
+            <div class="cat-body">
+              <div class="cat-icon">🛵</div>
+              <h3>Jasa Antar</h3>
+              <p>Pesan antar makanan langsung via WhatsApp — isi alamat, lihat estimasi, dan konfirmasi dalam hitungan menit.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Promo Banner -->
+      <div class="section-block">
+        <a class="promo-banner" href="promo.html">
+          <div>
+            <div class="promo-badge">PROMO SPESIAL HARI INI</div>
+            <div class="promo-title">🎉 Gratis Ongkir + Diskon 25% Rawon!</div>
+            <div class="promo-sub">Gunakan kode <strong>GRATIS50</strong> · Min. order Rp 50.000 · s.d. 30 Apr 2026</div>
+          </div>
+          <button class="promo-cta" type="button">Klaim Sekarang</button>
+        </a>
+      </div>
+
+      <!-- Event Lokal Surabaya -->
+      <div class="section-block">
+        <div class="section-header">
+          <h2>🎉 Event Lokal Surabaya</h2>
+          <a href="informasi.html">Lihat semua →</a>
+        </div>
+        <div class="event-scroll">
+
+          <div class="event-card">
+            <div class="event-cover" style="background:linear-gradient(135deg,#fff1e6,#ffe0c0);">
+              🥗
+              <span class="event-badge badge-soon">Akan Datang</span>
+            </div>
+            <div class="event-body">
+              <div class="event-cat">Kuliner</div>
+              <div class="event-name">Festival Rujak Uleg Surabaya 2026</div>
+              <div class="event-desc">Perayaan budaya khas Surabaya dengan ribuan peserta meracik rujak cingur bersama di Jalan Tunjungan.</div>
+              <div class="event-meta">
+                <div class="event-meta-row">📅 20 Juni 2026 · 08:00 – 14:00</div>
+                <div class="event-meta-row">📍 Jalan Tunjungan, Surabaya</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-card">
+            <div class="event-cover" style="background:linear-gradient(135deg,#e8f5e9,#c8f0b8);">
+              🌙
+              <span class="event-badge badge-soon">Akan Datang</span>
+            </div>
+            <div class="event-body">
+              <div class="event-cat">Pasar Malam</div>
+              <div class="event-name">Surabaya Night Market</div>
+              <div class="event-desc">Pasar malam mingguan dengan 200+ stan kuliner lokal, live musik, dan pertunjukan seni budaya.</div>
+              <div class="event-meta">
+                <div class="event-meta-row">📅 Setiap Sabtu · 17:00 – 23:00</div>
+                <div class="event-meta-row">📍 Taman Bungkul, Surabaya</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-card">
+            <div class="event-cover" style="background:linear-gradient(135deg,#e3f2fd,#b3d9f7);">
+              🏃
+              <span class="event-badge badge-soon">Akan Datang</span>
+            </div>
+            <div class="event-body">
+              <div class="event-cat">Car Free Day</div>
+              <div class="event-name">CFD Tunjungan + Pasar Krempyeng</div>
+              <div class="event-desc">Car Free Day dengan pasar pagi dadakan — jajanan tradisional, kerajinan, dan jus buah segar.</div>
+              <div class="event-meta">
+                <div class="event-meta-row">📅 Setiap Minggu · 06:00 – 09:00</div>
+                <div class="event-meta-row">📍 Jl. Tunjungan & Jl. Gubernur Suryo</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-card">
+            <div class="event-cover" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0);">
+              🎭
+              <span class="event-badge badge-soon">Akan Datang</span>
+            </div>
+            <div class="event-body">
+              <div class="event-cat">Seni & Budaya</div>
+              <div class="event-name">Surabaya Art &amp; Heritage Walk</div>
+              <div class="event-desc">Jelajahi kawasan kota tua Surabaya dengan pemandu lokal, pameran seni, dan jajanan heritage.</div>
+              <div class="event-meta">
+                <div class="event-meta-row">📅 28 Juni 2026 · 07:00 – 12:00</div>
+                <div class="event-meta-row">📍 Kawasan Kota Tua, Surabaya</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-card">
+            <div class="event-cover" style="background:linear-gradient(135deg,#f3e5f5,#e1bee7);">
+              🛍️
+              <span class="event-badge badge-soon">Akan Datang</span>
+            </div>
+            <div class="event-body">
+              <div class="event-cat">UMKM</div>
+              <div class="event-name">Bazar UMKM Surabaya Bangkit</div>
+              <div class="event-desc">Pameran dan bazar produk UMKM lokal Surabaya — makanan, fashion, kerajinan, dan produk digital.</div>
+              <div class="event-meta">
+                <div class="event-meta-row">📅 5–7 Juli 2026 · 09:00 – 21:00</div>
+                <div class="event-meta-row">📍 Grand City Mall, Surabaya</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-card">
+            <div class="event-cover" style="background:linear-gradient(135deg,#fffde7,#fff9c4);">
+              🍜
+              <span class="event-badge badge-done">Selesai</span>
+            </div>
+            <div class="event-body">
+              <div class="event-cat">Kuliner</div>
+              <div class="event-name">Surabaya Food Festival 2026</div>
+              <div class="event-desc">Festival kuliner terbesar di Surabaya — 300+ stan makanan dari seluruh penjuru kota.</div>
+              <div class="event-meta">
+                <div class="event-meta-row">📅 1–3 Juni 2026 · Selesai</div>
+                <div class="event-meta-row">📍 Lapangan Makodam, Surabaya</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Favorit Saya -->
+      <div class="section-block" id="favSection" style="display:none;">
+        <div class="section-header">
+          <h2>❤️ Favorit Saya</h2>
+          <a href="favorit.html">Lihat semua →</a>
+        </div>
+        <div class="menu-grid" id="favGrid"></div>
+      </div>
+
+      <!-- Kuliner Khas Surabaya -->
+      <div class="section-block">
+        <div class="section-header">
+          <h2>Kuliner Khas Surabaya</h2>
+          <a href="menu.html">Lihat semua →</a>
+        </div>
+        <div class="menu-grid" id="kategoriGrid"></div>
+      </div>
+
+      <!-- Lokasi Warung -->
+      <div class="section-block" style="margin-bottom: 0.5rem;">
+        <div class="section-header">
+          <h2>Warung Terdekat</h2>
+          <a href="lokasi.html">Lihat peta →</a>
+        </div>
+        <div class="lokasi-cta">
+          <div>
+            <div class="lokasi-cta-icon">📍</div>
+            <h3>Temukan Warung di Sekitarmu</h3>
+            <p>Jelajahi warung makan khas Surabaya di dekat lokasimu, lengkap dengan peta interaktif, jam buka, jarak, dan rating pelanggan.</p>
+          </div>
+          <a class="btn-lokasi" href="lokasi.html">Buka Peta Warung →</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Luwiko</div>
+        <p>Food delivery makanan khas Surabaya<br>dengan nuansa tradisional dan budaya lokal.</p>
+      </div>
+      <div>
+        <h3>Layanan</h3>
+        <ul>
+          <li><a href="menu.html">Kuliner</a></li>
+          <li><a href="buahtangan.html">Buah Tangan & UMKM</a></li>
+          <li><a href="pesanan.html">Jasa Antar</a></li>
+          <li><a href="promo.html">Promo & Diskon</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Akun</h3>
+        <ul>
+          <li><a href="akun.html">Profil Saya</a></li>
+          <li><a href="pesanan.html">Pesanan Saya</a></li>
+          <li><a href="favorit.html">Favorit</a></li>
+          <li><a href="pengaturan.html">Pengaturan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Kontak</h3>
+        <ul>
+          <li>info@luwiko.id</li>
+          <li>+62 812-1351-9210</li>
+          <li>Surabaya, Jawa Timur</li>
+        </ul>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">Instagram</a>
+          <a href="#" class="social-btn">Facebook</a>
+          <a href="#" class="social-btn">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Luwiko. Mendukung kuliner dan UMKM lokal Surabaya.</div>
+  </footer>
+
+  <script>
+    // ── Hamburger menu ────────────────────────────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      navLinks.classList.remove('open');
+    }));
+
+    const isLoggedIn = sessionStorage.getItem('customer_login') === 'true';
+    const namaUser   = isLoggedIn ? (sessionStorage.getItem('customer_nama') || 'Pelanggan') : 'Tamu';
+    document.getElementById('namaSapa').textContent  = namaUser;
+    document.getElementById('namaNav').textContent   = isLoggedIn ? namaUser : 'Masuk';
+    document.getElementById('avatarNav').textContent = isLoggedIn ? namaUser.charAt(0).toUpperCase() : '?';
+
+    const allNavLinks = document.querySelectorAll('.nav-links a');
+    const currentPage = location.pathname.split('/').pop() || 'index.html';
+    allNavLinks.forEach(link => {
+      if (link.getAttribute('href').split('/').pop() === currentPage) link.classList.add('active');
+    });
+
+    // ── Cart ─────────────────────────────────────────────────────────────────
+    function addToCart(item) {
+      if (sessionStorage.getItem('customer_login') !== 'true') {
+        window.location.href = 'login.html?redirect=index.html';
+        return;
+      }
+      const cart = JSON.parse(localStorage.getItem('luwiko_keranjang') || '[]');
+      const existing = cart.find(c => c.id === item.id && c.tipe === 'menu');
+      if (existing) existing.jumlah++;
+      else cart.push({ ...item, jumlah: 1 });
+      localStorage.setItem('luwiko_keranjang', JSON.stringify(cart));
+      showCartToast(item.nama);
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const cart  = JSON.parse(localStorage.getItem('luwiko_keranjang') || '[]');
+      const count = cart.reduce((s, c) => s + c.jumlah, 0);
+      const el = document.getElementById('cartBadge');
+      if (el) el.textContent = count;
+    }
+
+    function showCartToast(nama) {
+      const t = document.createElement('div');
+      t.textContent = nama + ' ditambahkan ke keranjang';
+      t.style.cssText = 'position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#4b2c20;color:white;padding:0.75rem 1.4rem;border-radius:999px;font-weight:700;font-size:0.88rem;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,0.2);white-space:nowrap;';
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 2200);
+    }
+
+    // ── Filter pills ─────────────────────────────────────────────────────────
+    const searchInput  = document.getElementById('searchInput');
+    const searchButton = document.getElementById('searchButton');
+
+    searchButton.addEventListener('click', () => {
+      const q = searchInput.value.trim();
+      window.location.href = q ? 'menu.html?q=' + encodeURIComponent(q) : 'menu.html';
+    });
+    searchInput.addEventListener('keyup', e => { if (e.key === 'Enter') searchButton.click(); });
+
+    function renderFavSection() {
+      const favs = JSON.parse(localStorage.getItem('luwiko_favorit') || '[]');
+      if (!favs.length) return;
+      const section = document.getElementById('favSection');
+      const grid    = document.getElementById('favGrid');
+      section.style.display = '';
+      grid.innerHTML = favs.slice(0, 4).map(f => `
+        <a class="menu-card" href="${f.tipe === 'ranking' ? 'ulasan.html?nama=' + encodeURIComponent(f.nama) : 'buahtangan.html'}" style="text-decoration:none;cursor:pointer;">
+          <div class="menu-card-thumb">${f.emoji}</div>
+          <div class="menu-card-body">
+            <h3>${f.nama}</h3>
+            <p>${f.umkm_nama || f.kategori || ''}</p>
+            <div class="menu-meta">
+              <span class="price">Rp ${f.harga.toLocaleString('id-ID')}</span>
+              <span class="rating">❤️</span>
+            </div>
+          </div>
+          <div class="menu-card-footer">
+            <span class="order-button" style="display:block;text-align:center;padding:0.65rem;">Lihat Detail →</span>
+          </div>
+        </a>`).join('');
+    }
+
+    function renderKategoriCards() {
+      const grid = document.getElementById('kategoriGrid');
+      const KATEGORI = [
+        { key: 'rawon',        label: 'Rawon',         emoji: '🍲', top: 'Rawon Pak Pangat',            rating: 4.5, mulai: 15000 },
+        { key: 'lontong balap',label: 'Lontong Balap', emoji: '🍜', top: 'Lontong Balap Cak No',         rating: 4.7, mulai: 12000 },
+        { key: 'rujak cingur', label: 'Rujak Cingur',  emoji: '🥗', top: 'Rujak Cingur Joko Dolog',      rating: 4.6, mulai: 18000 },
+        { key: 'sate klopo',   label: 'Sate Klopo',    emoji: '🍢', top: 'Sate Kelopo Tiara',            rating: 4.6, mulai: 22000 },
+        { key: 'soto ayam',    label: 'Soto Ayam',     emoji: '🍵', top: 'Soto Ayam Lamongan Cak Har',   rating: 4.5, mulai: 15000 },
+      ];
+      grid.innerHTML = KATEGORI.map(k => `
+        <a class="menu-card" href="menu.html?cat=${encodeURIComponent(k.key)}" style="text-decoration:none;cursor:pointer;">
+          <div class="menu-card-thumb">${k.emoji}</div>
+          <div class="menu-card-body">
+            <h3>${k.label}</h3>
+            <p>#1 ${k.top}</p>
+            <div class="menu-meta">
+              <span class="price">Mulai Rp ${k.mulai.toLocaleString('id-ID')}</span>
+              <span class="rating">★ ${k.rating}</span>
+            </div>
+          </div>
+          <div class="menu-card-footer">
+            <span class="order-button" style="display:block;text-align:center;padding:0.65rem;">Lihat Ranking →</span>
+          </div>
+        </a>`).join('');
+    }
+
+    updateCartBadge();
+    renderFavSection();
+    renderKategoriCards();
+  </script>
+  <script>(function(){if(localStorage.getItem("luwiko_theme")==="dark")document.documentElement.classList.add("dark")})()</script>
+</body>
+</html>

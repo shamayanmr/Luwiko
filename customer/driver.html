@@ -1,0 +1,476 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luwiko | Pesan Driver Ojek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coklat-tua: #4b2c20;
+      --cream: #f2e6d4;
+      --orange-pastel: #5aaed6;
+      --hijau-pastel: #9bcf8b;
+      --abu-muda: #f7f2ec;
+      --text: #31201a;
+      --muted: #75534b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #eaf5fc 0%, #deeef8 100%);
+      color: var(--text);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(234, 245, 252, 0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(90,174,214,0.15);
+    }
+    .navbar {
+      max-width: 1200px; margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      text-decoration: none; color: var(--coklat-tua);
+      font-weight: 800; font-size: 1.9rem; letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .logo img { width: 72px; height: 72px; border-radius: 18px; object-fit: cover; }
+    .nav-links { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-weight: 600;
+      font-size: 0.88rem; padding: 0.45rem 0.9rem; border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { background: rgba(75,44,32,0.07); color: var(--coklat-tua); }
+    .nav-links a.active { background: var(--orange-pastel); color: white; }
+    .user-chip-nav {
+      display: flex; align-items: center; gap: 0.45rem;
+      background: rgba(75,44,32,0.08); border: 1.5px solid rgba(75,44,32,0.12);
+      border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+      text-decoration: none; color: var(--coklat-tua);
+      font-weight: 700; font-size: 0.85rem; white-space: nowrap; flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .user-chip-nav:hover { background: rgba(75,44,32,0.14); }
+    .avatar-sm {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--orange-pastel); color: white;
+      font-size: 0.75rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 1.8rem auto 3rem;
+      padding: 0 1.5rem;
+    }
+
+    .hero {
+      display: grid;
+      gap: 1.4rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-title {
+      margin: 0;
+      color: var(--coklat-tua);
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      line-height: 1.05;
+    }
+
+    .hero-copy {
+      margin: 0;
+      color: #5e433b;
+      max-width: 720px;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .form-card {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem;
+      box-shadow: 0 24px 60px rgba(75, 44, 32, 0.12);
+    }
+
+    .form-card h2 {
+      margin: 0 0 0.75rem;
+      color: var(--coklat-tua);
+      font-size: 2rem;
+    }
+
+    .form-card p {
+      margin: 0 0 1.75rem;
+      color: #6d564f;
+      line-height: 1.7;
+    }
+
+    .driver-form {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .field {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .field label {
+      font-weight: 700;
+      color: var(--coklat-tua);
+    }
+
+    .driver-form input,
+    .driver-form select {
+      width: 100%;
+      border: 1px solid #e1cec2;
+      border-radius: 18px;
+      padding: 1rem 1.1rem;
+      font-size: 1rem;
+      background: var(--abu-muda);
+      color: var(--text);
+    }
+
+    .driver-form input:focus,
+    .driver-form select:focus {
+      outline: 2px solid rgba(90, 174, 214, 0.4);
+      border-color: var(--orange-pastel);
+    }
+
+    .summary-card {
+      display: grid;
+      gap: 0.75rem;
+      padding: 1.35rem 1.2rem;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #eaf5fc 0%, #d8edf8 100%);
+      border: 1px solid rgba(75, 44, 32, 0.08);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.98rem;
+      color: #5e433b;
+    }
+
+    .summary-row strong {
+      color: var(--coklat-tua);
+    }
+
+    .summary-value {
+      color: var(--coklat-tua);
+      font-weight: 700;
+    }
+
+    .order-button {
+      width: 100%;
+      border: none;
+      border-radius: 22px;
+      padding: 1rem 1.1rem;
+      background: var(--orange-pastel);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .order-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 28px rgba(255, 159, 90, 0.18);
+    }
+
+    .footer {
+      background: var(--coklat-tua);
+      color: #f7efe8;
+      padding: 2rem 1.5rem 2.5rem;
+    }
+
+    .footer-content {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .footer-content div {
+      min-width: 220px;
+    }
+
+    .footer h3 {
+      margin-top: 0;
+      font-size: 1.2rem;
+    }
+
+    .footer p,
+    .footer a,
+    .footer li {
+      color: #d6c2b3;
+      font-size: 0.96rem;
+    }
+
+    .footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0.8rem 0 0;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .footer a:hover {
+      color: #ffffff;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        padding: 0;
+      }
+    }
+
+    @media (max-width: 680px) {
+      main,
+      .footer {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+    }
+
+    /* ── Nav right group ── */
+    .nav-right {
+      display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0;
+    }
+
+    /* ── Hamburger ── */
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer;
+      padding: 6px; flex-shrink: 0;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--coklat-tua); border-radius: 99px;
+      transition: transform 0.22s, opacity 0.22s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── Mobile responsive ── */
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .navbar { flex-wrap: wrap; }
+      .nav-links {
+        order: 10; width: 100%;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.15rem;
+        max-height: 0; overflow: hidden;
+        transition: max-height 0.28s ease, padding 0.28s ease;
+        padding: 0;
+      }
+      .nav-links.open {
+        max-height: 200px;
+        padding: 0.5rem 0 0.75rem;
+        border-top: 1px solid rgba(75,44,32,0.08);
+        margin-top: 0.4rem;
+      }
+      .nav-links a {
+        font-size: 0.8rem; font-weight: 600;
+        padding: 0.5rem 0.2rem; border-radius: 10px;
+        color: var(--coklat-tua); text-align: center;
+        display: flex; align-items: center; justify-content: center;
+        min-height: 2.4rem;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .navbar { padding: 0.65rem 1rem; }
+      .logo { font-size: 1.15rem; }
+      .logo img { width: 58px !important; height: 58px !important; }
+      #namaNav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a class="logo" href="index.html"><img src="../assets/Logo Luwiko.png" alt="Luwiko Logo" width="86" height="86" style="border-radius:18px;" />Luwiko</a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Beranda</a>
+        <a href="menu.html">Kuliner</a>
+        <a href="buahtangan.html">Buah Tangan</a>
+        <a href="lokasi.html">Peta</a>
+        <a href="driver.html">Pesan Antar</a>
+        <a href="promo.html">Promo</a>
+        <a href="pesanan.html">Pesanan</a>
+        <a href="keranjang.html" id="cartLink">Keranjang</a>
+        <a href="pengaturan.html">Pengaturan</a>
+      </div>
+      <div class="nav-right">
+        <a href="akun.html" class="user-chip-nav">
+          <div class="avatar-sm" id="avatarNav">?</div>
+          <span id="namaNav">Akun</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 class="hero-title">Pesan jasa antar via WhatsApp</h1>
+      <p class="hero-copy">Isi alamat penjemputan dan tujuan, lihat estimasi harga, lalu langsung chat admin Luwiko di WhatsApp. Pesanan dikonfirmasi dalam hitungan menit.</p>
+    </section>
+
+    <section class="form-card">
+      <h2>Form Pesan Antar</h2>
+      <p>Isi alamat sekali, lihat estimasi biaya, lalu klik tombol di bawah — WhatsApp akan terbuka dengan pesan yang sudah terisi otomatis.</p>
+      <form id="driverForm" class="driver-form">
+        <div class="field">
+          <label for="pickupAddress">Alamat Penjemputan</label>
+          <input id="pickupAddress" type="text" placeholder="Contoh: Jl. Tunjungan No. 10" required />
+        </div>
+        <div class="field">
+          <label for="destinationAddress">Alamat Tujuan</label>
+          <input id="destinationAddress" type="text" placeholder="Contoh: Jl. Dharmawangsa No. 20" required />
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-row">
+            <strong>Estimasi Jarak</strong>
+            <span id="distanceEstimate" class="summary-value">-</span>
+          </div>
+          <div class="summary-row">
+            <strong>Estimasi Harga</strong>
+            <span id="priceEstimate" class="summary-value">-</span>
+          </div>
+        </div>
+
+        <button type="submit" class="order-button">💬 Pesan via WhatsApp</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <h3>Luwiko</h3>
+        <p>Food delivery makanan khas Surabaya dengan desain modern dan nuansa lokal.</p>
+      </div>
+      <div>
+        <h3>Kontak</h3>
+        <ul>
+          <li>Email: info@luwiko.id</li>
+          <li>Telepon: +62 812-1351-9210</li>
+          <li>Surabaya, Jawa Timur</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ikuti Kami</h3>
+        <div style="display: flex; gap: 1rem; margin-top: 0.8rem;">
+          <a href="#" style="color: #f2d7c5; text-decoration: none; font-weight: 600;">Instagram</a>
+          <a href="#" style="color: #f2d7c5; text-decoration: none; font-weight: 600;">Facebook</a>
+          <a href="#" style="color: #f2d7c5; text-decoration: none; font-weight: 600;">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Hamburger menu ────────────────────────────────────────────────────────
+    (function() {
+      var btn = document.getElementById('hamburger');
+      var menu = document.getElementById('navLinks');
+      if (btn && menu) {
+        btn.addEventListener('click', function() {
+          btn.classList.toggle('open');
+          menu.classList.toggle('open');
+        });
+        menu.querySelectorAll('a').forEach(function(a) {
+          a.addEventListener('click', function() {
+            btn.classList.remove('open');
+            menu.classList.remove('open');
+          });
+        });
+      }
+    })();
+
+    const pickupAddress = document.getElementById('pickupAddress');
+    const destinationAddress = document.getElementById('destinationAddress');
+    const distanceEstimate = document.getElementById('distanceEstimate');
+    const priceEstimate = document.getElementById('priceEstimate');
+    const driverForm = document.getElementById('driverForm');
+
+    const formatRupiah = value => 'Rp ' + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+    const calculateEstimate = () => {
+      const pickup = pickupAddress.value.trim();
+      const destination = destinationAddress.value.trim();
+      if (!pickup || !destination) {
+        distanceEstimate.textContent = '-';
+        priceEstimate.textContent = '-';
+        return;
+      }
+      const pickupLen = pickup.length;
+      const destLen = destination.length;
+      const baseDistance = 2 + Math.min(12, Math.abs(pickupLen - destLen) * 0.14 + (pickupLen + destLen) * 0.01);
+      const distance = Math.max(2, Math.min(16, Math.round(baseDistance * 10) / 10));
+      const price = 18000 + Math.round(distance * 5500 / 1000) * 1000;
+      distanceEstimate.textContent = `${distance.toFixed(1)} km`;
+      priceEstimate.textContent = formatRupiah(price);
+    };
+
+    pickupAddress.addEventListener('input', calculateEstimate);
+    destinationAddress.addEventListener('input', calculateEstimate);
+
+    driverForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const pickup      = pickupAddress.value.trim();
+      const destination = destinationAddress.value.trim();
+      if (!pickup || !destination) {
+        alert('Silakan lengkapi alamat penjemputan dan tujuan terlebih dahulu.');
+        return;
+      }
+      calculateEstimate();
+      const dist  = distanceEstimate.textContent;
+      const price = priceEstimate.textContent;
+      const pesan = `Halo Luwiko! Saya ingin pesan jasa antar 🛵\n\n📍 Penjemputan: ${pickup}\n🏁 Tujuan: ${destination}\n📏 Estimasi: ${dist} (~${price})\n\nMohon konfirmasi ketersediaan. Terima kasih!`;
+      window.open('https://wa.me/6281213519210?text=' + encodeURIComponent(pesan), '_blank');
+    });
+    (function(){
+      const n = sessionStorage.getItem('customer_nama') || 'Akun';
+      const el = document.getElementById('namaNav');
+      const av = document.getElementById('avatarNav');
+      if(el) el.textContent = n;
+      if(av) av.textContent = n.charAt(0).toUpperCase();
+    })();
+  </script>
+  <script>(function(){if(localStorage.getItem("luwiko_theme")==="dark")document.documentElement.classList.add("dark")})()</script>
+</body>
+</html>
+
+
+

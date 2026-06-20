@@ -1,0 +1,584 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luwiko | Akun Pengguna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coklat-tua: #4b2c20;
+      --cream: #f2e6d4;
+      --orange-pastel: #ff9f5a;
+      --hijau-pastel: #9bcf8b;
+      --abu-muda: #f7f2ec;
+      --text: #31201a;
+      --muted: #75534b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--abu-muda) 100%);
+      color: var(--text);
+    }
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(242, 230, 212, 0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(75,44,32,0.1);
+    }
+    .navbar {
+      max-width: 1200px; margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      text-decoration: none; color: var(--coklat-tua);
+      font-weight: 800; font-size: 1.9rem; letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .logo img { width: 72px; height: 72px; border-radius: 18px; object-fit: cover; }
+    .nav-links { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-weight: 600;
+      font-size: 0.88rem; padding: 0.45rem 0.9rem; border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { background: rgba(75,44,32,0.07); color: var(--coklat-tua); }
+    .nav-links a.active { background: var(--orange-pastel); color: white; }
+    .user-chip-nav {
+      display: flex; align-items: center; gap: 0.45rem;
+      background: rgba(75,44,32,0.08); border: 1.5px solid rgba(75,44,32,0.12);
+      border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+      text-decoration: none; color: var(--coklat-tua);
+      font-weight: 700; font-size: 0.85rem; white-space: nowrap; flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .user-chip-nav:hover { background: rgba(75,44,32,0.14); }
+    .avatar-sm {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--orange-pastel); color: white;
+      font-size: 0.75rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .page-wrap {
+      max-width: 1180px; margin: 2rem auto;
+      padding: 0 1.5rem;
+      display: grid; gap: 1.5rem;
+      grid-template-columns: 320px 1fr;
+      align-items: start;
+    }
+    /* Auth panel (login/register) */
+    .auth-panel {
+      background: white; border-radius: 28px;
+      padding: 2rem;
+      box-shadow: 0 14px 30px rgba(75,44,32,0.1);
+    }
+    .auth-tabs { display: flex; gap: 0; margin-bottom: 1.5rem; border-bottom: 2px solid rgba(75,44,32,0.1); }
+    .auth-tab {
+      padding: 0.7rem 1.2rem; border: none; background: none;
+      font-weight: 700; font-size: 1rem; cursor: pointer;
+      color: var(--muted); border-bottom: 2px solid transparent;
+      margin-bottom: -2px; transition: color 0.2s, border-color 0.2s;
+    }
+    .auth-tab.active { color: var(--orange-pastel); border-bottom-color: var(--orange-pastel); }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label {
+      display: block; font-weight: 700; margin-bottom: 0.4rem;
+      color: var(--coklat-tua); font-size: 0.92rem;
+    }
+    .form-group input {
+      width: 100%; border: 1.5px solid #e1cec2; border-radius: 16px;
+      padding: 0.9rem 1rem; font-size: 0.97rem;
+      background: #fff8f0; color: var(--text);
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus { outline: none; border-color: var(--orange-pastel); }
+    .btn-auth {
+      width: 100%; border: none; border-radius: 20px;
+      padding: 1rem; font-weight: 700; font-size: 1rem;
+      background: var(--orange-pastel); color: white;
+      cursor: pointer; transition: transform 0.2s;
+      margin-top: 0.5rem;
+    }
+    .btn-auth:hover { transform: translateY(-2px); }
+    /* Profil panel */
+    .profile-panel {
+      background: white; border-radius: 28px;
+      padding: 2rem;
+      box-shadow: 0 14px 30px rgba(75,44,32,0.1);
+      display: none;
+    }
+    .profile-header {
+      display: flex; align-items: center; gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    .avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange-pastel), #e07a3a);
+      display: grid; place-items: center;
+      font-size: 2.2rem; color: white; font-weight: 700;
+      flex-shrink: 0;
+    }
+    .profile-name { font-size: 1.4rem; font-weight: 700; color: var(--coklat-tua); margin: 0; }
+    .profile-email { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.9rem; }
+    .profile-form .form-group label { color: var(--muted); }
+    .btn-save {
+      border: none; border-radius: 18px;
+      padding: 0.85rem 2rem; font-weight: 700;
+      background: var(--hijau-pastel); color: var(--coklat-tua);
+      cursor: pointer; transition: transform 0.2s;
+    }
+    .btn-save:hover { transform: translateY(-2px); }
+    .btn-logout {
+      border: 1.5px solid rgba(200,80,80,0.3); border-radius: 18px;
+      padding: 1.25rem 1.5rem; font-weight: 700;
+      background: none; color: #c0574a;
+      cursor: pointer; margin-left: 0.8rem; transition: background 0.2s;
+    }
+    .btn-logout:hover { background: rgba(200,80,80,0.08); }
+    /* Quick links panel */
+    .quick-links {
+      display: grid; gap: 1rem;
+    }
+    .section-card {
+      background: white; border-radius: 24px;
+      padding: 1.6rem;
+      box-shadow: 0 10px 24px rgba(75,44,32,0.09);
+    }
+    .section-card h3 { margin: 0 0 1rem; color: var(--coklat-tua); font-size: 1.15rem; }
+    .link-list { display: grid; gap: 0.5rem; }
+    .link-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.85rem 1rem; border-radius: 16px;
+      text-decoration: none; color: var(--text);
+      background: var(--abu-muda);
+      transition: background 0.2s;
+    }
+    .link-item:hover { background: rgba(255,159,90,0.1); }
+    .link-item span:first-child { font-weight: 600; font-size: 0.97rem; }
+    .link-item span:last-child { color: var(--muted); }
+    .stat-row {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem; margin-bottom: 1.5rem;
+    }
+    .stat-box {
+      text-align: center; padding: 1rem 0.5rem;
+      background: var(--abu-muda); border-radius: 18px;
+    }
+    .stat-box strong { font-size: 1.6rem; color: var(--coklat-tua); display: block; }
+    .stat-box span { font-size: 0.8rem; color: var(--muted); }
+    .footer {
+      background: var(--coklat-tua); color: #f7efe8;
+      padding: 2rem 1.5rem 2.5rem; margin-top: 2rem;
+    }
+    .footer-content {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem;
+    }
+    .footer-content div { min-width: 220px; }
+    .footer h3 { margin-top: 0; font-size: 1.2rem; }
+    .footer p, .footer a, .footer li { color: #d6c2b3; font-size: 0.96rem; }
+    .footer ul { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 0.5rem; }
+    .btn-pilih-peran {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 10px;
+      border: 1.5px solid rgba(75,44,32,0.15);
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-pilih-peran:hover {
+      background: rgba(75,44,32,0.06);
+      color: var(--coklat-tua);
+    }
+    @media (max-width: 860px) {
+      .page-wrap { grid-template-columns: 1fr; }
+    }
+
+    /* ── Nav right group ── */
+    .nav-right {
+      display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0;
+    }
+
+    /* ── Hamburger ── */
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer;
+      padding: 6px; flex-shrink: 0;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--coklat-tua); border-radius: 99px;
+      transition: transform 0.22s, opacity 0.22s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── Mobile responsive ── */
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .navbar { flex-wrap: wrap; }
+      .nav-links {
+        order: 10; width: 100%;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.15rem;
+        max-height: 0; overflow: hidden;
+        transition: max-height 0.28s ease, padding 0.28s ease;
+        padding: 0;
+      }
+      .nav-links.open {
+        max-height: 200px;
+        padding: 0.5rem 0 0.75rem;
+        border-top: 1px solid rgba(75,44,32,0.08);
+        margin-top: 0.4rem;
+      }
+      .nav-links a {
+        font-size: 0.8rem; font-weight: 600;
+        padding: 0.5rem 0.2rem; border-radius: 10px;
+        color: var(--coklat-tua); text-align: center;
+        display: flex; align-items: center; justify-content: center;
+        min-height: 2.4rem;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .navbar { padding: 0.65rem 1rem; }
+      .logo { font-size: 1.15rem; }
+      .logo img { width: 58px !important; height: 58px !important; }
+      #namaNav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a class="logo" href="index.html">
+        <img src="../assets/Logo Luwiko.png" alt="Luwiko Logo" width="86" height="86" style="border-radius:18px;" />
+        Luwiko
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Beranda</a>
+        <a href="menu.html">Kuliner</a>
+        <a href="buahtangan.html">Buah Tangan</a>
+        <a href="lokasi.html">Peta</a>
+        <a href="driver.html">Pesan Antar</a>
+        <a href="promo.html">Promo</a>
+        <a href="pesanan.html">Pesanan</a>
+        <a href="keranjang.html" id="cartLink">Keranjang</a>
+        <a href="pengaturan.html">Pengaturan</a>
+      </div>
+      <div class="nav-right">
+        <a href="akun.html" class="user-chip-nav">
+          <div class="avatar-sm" id="avatarNav">?</div>
+          <span id="namaNav">Akun</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-wrap">
+      <!-- Kiri: Login/Register / Profil -->
+      <div>
+        <!-- Panel login/register (tampil saat belum login) -->
+        <div class="auth-panel" id="authPanel">
+          <h2 style="margin:0 0 1.2rem;color:var(--coklat-tua);">👤 Masuk ke Akun</h2>
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-form="login">Masuk</button>
+            <button class="auth-tab" data-form="register">Daftar</button>
+          </div>
+
+          <!-- Form Login -->
+          <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label for="loginEmail">Email</label>
+              <input id="loginEmail" type="email" placeholder="email@kamu.com" required />
+            </div>
+            <div class="form-group">
+              <label for="loginPass">Kata Sandi</label>
+              <input id="loginPass" type="password" placeholder="••••••••" required />
+            </div>
+            <button class="btn-auth" type="submit">Masuk Sekarang</button>
+            <p style="text-align:center;margin-top:1rem;font-size:0.88rem;color:var(--muted);">
+              <a href="#" style="color:var(--orange-pastel);text-decoration:none;font-weight:600;">Lupa kata sandi?</a>
+            </p>
+          </form>
+
+          <!-- Form Register (hidden) -->
+          <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label for="regName">Nama Lengkap</label>
+              <input id="regName" type="text" placeholder="Nama kamu" required />
+            </div>
+            <div class="form-group">
+              <label for="regEmail">Email</label>
+              <input id="regEmail" type="email" placeholder="email@kamu.com" required />
+            </div>
+            <div class="form-group">
+              <label for="regPhone">Nomor HP</label>
+              <input id="regPhone" type="tel" placeholder="+62 812-xxxx-xxxx" required />
+            </div>
+            <div class="form-group">
+              <label for="regPass">Kata Sandi</label>
+              <input id="regPass" type="password" placeholder="Min. 8 karakter" required minlength="8" />
+            </div>
+            <button class="btn-auth" type="submit">Daftar Sekarang</button>
+          </form>
+        </div>
+
+        <!-- Panel profil (tampil setelah login) -->
+        <div class="profile-panel" id="profilePanel">
+          <div class="profile-header">
+            <div class="avatar" id="avatarInitial">S</div>
+            <div>
+              <p class="profile-name" id="profileName">Shamaya</p>
+              <p class="profile-email" id="profileEmail">namiira.shamaya@gmail.com</p>
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat-box"><strong id="statPesanan">0</strong><span>Pesanan</span></div>
+            <div class="stat-box"><strong id="statFavorit">0</strong><span>Favorit</span></div>
+            <div class="stat-box"><strong id="statVoucher">0</strong><span>Voucher</span></div>
+          </div>
+
+          <div class="profile-form">
+            <div class="form-group">
+              <label>Nama Lengkap</label>
+              <input type="text" id="editName" value="Shamaya" />
+            </div>
+            <div class="form-group">
+              <label>Nomor HP</label>
+              <input type="tel" id="editPhone" value="+62 812-3456-7890" />
+            </div>
+            <div class="form-group">
+              <label>Alamat Pengiriman</label>
+              <input type="text" id="editAddress" value="Jl. Raya Darmo No. 10, Surabaya" />
+            </div>
+            <div>
+              <button class="btn-save" onclick="saveProfile()">Simpan Perubahan</button>
+              <button class="btn-logout" onclick="logout()">Keluar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kanan: Navigasi cepat -->
+      <div class="quick-links" id="quickLinks">
+        <div class="section-card">
+          <h3>📋 Aktivitas Saya</h3>
+          <div class="link-list">
+            <a class="link-item" href="pesanan.html">
+              <span>🛵 Pesanan Aktif</span><span id="labelPesananAktif">→</span>
+            </a>
+            <a class="link-item" href="pesanan.html">
+              <span>📦 Riwayat Pesanan</span><span id="labelRiwayat">→</span>
+            </a>
+            <a class="link-item" href="keranjang.html">
+              <span>🛒 Keranjang</span><span id="labelKeranjang">→</span>
+            </a>
+            <a class="link-item" href="favorit.html">
+              <span>❤️ Favorit & Wishlist</span><span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>⚙️ Pengaturan & Info</h3>
+          <div class="link-list">
+            <a class="link-item" href="pengaturan.html">
+              <span>🔧 Pengaturan & Aksesibilitas</span><span>→</span>
+            </a>
+            <a class="link-item" href="promo.html">
+              <span>🎟️ Voucher Saya</span><span>→</span>
+            </a>
+            <a class="link-item" href="informasi.html">
+              <span>ℹ️ Informasi & Cuaca</span><span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>🆘 Bantuan</h3>
+          <div class="link-list">
+            <a class="link-item" href="https://wa.me/6281213519210" target="_blank">
+              <span>💬 Hubungi Kami</span><span>WhatsApp →</span>
+            </a>
+            <a class="link-item" href="faq.html">
+              <span>❓ FAQ</span><span>→</span>
+            </a>
+            <a class="link-item" href="syarat.html">
+              <span>📜 Syarat & Kebijakan</span><span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <h3>Luwiko</h3>
+        <p>Food delivery makanan khas Surabaya dengan desain modern dan nuansa lokal.</p>
+      </div>
+      <div>
+        <h3>Kontak</h3>
+        <ul>
+          <li>Email: info@luwiko.id</li>
+          <li>Telepon: +62 812-1351-9210</li>
+          <li>Surabaya, Jawa Timur</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ikuti Kami</h3>
+        <div style="display:flex;gap:1rem;margin-top:0.8rem;">
+          <a href="#" style="color:#f2d7c5;text-decoration:none;font-weight:600;">Instagram</a>
+          <a href="#" style="color:#f2d7c5;text-decoration:none;font-weight:600;">Facebook</a>
+          <a href="#" style="color:#f2d7c5;text-decoration:none;font-weight:600;">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Hamburger menu ────────────────────────────────────────────────────────
+    (function() {
+      var btn = document.getElementById('hamburger');
+      var menu = document.getElementById('navLinks');
+      if (btn && menu) {
+        btn.addEventListener('click', function() {
+          btn.classList.toggle('open');
+          menu.classList.toggle('open');
+        });
+        menu.querySelectorAll('a').forEach(function(a) {
+          a.addEventListener('click', function() {
+            btn.classList.remove('open');
+            menu.classList.remove('open');
+          });
+        });
+      }
+    })();
+
+    if (sessionStorage.getItem('customer_login') !== 'true') {
+      window.location.href = 'login.html';
+    }
+
+    const nama   = sessionStorage.getItem('customer_nama')  || 'Pengguna';
+    const email  = sessionStorage.getItem('customer_email') || '';
+    const custId = sessionStorage.getItem('customer_id');
+
+    document.getElementById('authPanel').style.display     = 'none';
+    document.getElementById('profilePanel').style.display  = 'block';
+    document.getElementById('profileName').textContent     = nama;
+    document.getElementById('profileEmail').textContent    = email;
+    document.getElementById('avatarInitial').textContent   = nama.charAt(0).toUpperCase();
+    document.getElementById('editName').value              = nama;
+    document.getElementById('editPhone').value             = '';
+    document.getElementById('editAddress').value           = '';
+
+    async function loadProfile() {
+      if (!custId) return;
+      try {
+        const r = await fetch('/api/customer/' + custId);
+        const d = await r.json();
+        if (!d.sukses) return;
+        const c = d.customer;
+        document.getElementById('editName').value          = c.nama   || '';
+        document.getElementById('editPhone').value         = c.hp     || '';
+        document.getElementById('editAddress').value       = c.alamat || '';
+        document.getElementById('profileName').textContent    = c.nama  || nama;
+        document.getElementById('profileEmail').textContent   = c.email || email;
+        document.getElementById('avatarInitial').textContent  = (c.nama || nama).charAt(0).toUpperCase();
+      } catch {}
+    }
+
+    async function saveProfile() {
+      const n = document.getElementById('editName').value.trim();
+      const h = document.getElementById('editPhone').value.trim();
+      const a = document.getElementById('editAddress').value.trim();
+      if (!n) return;
+
+      if (custId) {
+        try {
+          await fetch('/api/customer/' + custId, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nama: n, hp: h, alamat: a })
+          });
+        } catch {}
+      }
+
+      sessionStorage.setItem('customer_nama', n);
+      document.getElementById('profileName').textContent   = n;
+      document.getElementById('avatarInitial').textContent = n.charAt(0).toUpperCase();
+      alert('Profil berhasil diperbarui!');
+    }
+
+    function logout() {
+      ['customer_id', 'customer_nama', 'customer_email', 'customer_login']
+        .forEach(k => sessionStorage.removeItem(k));
+      window.location.href = 'index.html';
+    }
+
+    loadProfile();
+
+    async function loadAktivitas() {
+      // Keranjang dari localStorage
+      const keranjang = JSON.parse(localStorage.getItem('luwiko_keranjang') || '[]');
+      const jmlKeranjang = keranjang.reduce((s, c) => s + (c.jumlah || 1), 0);
+      const elKeranjang = document.getElementById('labelKeranjang');
+      if (elKeranjang) elKeranjang.textContent = jmlKeranjang > 0 ? `${jmlKeranjang} item →` : '→';
+
+      // Pesanan dari API
+      if (!custId) return;
+      try {
+        const r    = await fetch('/api/pesanan?customer_id=' + custId);
+        const list = await r.json();
+        if (!Array.isArray(list)) return;
+
+        const aktif = list.filter(p => ['menunggu','diproses','dikirim'].includes(p.status)).length;
+        const total = list.length;
+
+        document.getElementById('statPesanan').textContent    = total;
+        const elAktif = document.getElementById('labelPesananAktif');
+        const elRiwayat = document.getElementById('labelRiwayat');
+        if (elAktif)   elAktif.textContent   = aktif  > 0 ? `${aktif} pesanan →`    : '→';
+        if (elRiwayat) elRiwayat.textContent = total   > 0 ? `${total} transaksi →`  : '→';
+      } catch {}
+    }
+
+    loadAktivitas();
+
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const currentPage = location.pathname.split('/').pop() || 'index.html';
+    navLinks.forEach(link => {
+      if (link.getAttribute('href').split('/').pop() === currentPage) link.classList.add('active');
+    });
+    (function(){
+      const n = sessionStorage.getItem('customer_nama') || 'Akun';
+      const el = document.getElementById('namaNav');
+      const av = document.getElementById('avatarNav');
+      if(el) el.textContent = n;
+      if(av) av.textContent = n.charAt(0).toUpperCase();
+    })();
+  </script>
+  <script>(function(){if(localStorage.getItem("luwiko_theme")==="dark")document.documentElement.classList.add("dark")})()</script>
+</body>
+</html>
+
+
+

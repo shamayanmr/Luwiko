@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luwiko | Palette Test</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #e8e0d8; padding: 2rem 1rem; }
+    h1 { text-align: center; font-size: 1rem; font-weight: 700; color: #4b2c20; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2rem; opacity: 0.6; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem; max-width: 1400px; margin: 0 auto; }
+
+    .variant { border-radius: 24px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+    .variant-label { text-align: center; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.6rem; opacity: 0.55; color: #4b2c20; }
+
+    /* ─── SHARED COMPONENT STYLES ─── */
+    .v-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.9rem 1.2rem;
+    }
+    .v-logo { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.1rem; }
+    .v-logo img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
+    .v-links { display: flex; gap: 0.2rem; }
+    .v-link { font-size: 0.78rem; font-weight: 600; padding: 0.35rem 0.7rem; border-radius: 999px; }
+    .v-link.active { color: white; }
+    .v-chip { display: flex; align-items: center; gap: 0.35rem; border-radius: 999px; padding: 0.3rem 0.7rem 0.3rem 0.35rem; font-size: 0.78rem; font-weight: 700; }
+    .v-avatar { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 0.65rem; font-weight: 800; color: white; }
+
+    .v-body { padding: 1.2rem; display: grid; gap: 0.8rem; }
+
+    .v-hero { border-radius: 16px; padding: 1.2rem 1.4rem; }
+    .v-hero-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .v-hero h2 { font-size: 1.3rem; font-weight: 800; line-height: 1.2; margin-bottom: 0.3rem; }
+    .v-hero p { font-size: 0.8rem; opacity: 0.7; }
+
+    .v-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .v-card { border-radius: 14px; padding: 0.9rem; }
+    .v-card-emoji { font-size: 1.6rem; margin-bottom: 0.4rem; }
+    .v-card-name { font-size: 0.82rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .v-card-price { font-size: 0.75rem; font-weight: 600; opacity: 0.65; margin-bottom: 0.5rem; }
+    .v-btn { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 999px; border: none; cursor: pointer; }
+
+    .v-footer { padding: 0.8rem 1.2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; font-weight: 600; opacity: 0.7; }
+
+
+    /* ═══════════════════════════════════════════
+       A — CURRENT (Cream dominant)
+       bg: cream  |  accent: orange  |  btn: green
+    ═══════════════════════════════════════════ */
+    .vA { background: #f2e6d4; }
+    .vA .v-nav  { background: rgba(242,230,212,0.96); border-bottom: 1px solid rgba(75,44,32,0.1); }
+    .vA .v-logo { color: #4b2c20; }
+    .vA .v-link { color: #75534b; }
+    .vA .v-link:hover { background: rgba(75,44,32,0.07); }
+    .vA .v-link.active { background: #ff9f5a; }
+    .vA .v-chip { background: rgba(75,44,32,0.08); border: 1.5px solid rgba(75,44,32,0.12); color: #4b2c20; }
+    .vA .v-avatar { background: #ff9f5a; }
+    .vA .v-hero { background: white; }
+    .vA .v-hero-tag { color: #ff9f5a; }
+    .vA .v-hero h2 { color: #4b2c20; }
+    .vA .v-hero p { color: #75534b; }
+    .vA .v-card { background: white; }
+    .vA .v-card-name { color: #4b2c20; }
+    .vA .v-btn { background: #9bcf8b; color: #4b2c20; }
+    .vA .v-footer { background: #4b2c20; color: #f2e6d4; }
+
+
+    /* ═══════════════════════════════════════════
+       B — ORANGE BOLD
+       bg: orange-wash  |  navbar: dark brown filled  |  btn: cream
+    ═══════════════════════════════════════════ */
+    .vB { background: #fff5ec; }
+    .vB .v-nav  { background: #4b2c20; }
+    .vB .v-logo { color: #f2e6d4; }
+    .vB .v-link { color: rgba(242,230,212,0.65); }
+    .vB .v-link.active { background: #ff9f5a; color: white; }
+    .vB .v-chip { background: rgba(255,159,90,0.18); border: 1.5px solid rgba(255,159,90,0.35); color: #ff9f5a; }
+    .vB .v-avatar { background: #ff9f5a; }
+    .vB .v-hero { background: linear-gradient(135deg, #ff9f5a, #e07a3a); color: white; }
+    .vB .v-hero-tag { color: rgba(255,255,255,0.75); }
+    .vB .v-hero h2 { color: white; }
+    .vB .v-hero p { color: rgba(255,255,255,0.8); }
+    .vB .v-card { background: white; border: 1px solid rgba(255,159,90,0.15); }
+    .vB .v-card-name { color: #4b2c20; }
+    .vB .v-btn { background: #4b2c20; color: white; }
+    .vB .v-footer { background: #ff9f5a; color: white; }
+
+
+    /* ═══════════════════════════════════════════
+       C — GREEN EARTH
+       bg: hijau muda  |  accent: green  |  cta: orange
+    ═══════════════════════════════════════════ */
+    .vC { background: #edf6e9; }
+    .vC .v-nav  { background: rgba(237,246,233,0.96); border-bottom: 1px solid rgba(75,44,32,0.08); }
+    .vC .v-logo { color: #2e5e25; }
+    .vC .v-link { color: #5a7a55; }
+    .vC .v-link.active { background: #9bcf8b; color: #2e5e25; }
+    .vC .v-chip { background: rgba(155,207,139,0.2); border: 1.5px solid rgba(155,207,139,0.5); color: #2e5e25; }
+    .vC .v-avatar { background: #9bcf8b; color: #2e5e25; }
+    .vC .v-hero { background: linear-gradient(135deg, #9bcf8b, #6aad5a); }
+    .vC .v-hero-tag { color: rgba(255,255,255,0.8); }
+    .vC .v-hero h2 { color: white; }
+    .vC .v-hero p { color: rgba(255,255,255,0.8); }
+    .vC .v-card { background: white; }
+    .vC .v-card-name { color: #2e5e25; }
+    .vC .v-btn { background: #ff9f5a; color: white; }
+    .vC .v-footer { background: #2e5e25; color: #edf6e9; }
+
+
+    /* ═══════════════════════════════════════════
+       D — DARK COKLAT (Rich / Premium)
+       bg: dark brown  |  card: warm cream  |  accent: orange
+    ═══════════════════════════════════════════ */
+    .vD { background: #2e1810; }
+    .vD .v-nav  { background: rgba(46,24,16,0.95); border-bottom: 1px solid rgba(255,159,90,0.12); }
+    .vD .v-logo { color: #f2e6d4; }
+    .vD .v-link { color: rgba(242,230,212,0.55); }
+    .vD .v-link.active { background: #ff9f5a; color: white; }
+    .vD .v-chip { background: rgba(255,159,90,0.12); border: 1.5px solid rgba(255,159,90,0.25); color: #ff9f5a; }
+    .vD .v-avatar { background: #ff9f5a; }
+    .vD .v-hero { background: rgba(255,159,90,0.1); border: 1px solid rgba(255,159,90,0.15); }
+    .vD .v-hero-tag { color: #ff9f5a; }
+    .vD .v-hero h2 { color: #f2e6d4; }
+    .vD .v-hero p { color: rgba(242,230,212,0.6); }
+    .vD .v-card { background: #3d2015; }
+    .vD .v-card-name { color: #f2e6d4; }
+    .vD .v-card-price { color: rgba(242,230,212,0.6); }
+    .vD .v-btn { background: #ff9f5a; color: white; }
+    .vD .v-footer { background: rgba(0,0,0,0.25); color: rgba(242,230,212,0.6); }
+
+    /* ═══════════════════════════════════════════
+       E — LOGO MATCH Light
+       orange-red primary | yellow-green accent | warm white bg
+    ═══════════════════════════════════════════ */
+    .vE { background: #fff8f4; }
+    .vE .v-nav  { background: rgba(255,248,244,0.96); border-bottom: 1px solid rgba(255,60,0,0.1); }
+    .vE .v-logo { color: #cc2200; }
+    .vE .v-link { color: #994400; }
+    .vE .v-link.active { background: linear-gradient(135deg,#ff6600,#ff2200); color: white; }
+    .vE .v-chip { background: rgba(255,60,0,0.08); border: 1.5px solid rgba(255,60,0,0.18); color: #cc2200; }
+    .vE .v-avatar { background: linear-gradient(135deg,#ff6600,#ff2200); }
+    .vE .v-hero { background: linear-gradient(135deg,#ff6600,#cc2200); }
+    .vE .v-hero-tag { color: rgba(255,255,255,0.75); }
+    .vE .v-hero h2 { color: white; }
+    .vE .v-hero p { color: rgba(255,255,255,0.75); }
+    .vE .v-card { background: white; border: 1px solid rgba(255,60,0,0.08); }
+    .vE .v-card-name { color: #1a0800; }
+    .vE .v-card-price { color: #994400; }
+    .vE .v-btn { background: #b8cc00; color: #1a0800; }
+    .vE .v-footer { background: #cc2200; color: rgba(255,240,230,0.85); }
+
+    /* ═══════════════════════════════════════════
+       F — LOGO MATCH Dark
+       pitch dark | orange-red glow | yellow-green pop
+    ═══════════════════════════════════════════ */
+    .vF { background: #100500; }
+    .vF .v-nav  { background: rgba(16,5,0,0.97); border-bottom: 1px solid rgba(255,70,0,0.1); }
+    .vF .v-logo { color: #fff0e8; }
+    .vF .v-link { color: rgba(255,240,230,0.35); }
+    .vF .v-link.active { background: linear-gradient(135deg,#ff6600,#ff2200); color: white; }
+    .vF .v-chip { background: rgba(255,70,0,0.12); border: 1.5px solid rgba(255,70,0,0.22); color: #ff6600; }
+    .vF .v-avatar { background: linear-gradient(135deg,#ff6600,#ff2200); }
+    .vF .v-hero { background: rgba(255,70,0,0.1); border: 1px solid rgba(255,70,0,0.15); }
+    .vF .v-hero-tag { color: #ff6600; }
+    .vF .v-hero h2 { color: #fff0e8; }
+    .vF .v-hero p { color: rgba(255,240,230,0.45); }
+    .vF .v-card { background: #1e0c02; border: 1px solid rgba(255,255,255,0.04); }
+    .vF .v-card-name { color: #fff0e8; }
+    .vF .v-card-price { color: rgba(255,240,230,0.4); }
+    .vF .v-btn { background: #b8cc00; color: #100500; }
+    .vF .v-footer { background: rgba(0,0,0,0.5); color: rgba(255,240,230,0.3); }
+  </style>
+</head>
+<body>
+  <h1>Luwiko — Palette Exploration</h1>
+
+  <div class="grid">
+
+    <!-- A: CURRENT -->
+    <div>
+      <div class="variant-label">A — Current (Cream)</div>
+      <div class="variant vA">
+        <div class="v-nav">
+          <div class="v-logo">
+            <img src="../assets/Logo Luwiko.png" alt="logo" />
+            Luwiko
+          </div>
+          <div class="v-links">
+            <span class="v-link active">Beranda</span>
+            <span class="v-link">Kuliner</span>
+            <span class="v-link">Promo</span>
+          </div>
+          <div class="v-chip">
+            <div class="v-avatar">S</div>
+            Shamaya
+          </div>
+        </div>
+        <div class="v-body">
+          <div class="v-hero">
+            <div class="v-hero-tag">🍜 Kuliner Khas Surabaya</div>
+            <h2>Temukan makanan terbaik Surabaya</h2>
+            <p>Dari rawon hingga rujak cingur, semua ada di sini.</p>
+          </div>
+          <div class="v-cards">
+            <div class="v-card">
+              <div class="v-card-emoji">🍲</div>
+              <div class="v-card-name">Rawon Bu Dar</div>
+              <div class="v-card-price">Rp 25.000</div>
+              <button class="v-btn">+ Keranjang</button>
+            </div>
+            <div class="v-card">
+              <div class="v-card-emoji">🥗</div>
+              <div class="v-card-name">Rujak Cingur</div>
+              <div class="v-card-price">Rp 18.000</div>
+              <button class="v-btn">+ Keranjang</button>
+            </div>
+          </div>
+        </div>
+        <div class="v-footer">
+          <span>© 2025 Luwiko</span><span>Surabaya, Jawa Timur</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- B: ORANGE BOLD -->
+    <div>
+      <div class="variant-label">B — Orange Bold</div>
+      <div class="variant vB">
+        <div class="v-nav">
+          <div class="v-logo">
+            <img src="../assets/Logo Luwiko.png" alt="logo" />
+            Luwiko
+          </div>
+          <div class="v-links">
+            <span class="v-link active">Beranda</span>
+            <span class="v-link" style="color:rgba(242,230,212,0.65)">Kuliner</span>
+            <span class="v-link" style="color:rgba(242,230,212,0.65)">Promo</span>
+          </div>
+          <div class="v-chip">
+            <div class="v-avatar">S</div>
+            Shamaya
+          </div>
+        </div>
+        <div class="v-body">
+          <div class="v-hero">
+            <div class="v-hero-tag">🍜 Kuliner Khas Surabaya</div>
+            <h2>Temukan makanan terbaik Surabaya</h2>
+            <p>Dari rawon hingga rujak cingur, semua ada di sini.</p>
+          </div>
+          <div class="v-cards">
+            <div class="v-card">
+              <div class="v-card-emoji">🍲</div>
+              <div class="v-card-name">Rawon Bu Dar</div>
+              <div class="v-card-price">Rp 25.000</div>
+              <button class="v-btn">+ Keranjang</button>
+            </div>
+            <div class="v-card">
+              <div class="v-card-emoji">🥗</div>
+              <div class="v-card-name">Rujak Cingur</div>
+              <div class="v-card-price">Rp 18.000</div>
+              <button class="v-btn">+ Keranjang</button>
+            </div>
+          </div>
+        </div>
+        <div class="v-footer">
+          <span>© 2025 Luwiko</span><span>Surabaya, Jawa Timur</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- C: GREEN EARTH -->
+    <div>
+      <div class="variant-label">C — Green Earth</div>
+      <div class="variant vC">
+        <div class="v-nav">
+          <div class="v-logo">
+            <img src="../assets/Logo Luwiko.png" alt="logo" />
+            Luwiko
+          </div>
+          <div class="v-links">
+            <span class="v-link active">Beranda</span>
+            <span class="v-link">Kuliner</span>
+            <span class="v-link">Promo</span>
+          </div>
+          <div class="v-chip">
+            <div class="v-avatar">S</div>
+            Shamaya
+          </div>
+        </div>
+        <div class="v-body">
+          <div class="v-hero">
+            <div class="v-hero-tag">🍜 Kuliner Khas Surabaya</div>
+            <h2>Temukan makanan terbaik Surabaya</h2>
+            <p>Dari rawon hingga rujak cingur, semua ada di sini.</p>
+          </div>
+          <div class="v-cards">
+            <div class="v-card">
+              <div class="v-card-emoji">🍲</div>
+              <div class="v-card-name">Rawon Bu Dar</div>
+              <div class="v-card-price">Rp 25.000</div>
+              <button class="v-btn">+ Keranjang</button>
+            </div>
+            <div class="v-card">
+              <div class="v-card-emoji">🥗</div>
+              <div class="v-card-name">Rujak Cingur</div>
+              <div class="v-card-price">Rp 18.000</div>
+              <button class="v-btn">+ Keranjang</button>
+            </div>
+          </div>
+        </div>
+        <div class="v-footer">
+          <span>© 2025 Luwiko</span><span>Surabaya, Jawa Timur</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- D: DARK COKLAT -->
+    <div>
+      <div class="variant-label">D — Dark Coklat (Premium)</div>
+      <div class="variant vD">
+        <div class="v-nav">
+          <div class="v-logo">
+            <img src="../assets/Logo Luwiko.png" alt="logo" />
+            Luwiko
+          </div>
+          <div class="v-links">
+            <span class="v-link active">Beranda</span>
+            <span class="v-link" style="color:rgba(242,230,212,0.45)">Kuliner</span>
+            <span class="v-link" style="color:rgba(242,230,212,0.45)">Promo</span>
+          </div>
+          <div class="v-chip">
+            <div class="v-avatar">S</div>
+            <span style="color:#ff9f5a">Shamaya</span>
+          </div>
+        </div>
+        <div class="v-body">
+          <div class="v-hero">
+            <div class="v-hero-tag">🍜 Kuliner Khas Surabaya</div>
+            <h2>Temukan makanan terbaik Surabaya</h2>
+            <p>Dari rawon hingga rujak cingur, semua ada di sini.</p>
+          </div>
+          <div class="v-cards">
+            <div class="v-card">
+              <div class="v-card-emoji">🍲</div>
+              <div class="v-card-name">Rawon Bu Dar</div>
+              <div class="v-card-price">Rp 25.000</div>
+              <button class="v-btn">+ Keranjang</button>
+            </div>
+            <div class="v-card">
+              <div class="v-card-emoji">🥗</div>
+              <div class="v-card-name">Rujak Cingur</div>
+              <div class="v-card-price">Rp 18.000</div>
+              <button class="v-btn">+ Keranjang</button>
+            </div>
+          </div>
+        </div>
+        <div class="v-footer">
+          <span>© 2025 Luwiko</span><span>Surabaya, Jawa Timur</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- E: LOGO MATCH LIGHT -->
+    <div>
+      <div class="variant-label">E — Logo Match (Light)</div>
+      <div class="variant vE">
+        <div class="v-nav">
+          <div class="v-logo"><img src="../assets/Logo Luwiko.png" alt="logo" />Luwiko</div>
+          <div class="v-links">
+            <span class="v-link active">Beranda</span>
+            <span class="v-link">Kuliner</span>
+            <span class="v-link">Promo</span>
+          </div>
+          <div class="v-chip"><div class="v-avatar">S</div>Shamaya</div>
+        </div>
+        <div class="v-body">
+          <div class="v-hero">
+            <div class="v-hero-tag">🍜 Kuliner Khas Surabaya</div>
+            <h2>Temukan makanan terbaik Surabaya</h2>
+            <p>Dari rawon hingga rujak cingur, semua ada di sini.</p>
+          </div>
+          <div class="v-cards">
+            <div class="v-card">
+              <div class="v-card-emoji">🍲</div>
+              <div class="v-card-name">Rawon Bu Dar</div>
+              <div class="v-card-price">Rp 25.000</div>
+              <button class="v-btn">+ Keranjang</button>
+            </div>
+            <div class="v-card">
+              <div class="v-card-emoji">🥗</div>
+              <div class="v-card-name">Rujak Cingur</div>
+              <div class="v-card-price">Rp 18.000</div>
+              <button class="v-btn">+ Keranjang</button>
+            </div>
+          </div>
+        </div>
+        <div class="v-footer"><span>© 2025 Luwiko</span><span>Surabaya, Jawa Timur</span></div>
+      </div>
+    </div>
+
+    <!-- F: LOGO MATCH DARK -->
+    <div>
+      <div class="variant-label" style="color:#ff6600;opacity:0.5;">F — Logo Match (Dark)</div>
+      <div class="variant vF">
+        <div class="v-nav">
+          <div class="v-logo"><img src="../assets/Logo Luwiko.png" alt="logo" />Luwiko</div>
+          <div class="v-links">
+            <span class="v-link active">Beranda</span>
+            <span class="v-link">Kuliner</span>
+            <span class="v-link">Promo</span>
+          </div>
+          <div class="v-chip"><div class="v-avatar">S</div>Shamaya</div>
+        </div>
+        <div class="v-body">
+          <div class="v-hero">
+            <div class="v-hero-tag">🍜 Kuliner Khas Surabaya</div>
+            <h2>Temukan makanan terbaik Surabaya</h2>
+            <p>Dari rawon hingga rujak cingur, semua ada di sini.</p>
+          </div>
+          <div class="v-cards">
+            <div class="v-card">
+              <div class="v-card-emoji">🍲</div>
+              <div class="v-card-name">Rawon Bu Dar</div>
+              <div class="v-card-price">Rp 25.000</div>
+              <button class="v-btn">+ Keranjang</button>
+            </div>
+            <div class="v-card">
+              <div class="v-card-emoji">🥗</div>
+              <div class="v-card-name">Rujak Cingur</div>
+              <div class="v-card-price">Rp 18.000</div>
+              <button class="v-btn">+ Keranjang</button>
+            </div>
+          </div>
+        </div>
+        <div class="v-footer"><span>© 2025 Luwiko</span><span>Surabaya, Jawa Timur</span></div>
+      </div>
+    </div>
+
+  </div>
+  <script>(function(){if(localStorage.getItem("luwiko_theme")==="dark")document.documentElement.classList.add("dark")})()</script>
+</body>
+</html>

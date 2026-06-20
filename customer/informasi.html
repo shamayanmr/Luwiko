@@ -1,0 +1,533 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luwiko | Informasi Pendukung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coklat-tua: #4b2c20;
+      --cream: #f2e6d4;
+      --orange-pastel: #ff9f5a;
+      --hijau-pastel: #9bcf8b;
+      --abu-muda: #f7f2ec;
+      --text: #31201a;
+      --muted: #75534b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--abu-muda) 100%);
+      color: var(--text);
+    }
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(242, 230, 212, 0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(75,44,32,0.1);
+    }
+    .navbar {
+      max-width: 1200px; margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      text-decoration: none; color: var(--coklat-tua);
+      font-weight: 800; font-size: 1.9rem; letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .logo img { width: 72px; height: 72px; border-radius: 18px; object-fit: cover; }
+    .nav-links { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-weight: 600;
+      font-size: 0.88rem; padding: 0.45rem 0.9rem; border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { background: rgba(75,44,32,0.07); color: var(--coklat-tua); }
+    .nav-links a.active { background: var(--orange-pastel); color: white; }
+    .user-chip-nav {
+      display: flex; align-items: center; gap: 0.45rem;
+      background: rgba(75,44,32,0.08); border: 1.5px solid rgba(75,44,32,0.12);
+      border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+      text-decoration: none; color: var(--coklat-tua);
+      font-weight: 700; font-size: 0.85rem; white-space: nowrap; flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .user-chip-nav:hover { background: rgba(75,44,32,0.14); }
+    .avatar-sm {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--orange-pastel); color: white;
+      font-size: 0.75rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .page-wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+    .page-hero { padding: 1.6rem 0 1.2rem; }
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 0.4rem 0 0.4rem; color: var(--coklat-tua); letter-spacing: -0.04em;
+    }
+    /* Cuaca card */
+    .weather-card {
+      border-radius: 28px; overflow: hidden;
+      background: linear-gradient(135deg, #2980b9, #6dd5fa);
+      color: white; padding: 2rem;
+      margin-bottom: 2rem;
+      display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center;
+    }
+    .weather-city { font-size: 1rem; opacity: 0.85; font-weight: 600; margin: 0 0 0.3rem; }
+    .weather-temp { font-size: 3.5rem; font-weight: 900; margin: 0; line-height: 1; }
+    .weather-desc { font-size: 1.1rem; margin: 0.4rem 0 0; opacity: 0.9; }
+    .weather-detail {
+      display: flex; gap: 1.2rem; margin-top: 1rem; flex-wrap: wrap;
+    }
+    .weather-detail span {
+      background: rgba(255,255,255,0.2); border-radius: 10px;
+      padding: 0.35rem 0.8rem; font-size: 0.85rem; font-weight: 600;
+    }
+    .weather-icon { font-size: 5rem; opacity: 0.9; }
+    .weather-advice {
+      background: rgba(255,255,255,0.18); border-radius: 16px;
+      padding: 0.9rem 1.2rem; margin-top: 1rem;
+      font-size: 0.9rem; font-style: italic; opacity: 0.9;
+    }
+    /* Section */
+    .section-title {
+      font-size: 1.5rem; color: var(--coklat-tua);
+      margin: 0 0 1.2rem; font-weight: 700;
+    }
+    /* Event grid */
+    .event-grid {
+      display: grid; gap: 1.2rem;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      margin-bottom: 2.5rem;
+    }
+    .event-card {
+      background: white; border-radius: 24px;
+      box-shadow: 0 12px 28px rgba(75,44,32,0.09);
+      overflow: hidden;
+    }
+    .event-header {
+      padding: 1.3rem 1.4rem 0;
+      display: flex; justify-content: space-between; align-items: flex-start;
+    }
+    .event-emoji { font-size: 2.5rem; }
+    .event-tag {
+      font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.7rem;
+      border-radius: 999px; white-space: nowrap;
+    }
+    .tag-kuliner { background: rgba(255,159,90,0.2); color: #b35000; }
+    .tag-budaya  { background: rgba(155,207,139,0.25); color: #2e7d32; }
+    .tag-wisata  { background: rgba(41,128,185,0.15); color: #1a5f8a; }
+    .event-body { padding: 1rem 1.4rem; }
+    .event-body h3 { margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--coklat-tua); }
+    .event-body p { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.88rem; }
+    .event-meta { display: flex; gap: 0.8rem; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); }
+    .event-footer { padding: 0 1.4rem 1.3rem; }
+    .btn-event {
+      width: 100%; border: none; border-radius: 18px;
+      padding: 0.8rem; font-weight: 700; cursor: pointer;
+      background: var(--cream); color: var(--coklat-tua);
+      transition: background 0.2s;
+    }
+    .btn-event:hover { background: rgba(255,159,90,0.15); }
+    /* Wisata kuliner */
+    .wisata-grid {
+      display: grid; gap: 1.2rem;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      margin-bottom: 2.5rem;
+    }
+    .wisata-card {
+      background: white; border-radius: 24px;
+      box-shadow: 0 12px 28px rgba(75,44,32,0.09);
+      padding: 1.4rem;
+      border-top: 4px solid var(--orange-pastel);
+    }
+    .wisata-route {
+      display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0.8rem 0;
+    }
+    .route-stop {
+      background: var(--abu-muda); border-radius: 10px;
+      padding: 0.3rem 0.7rem; font-size: 0.8rem; color: var(--muted);
+      display: flex; align-items: center; gap: 0.3rem;
+    }
+    .route-arrow { color: var(--orange-pastel); font-weight: 700; }
+    .wisata-info { display: flex; gap: 1rem; margin: 0.8rem 0; font-size: 0.88rem; color: var(--muted); }
+    .wisata-price { font-weight: 800; font-size: 1.1rem; color: var(--coklat-tua); margin: 0.5rem 0; }
+    .btn-wisata {
+      width: 100%; border: none; border-radius: 18px;
+      padding: 0.85rem; font-weight: 700; cursor: pointer;
+      background: var(--orange-pastel); color: white;
+      transition: transform 0.2s;
+    }
+    .btn-wisata:hover { transform: translateY(-2px); }
+    .footer {
+      background: var(--coklat-tua); color: #f7efe8;
+      padding: 2rem 1.5rem 2.5rem;
+    }
+    .footer-content {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem;
+    }
+    .footer-content div { min-width: 220px; }
+    .footer h3 { margin-top: 0; font-size: 1.2rem; }
+    .footer p, .footer a, .footer li { color: #d6c2b3; font-size: 0.96rem; }
+    .footer ul { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 0.5rem; }
+    @media (max-width: 680px) {
+      .page-wrap { padding-left: 1rem; padding-right: 1rem; }
+      .weather-card { grid-template-columns: 1fr; }
+      .weather-icon { display: none; }
+      .event-grid { grid-template-columns: 1fr; }
+      .wisata-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .weather-temp { font-size: 2.4rem; }
+      .weather-detail { gap: 0.5rem; }
+      .weather-detail span { font-size: 0.78rem; padding: 0.25rem 0.6rem; }
+      .weather-card { padding: 1.3rem; border-radius: 20px; }
+      .wisata-price { font-size: 1rem; }
+    }
+
+    /* ── Nav right group ── */
+    .nav-right {
+      display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0;
+    }
+
+    /* ── Hamburger ── */
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer;
+      padding: 6px; flex-shrink: 0;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--coklat-tua); border-radius: 99px;
+      transition: transform 0.22s, opacity 0.22s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── Mobile responsive ── */
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .navbar { flex-wrap: wrap; }
+      .nav-links {
+        order: 10; width: 100%;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.15rem;
+        max-height: 0; overflow: hidden;
+        transition: max-height 0.28s ease, padding 0.28s ease;
+        padding: 0;
+      }
+      .nav-links.open {
+        max-height: 200px;
+        padding: 0.5rem 0 0.75rem;
+        border-top: 1px solid rgba(75,44,32,0.08);
+        margin-top: 0.4rem;
+      }
+      .nav-links a {
+        font-size: 0.8rem; font-weight: 600;
+        padding: 0.5rem 0.2rem; border-radius: 10px;
+        color: var(--coklat-tua); text-align: center;
+        display: flex; align-items: center; justify-content: center;
+        min-height: 2.4rem;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .navbar { padding: 0.65rem 1rem; }
+      .logo { font-size: 1.15rem; }
+      .logo img { width: 58px !important; height: 58px !important; }
+      #namaNav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a class="logo" href="index.html">
+        <img src="../assets/Logo Luwiko.png" alt="Luwiko Logo" width="86" height="86" style="border-radius:18px;" />
+        Luwiko
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Beranda</a>
+        <a href="menu.html">Kuliner</a>
+        <a href="buahtangan.html">Buah Tangan</a>
+        <a href="lokasi.html">Peta</a>
+        <a href="driver.html">Pesan Antar</a>
+        <a href="promo.html">Promo</a>
+        <a href="pesanan.html">Pesanan</a>
+        <a href="keranjang.html" id="cartLink">Keranjang</a>
+        <a href="pengaturan.html">Pengaturan</a>
+      </div>
+      <div class="nav-right">
+        <a href="akun.html" class="user-chip-nav">
+          <div class="avatar-sm" id="avatarNav">?</div>
+          <span id="namaNav">Akun</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-wrap">
+      <div class="page-hero">
+        <p style="margin:0 0 0.4rem;font-weight:700;color:var(--orange-pastel);">Info Terkini Surabaya</p>
+        <h1 class="hero-title">ℹ️ Informasi Pendukung</h1>
+        <p style="margin:0;color:var(--muted);">Cuaca terkini, event lokal, dan paket wisata kuliner Surabaya untuk aktivitas harianmu.</p>
+      </div>
+
+      <!-- Cuaca -->
+      <h2 class="section-title">🌤️ Cuaca Surabaya Hari Ini</h2>
+      <div class="weather-card" id="weatherCard">
+        <div>
+          <p class="weather-city">📍 Surabaya, Jawa Timur</p>
+          <p class="weather-temp" id="weatherTemp">32°C</p>
+          <p class="weather-desc" id="weatherDesc">Berawan sebagian, angin sepoi</p>
+          <div class="weather-detail">
+            <span id="weatherHumid">💧 Kelembapan: 74%</span>
+            <span id="weatherWind">🌬️ Angin: 14 km/j</span>
+            <span id="weatherVis">👁 Visibilitas: Baik</span>
+          </div>
+          <div class="weather-advice" id="weatherAdvice">
+            🍴 Cuaca bagus untuk makan di warung luar! Coba Rawon atau Soto Ayam segar hari ini.
+          </div>
+        </div>
+        <div class="weather-icon" id="weatherIcon">⛅</div>
+      </div>
+
+      <!-- Event lokal -->
+      <h2 class="section-title">🎪 Event Lokal Surabaya</h2>
+      <div class="event-grid">
+
+        <div class="event-card">
+          <div class="event-header">
+            <span class="event-emoji">🍜</span>
+            <span class="event-tag tag-kuliner">Kuliner</span>
+          </div>
+          <div class="event-body">
+            <h3>Festival Kuliner Surabaya 2026</h3>
+            <p>Festival makanan tradisional terbesar di Surabaya, menampilkan lebih dari 150 stan kuliner khas Jawa Timur.</p>
+            <div class="event-meta">
+              <span>📅 26–28 Apr 2026</span>
+              <span>📍 Grand City Mall</span>
+              <span>🕘 09.00–22.00</span>
+            </div>
+          </div>
+          <div class="event-footer">
+            <button class="btn-event" onclick="alert('Info tiket: Gratis masuk, nikmati semua stan kuliner!')">Lihat Detail</button>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-header">
+            <span class="event-emoji">🎭</span>
+            <span class="event-tag tag-budaya">Budaya</span>
+          </div>
+          <div class="event-body">
+            <h3>Pertunjukan Reog & Wayang</h3>
+            <p>Penampilan seni tradisional Jawa Timur di tengah kota, gratis untuk umum dalam rangka Hari Jadi Kota Surabaya.</p>
+            <div class="event-meta">
+              <span>📅 31 Mei 2026</span>
+              <span>📍 Taman Surya</span>
+              <span>🕕 17.00–21.00</span>
+            </div>
+          </div>
+          <div class="event-footer">
+            <button class="btn-event" onclick="alert('Event gratis! Tidak perlu tiket. Datang langsung ke Taman Surya.')">Lihat Detail</button>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-header">
+            <span class="event-emoji">🏪</span>
+            <span class="event-tag tag-wisata">Wisata</span>
+          </div>
+          <div class="event-body">
+            <h3>Pasar UMKM Weekend Surabaya</h3>
+            <p>Pameran produk UMKM lokal setiap akhir pekan, tersedia berbagai buah tangan, kerajinan, dan kuliner khas Surabaya.</p>
+            <div class="event-meta">
+              <span>📅 Setiap Sabtu–Minggu</span>
+              <span>📍 G-Walk Citraland</span>
+              <span>🕘 09.00–18.00</span>
+            </div>
+          </div>
+          <div class="event-footer">
+            <button class="btn-event" onclick="alert('Pasar UMKM terbuka setiap Sabtu & Minggu. Datang dan dukung produk lokal!')">Lihat Detail</button>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-header">
+            <span class="event-emoji">🚴</span>
+            <span class="event-tag tag-wisata">Wisata</span>
+          </div>
+          <div class="event-body">
+            <h3>Tur Sepeda Heritage Surabaya</h3>
+            <p>Jelajahi kawasan heritage Surabaya dengan sepeda, melewati bangunan bersejarah dan warung kuliner legendaris.</p>
+            <div class="event-meta">
+              <span>📅 27 Apr 2026</span>
+              <span>📍 Balai Kota Surabaya</span>
+              <span>🕕 06.00–10.00</span>
+            </div>
+          </div>
+          <div class="event-footer">
+            <button class="btn-event" onclick="alert('Pendaftaran melalui WhatsApp: +62 812-9999-0001. Biaya: Rp 50.000 sudah termasuk sarapan.')">Lihat Detail</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Paket wisata kuliner -->
+      <h2 class="section-title">🗺️ Paket Wisata Kuliner</h2>
+      <div class="wisata-grid">
+
+        <div class="wisata-card">
+          <h3>🌅 Kuliner Pagi Surabaya</h3>
+          <p style="margin:0;color:var(--muted);font-size:0.9rem;">Mulai hari dengan sarapan khas Surabaya</p>
+          <div class="wisata-route">
+            <span class="route-stop">🍛 Lontong Balap</span>
+            <span class="route-arrow">→</span>
+            <span class="route-stop">☕ Wedang Ronde</span>
+            <span class="route-arrow">→</span>
+            <span class="route-stop">🧁 Kue Lumpur</span>
+          </div>
+          <div class="wisata-info">
+            <span>⏱ 3 jam</span>
+            <span>👥 2–6 orang</span>
+            <span>🕕 06.00–09.00</span>
+          </div>
+          <div class="wisata-price">Rp 95.000 / orang</div>
+          <button class="btn-wisata" onclick="alert('Paket Kuliner Pagi dipesan! Tim kami akan menghubungi untuk konfirmasi jadwal.')">Pesan Paket</button>
+        </div>
+
+        <div class="wisata-card">
+          <h3>🏙️ Kuliner Malam Surabaya</h3>
+          <p style="margin:0;color:var(--muted);font-size:0.9rem;">Nikmati cita rasa Surabaya di malam hari</p>
+          <div class="wisata-route">
+            <span class="route-stop">🍢 Sate Klopo</span>
+            <span class="route-arrow">→</span>
+            <span class="route-stop">🍖 Rawon Iga</span>
+            <span class="route-arrow">→</span>
+            <span class="route-stop">🍧 Es Dawet</span>
+          </div>
+          <div class="wisata-info">
+            <span>⏱ 3 jam</span>
+            <span>👥 2–8 orang</span>
+            <span>🕕 18.00–21.00</span>
+          </div>
+          <div class="wisata-price">Rp 120.000 / orang</div>
+          <button class="btn-wisata" onclick="alert('Paket Kuliner Malam dipesan! Tim kami akan menghubungi untuk konfirmasi jadwal.')">Pesan Paket</button>
+        </div>
+
+        <div class="wisata-card">
+          <h3>🎒 Full Day Kuliner Heritage</h3>
+          <p style="margin:0;color:var(--muted);font-size:0.9rem;">Wisata kuliner seharian di kawasan bersejarah</p>
+          <div class="wisata-route">
+            <span class="route-stop">🥗 Rujak Cingur</span>
+            <span class="route-arrow">→</span>
+            <span class="route-stop">🍲 Rawon</span>
+            <span class="route-arrow">→</span>
+            <span class="route-stop">🏪 Pasar UMKM</span>
+          </div>
+          <div class="wisata-info">
+            <span>⏱ 8 jam</span>
+            <span>👥 4–12 orang</span>
+            <span>🕗 08.00–16.00</span>
+          </div>
+          <div class="wisata-price">Rp 225.000 / orang</div>
+          <button class="btn-wisata" onclick="alert('Paket Full Day Heritage dipesan! Tim kami akan menghubungi untuk konfirmasi jadwal.')">Pesan Paket</button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <h3>Luwiko</h3>
+        <p>Food delivery makanan khas Surabaya dengan desain modern dan nuansa lokal.</p>
+      </div>
+      <div>
+        <h3>Kontak</h3>
+        <ul>
+          <li>Email: info@luwiko.id</li>
+          <li>Telepon: +62 812-1351-9210</li>
+          <li>Surabaya, Jawa Timur</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ikuti Kami</h3>
+        <div style="display:flex;gap:1rem;margin-top:0.8rem;">
+          <a href="#" style="color:#f2d7c5;text-decoration:none;font-weight:600;">Instagram</a>
+          <a href="#" style="color:#f2d7c5;text-decoration:none;font-weight:600;">Facebook</a>
+          <a href="#" style="color:#f2d7c5;text-decoration:none;font-weight:600;">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Hamburger menu ────────────────────────────────────────────────────────
+    (function() {
+      var btn = document.getElementById('hamburger');
+      var menu = document.getElementById('navLinks');
+      if (btn && menu) {
+        btn.addEventListener('click', function() {
+          btn.classList.toggle('open');
+          menu.classList.toggle('open');
+        });
+        menu.querySelectorAll('a').forEach(function(a) {
+          a.addEventListener('click', function() {
+            btn.classList.remove('open');
+            menu.classList.remove('open');
+          });
+        });
+      }
+    })();
+
+    // Simulasi cuaca dinamis berdasarkan jam
+    const hour = new Date().getHours();
+    const conditions = [
+      { temp: '29°C', desc: 'Cerah berawan', icon: '🌤', advice: '🍜 Sempurna untuk makan di warung outdoor! Coba Soto Ayam atau Lontong Balap.', humid: '70%', wind: '12 km/j' },
+      { temp: '32°C', desc: 'Panas terik', icon: '☀️', advice: '🧊 Cuaca panas! Waktu yang pas untuk Es Dawet atau minuman dingin khas Surabaya.', humid: '65%', wind: '8 km/j' },
+      { temp: '27°C', desc: 'Mendung ringan', icon: '🌥', advice: '🍲 Cuaca mendung cocok untuk Rawon panas atau Soto Ayam hangat.', humid: '80%', wind: '18 km/j' },
+      { temp: '25°C', desc: 'Gerimis tipis', icon: '🌦', advice: '☕ Gerimis! Hangatkan diri dengan Wedang Jahe atau Soto Ayam berkuah kental.', humid: '88%', wind: '20 km/j' },
+    ];
+    const cond = conditions[hour % conditions.length];
+    document.getElementById('weatherTemp').textContent = cond.temp;
+    document.getElementById('weatherDesc').textContent = cond.desc;
+    document.getElementById('weatherIcon').textContent = cond.icon;
+    document.getElementById('weatherAdvice').textContent = cond.advice;
+    document.getElementById('weatherHumid').textContent = `💧 Kelembapan: ${cond.humid}`;
+    document.getElementById('weatherWind').textContent = `🌬️ Angin: ${cond.wind}`;
+
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const currentPage = location.pathname.split('/').pop() || 'index.html';
+    navLinks.forEach(link => {
+      if (link.getAttribute('href').split('/').pop() === currentPage) link.classList.add('active');
+    });
+    (function(){
+      const n = sessionStorage.getItem('customer_nama') || 'Akun';
+      const el = document.getElementById('namaNav');
+      const av = document.getElementById('avatarNav');
+      if(el) el.textContent = n;
+      if(av) av.textContent = n.charAt(0).toUpperCase();
+    })();
+  </script>
+  <script>(function(){if(localStorage.getItem("luwiko_theme")==="dark")document.documentElement.classList.add("dark")})()</script>
+</body>
+</html>
+
+
+

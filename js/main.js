@@ -1,0 +1,2 @@
+const SUPABASE_URL      = "https://edahuihnbgocaiwvrsxe.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVkYWh1aWhuYmdvY2Fpd3Zyc3hlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA4NTgzODgsImV4cCI6MjA5NjQzNDM4OH0.056yYqlhHtblzqq26vyRicxKYkRvjFy7QdCs6kGCiE0";

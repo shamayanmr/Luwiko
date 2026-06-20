@@ -1,0 +1,477 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luwiko | Favorit & Wishlist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coklat-tua: #4b2c20;
+      --cream: #f2e6d4;
+      --orange-pastel: #ff9f5a;
+      --hijau-pastel: #9bcf8b;
+      --abu-muda: #f7f2ec;
+      --text: #31201a;
+      --muted: #75534b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--abu-muda) 100%);
+      color: var(--text);
+    }
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(242, 230, 212, 0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(75,44,32,0.1);
+    }
+    .navbar {
+      max-width: 1200px; margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      text-decoration: none; color: var(--coklat-tua);
+      font-weight: 800; font-size: 1.9rem; letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .logo img { width: 72px; height: 72px; border-radius: 18px; object-fit: cover; }
+    .nav-links { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-weight: 600;
+      font-size: 0.88rem; padding: 0.45rem 0.9rem; border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { background: rgba(75,44,32,0.07); color: var(--coklat-tua); }
+    .nav-links a.active { background: var(--orange-pastel); color: white; }
+    .user-chip-nav {
+      display: flex; align-items: center; gap: 0.45rem;
+      background: rgba(75,44,32,0.08); border: 1.5px solid rgba(75,44,32,0.12);
+      border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+      text-decoration: none; color: var(--coklat-tua);
+      font-weight: 700; font-size: 0.85rem; white-space: nowrap; flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .user-chip-nav:hover { background: rgba(75,44,32,0.14); }
+    .avatar-sm {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--orange-pastel); color: white;
+      font-size: 0.75rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .page-hero {
+      max-width: 1180px; margin: 1.6rem auto 0;
+      padding: 1.2rem 1.5rem;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 0.4rem 0 0.4rem; color: var(--coklat-tua); letter-spacing: -0.04em;
+    }
+    .tabs {
+      max-width: 1180px; margin: 1.5rem auto 0;
+      padding: 0 1.5rem;
+      display: flex; gap: 0.5rem;
+    }
+    .tab-btn {
+      padding: 0.8rem 1.6rem; border: none; border-radius: 999px;
+      font-weight: 700; font-size: 0.95rem; cursor: pointer;
+      background: white; color: var(--muted);
+      box-shadow: 0 4px 12px rgba(75,44,32,0.08);
+      transition: background 0.2s, color 0.2s;
+    }
+    .tab-btn.active { background: var(--orange-pastel); color: white; }
+    .fav-grid {
+      max-width: 1180px; margin: 1.5rem auto 2.5rem;
+      padding: 0 1.5rem;
+      display: grid; gap: 1.4rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+    .fav-card {
+      background: white; border-radius: 28px;
+      box-shadow: 0 14px 30px rgba(75,44,32,0.1);
+      overflow: hidden;
+      display: grid; grid-template-rows: auto 1fr auto;
+      position: relative;
+    }
+    .fav-emoji-wrap {
+      height: 160px; display: grid; place-items: center;
+      background: linear-gradient(135deg, rgba(255,159,90,0.12), rgba(155,207,139,0.12));
+      font-size: 4rem;
+      position: relative;
+    }
+    .fav-heart {
+      position: absolute; top: 0.8rem; right: 0.8rem;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: white; border: none; font-size: 1.1rem;
+      cursor: pointer; display: grid; place-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .fav-heart:hover { transform: scale(1.2); }
+    .fav-body { padding: 1.2rem 1.3rem 0.8rem; display: grid; gap: 0.5rem; }
+    .fav-body h3 { margin: 0; font-size: 1.1rem; color: var(--coklat-tua); }
+    .fav-body p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+    .fav-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.9rem;
+    }
+    .fav-price { font-weight: 700; color: var(--coklat-tua); }
+    .fav-rating { color: var(--orange-pastel); font-weight: 700; }
+    .fav-footer { padding: 0 1.3rem 1.3rem; }
+    .fav-footer button {
+      width: 100%; border: none; border-radius: 22px;
+      padding: 0.9rem; font-weight: 700; cursor: pointer;
+      background: var(--hijau-pastel); color: var(--coklat-tua);
+      transition: transform 0.2s;
+    }
+    .fav-footer button:hover { transform: translateY(-2px); }
+    .empty-state {
+      max-width: 1180px; margin: 3rem auto;
+      padding: 0 1.5rem; text-align: center; color: var(--muted);
+    }
+    .empty-state p:first-child { font-size: 4rem; margin: 0 0 1rem; }
+    .footer {
+      background: var(--coklat-tua); color: #f7efe8;
+      padding: 2rem 1.5rem 2.5rem;
+    }
+    .footer-content {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem;
+    }
+    .footer-content div { min-width: 220px; }
+    .footer h3 { margin-top: 0; font-size: 1.2rem; }
+    .footer p, .footer a, .footer li { color: #d6c2b3; font-size: 0.96rem; }
+    .footer ul { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 0.5rem; }
+    @media (max-width: 680px) {
+      .page-hero, .tabs, .fav-grid { padding-left: 1rem; padding-right: 1rem; }
+      .fav-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .fav-card { border-radius: 18px; }
+    }
+
+    /* ── Nav right group ── */
+    .nav-right {
+      display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0;
+    }
+
+    /* ── Hamburger ── */
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer;
+      padding: 6px; flex-shrink: 0;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--coklat-tua); border-radius: 99px;
+      transition: transform 0.22s, opacity 0.22s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── Mobile responsive ── */
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .navbar { flex-wrap: wrap; }
+      .nav-links {
+        order: 10; width: 100%;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.15rem;
+        max-height: 0; overflow: hidden;
+        transition: max-height 0.28s ease, padding 0.28s ease;
+        padding: 0;
+      }
+      .nav-links.open {
+        max-height: 200px;
+        padding: 0.5rem 0 0.75rem;
+        border-top: 1px solid rgba(75,44,32,0.08);
+        margin-top: 0.4rem;
+      }
+      .nav-links a {
+        font-size: 0.8rem; font-weight: 600;
+        padding: 0.5rem 0.2rem; border-radius: 10px;
+        color: var(--coklat-tua); text-align: center;
+        display: flex; align-items: center; justify-content: center;
+        min-height: 2.4rem;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .navbar { padding: 0.65rem 1rem; }
+      .logo { font-size: 1.15rem; }
+      .logo img { width: 58px !important; height: 58px !important; }
+      #namaNav { display: none; }
+    }
+
+    /* ── Confirm modal ── */
+    .confirm-overlay {
+      display: none; position: fixed; inset: 0; z-index: 1100;
+      background: rgba(30,10,5,0.5); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 1rem;
+    }
+    .confirm-overlay.open { display: flex; }
+    .confirm-box {
+      background: white; border-radius: 24px;
+      padding: 2rem 1.8rem; max-width: 320px; width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(75,44,32,0.25);
+    }
+    .confirm-icon { font-size: 2.2rem; margin-bottom: 0.6rem; }
+    .confirm-box h3 { color: var(--coklat-tua); margin: 0 0 0.4rem; font-size: 1.1rem; }
+    .confirm-box p  { color: var(--muted); font-size: 0.88rem; margin: 0 0 1.5rem; line-height: 1.5; }
+    .confirm-btns { display: flex; gap: 0.75rem; }
+    .btn-hapus-ya   { flex: 1; background: #c0574a; color: white; border: none; border-radius: 14px; padding: 0.75rem; font-weight: 700; font-size: 0.92rem; cursor: pointer; font-family: inherit; transition: opacity 0.2s; }
+    .btn-hapus-ya:hover { opacity: 0.85; }
+    .btn-hapus-tidak { flex: 1; background: var(--abu-muda); color: var(--coklat-tua); border: none; border-radius: 14px; padding: 0.75rem; font-weight: 700; font-size: 0.92rem; cursor: pointer; font-family: inherit; transition: background 0.2s; }
+    .btn-hapus-tidak:hover { background: var(--cream); }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a class="logo" href="index.html">
+        <img src="../assets/Logo Luwiko.png" alt="Luwiko Logo" width="86" height="86" style="border-radius:18px;" />
+        Luwiko
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Beranda</a>
+        <a href="menu.html">Kuliner</a>
+        <a href="buahtangan.html">Buah Tangan</a>
+        <a href="lokasi.html">Peta</a>
+        <a href="driver.html">Pesan Antar</a>
+        <a href="promo.html">Promo</a>
+        <a href="pesanan.html">Pesanan</a>
+        <a href="keranjang.html" id="cartLink">Keranjang</a>
+        <a href="pengaturan.html">Pengaturan</a>
+      </div>
+      <div class="nav-right">
+        <a href="akun.html" class="user-chip-nav">
+          <div class="avatar-sm" id="avatarNav">?</div>
+          <span id="namaNav">Akun</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <p style="margin:0 0 0.4rem;font-weight:700;color:var(--orange-pastel);">Koleksi Favoritmu</p>
+      <h1 class="hero-title">❤️ Favorit & Wishlist</h1>
+      <p style="margin:0;color:var(--muted);">Simpan tempat makan dan produk favorit agar mudah ditemukan kembali.</p>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="kuliner">Kuliner Favorit</button>
+      <button class="tab-btn" data-tab="produk">Produk Favorit</button>
+    </div>
+
+    <!-- Tab: Kuliner -->
+    <div class="fav-grid" id="tab-kuliner"></div>
+
+    <!-- Tab: Produk (hidden) -->
+    <div class="fav-grid" id="tab-produk" style="display:none;"></div>
+  </main>
+
+  <!-- Confirm hapus favorit -->
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-box">
+      <div class="confirm-icon">🤍</div>
+      <h3>Hapus favorit?</h3>
+      <p id="confirmNama">Item ini akan dihapus dari favorit kamu.</p>
+      <div class="confirm-btns">
+        <button class="btn-hapus-tidak" id="btnHapusTidak">Batal</button>
+        <button class="btn-hapus-ya"    id="btnHapusYa">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <h3>Luwiko</h3>
+        <p>Food delivery makanan khas Surabaya dengan desain modern dan nuansa lokal.</p>
+      </div>
+      <div>
+        <h3>Kontak</h3>
+        <ul>
+          <li>Email: info@luwiko.id</li>
+          <li>Telepon: +62 812-1351-9210</li>
+          <li>Surabaya, Jawa Timur</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ikuti Kami</h3>
+        <div style="display:flex;gap:1rem;margin-top:0.8rem;">
+          <a href="#" style="color:#f2d7c5;text-decoration:none;font-weight:600;">Instagram</a>
+          <a href="#" style="color:#f2d7c5;text-decoration:none;font-weight:600;">Facebook</a>
+          <a href="#" style="color:#f2d7c5;text-decoration:none;font-weight:600;">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Hamburger menu ────────────────────────────────────────────────────────
+    (function() {
+      var btn = document.getElementById('hamburger');
+      var menu = document.getElementById('navLinks');
+      if (btn && menu) {
+        btn.addEventListener('click', function() {
+          btn.classList.toggle('open');
+          menu.classList.toggle('open');
+        });
+        menu.querySelectorAll('a').forEach(function(a) {
+          a.addEventListener('click', function() {
+            btn.classList.remove('open');
+            menu.classList.remove('open');
+          });
+        });
+      }
+    })();
+
+    if (sessionStorage.getItem('customer_login') !== 'true') {
+      window.location.href = 'login.html?redirect=favorit.html';
+    }
+
+    function getFavs()      { return JSON.parse(localStorage.getItem('luwiko_favorit') || '[]'); }
+    function saveFavs(list) { localStorage.setItem('luwiko_favorit', JSON.stringify(list)); }
+
+    let pendingHapusNama = null;
+
+    function hapusFav(nama) {
+      pendingHapusNama = nama;
+      document.getElementById('confirmNama').textContent = '"' + nama + '" akan dihapus dari favorit kamu.';
+      document.getElementById('confirmOverlay').classList.add('open');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('btnHapusYa').addEventListener('click', () => {
+        if (pendingHapusNama) {
+          saveFavs(getFavs().filter(f => f.nama !== pendingHapusNama));
+          renderFavs();
+          pendingHapusNama = null;
+        }
+        document.getElementById('confirmOverlay').classList.remove('open');
+      });
+      document.getElementById('btnHapusTidak').addEventListener('click', () => {
+        pendingHapusNama = null;
+        document.getElementById('confirmOverlay').classList.remove('open');
+      });
+    });
+
+    function addCartFav(item) {
+      if (sessionStorage.getItem('customer_login') !== 'true') return;
+      const cart = JSON.parse(localStorage.getItem('luwiko_keranjang') || '[]');
+      const ex = cart.find(c => c.nama === item.nama);
+      if (ex) ex.jumlah++;
+      else cart.push({ id: item.id || null, tipe: item.tipe, nama: item.nama, harga: item.harga, emoji: item.emoji, umkm_nama: item.umkm_nama || item.kategori || '', jumlah: 1 });
+      localStorage.setItem('luwiko_keranjang', JSON.stringify(cart));
+      showToast(item.nama + ' ditambahkan ke keranjang');
+    }
+
+    function showToast(msg) {
+      let t = document.getElementById('favToast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'favToast';
+        t.style.cssText = 'position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:#4b2c20;color:#fff;padding:0.75rem 1.5rem;border-radius:999px;font-weight:700;font-size:0.9rem;z-index:9999;transition:opacity 0.4s;pointer-events:none;white-space:nowrap;';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg; t.style.opacity = '1';
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.style.opacity = '0', 2500);
+    }
+
+    function emptyCard(label) {
+      return `<div style="grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--muted);">
+        <div style="font-size:2.5rem;margin-bottom:0.8rem;">🤍</div>
+        <p style="font-weight:700;">Belum ada ${label} favorit</p>
+        <p style="font-size:0.88rem;margin-top:0.3rem;">Tekan ikon ♡ di halaman kuliner atau buah tangan untuk menyimpan.</p>
+      </div>`;
+    }
+
+    function renderFavs() {
+      const favs    = getFavs();
+      const kuliner = favs.filter(f => f.tipe === 'ranking');
+      const produk  = favs.filter(f => f.tipe === 'produk');
+
+      const kulGrid = document.getElementById('tab-kuliner');
+      kulGrid.innerHTML = kuliner.length ? kuliner.map(f => `
+        <div class="fav-card">
+          <div class="fav-emoji-wrap">
+            ${f.emoji}
+            <button class="fav-heart" onclick="hapusFav('${f.nama.replace(/'/g,"\\'")}')">❤️</button>
+          </div>
+          <div class="fav-body">
+            <h3>${f.nama}</h3>
+            <p>${f.kategori ? f.kategori.charAt(0).toUpperCase() + f.kategori.slice(1) : ''}</p>
+            <div class="fav-meta">
+              <span class="fav-price">Rp ${f.harga.toLocaleString('id-ID')}</span>
+            </div>
+          </div>
+          <div class="fav-footer">
+            <button class="order-fav" onclick='addCartFav(${JSON.stringify(f)})'>+ Keranjang</button>
+          </div>
+        </div>`).join('') : emptyCard('kuliner');
+
+      const prGrid = document.getElementById('tab-produk');
+      prGrid.innerHTML = produk.length ? produk.map(f => `
+        <div class="fav-card">
+          <div class="fav-emoji-wrap">
+            ${f.emoji}
+            <button class="fav-heart" onclick="hapusFav('${f.nama.replace(/'/g,"\\'")}')">❤️</button>
+          </div>
+          <div class="fav-body">
+            <h3>${f.nama}</h3>
+            <p>${f.umkm_nama || ''}</p>
+            <div class="fav-meta">
+              <span class="fav-price">Rp ${f.harga.toLocaleString('id-ID')}${f.satuan ? ' / '+f.satuan : ''}</span>
+            </div>
+          </div>
+          <div class="fav-footer">
+            <button class="order-fav" onclick='addCartFav(${JSON.stringify(f)})'>+ Keranjang</button>
+          </div>
+        </div>`).join('') : emptyCard('produk');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-kuliner').style.display = btn.dataset.tab === 'kuliner' ? 'grid' : 'none';
+        document.getElementById('tab-produk').style.display = btn.dataset.tab === 'produk' ? 'grid' : 'none';
+      });
+    });
+
+    renderFavs();
+
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const currentPage = location.pathname.split('/').pop() || 'index.html';
+    navLinks.forEach(link => {
+      if (link.getAttribute('href').split('/').pop() === currentPage) link.classList.add('active');
+    });
+    (function(){
+      const n = sessionStorage.getItem('customer_nama') || 'Akun';
+      const el = document.getElementById('namaNav');
+      const av = document.getElementById('avatarNav');
+      if(el) el.textContent = n;
+      if(av) av.textContent = n.charAt(0).toUpperCase();
+    })();
+  </script>
+  <script>(function(){if(localStorage.getItem("luwiko_theme")==="dark")document.documentElement.classList.add("dark")})()</script>
+</body>
+</html>
+
+
+

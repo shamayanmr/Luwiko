@@ -1,0 +1,424 @@
+/* ════════════════════════════════════════════════
+   LUWIKO THEME
+   Light = B (Orange Bold) | Dark = D (Dark Coklat)
+════════════════════════════════════════════════ */
+
+/* ── Navbar: dark filled (sama di light & dark) ── */
+header {
+  background: #4b2c20 !important;
+  backdrop-filter: none !important;
+  border-bottom: 1px solid rgba(255,159,90,0.12) !important;
+}
+.logo { color: #f2e6d4 !important; }
+.nav-links a { color: rgba(242,230,212,0.6) !important; }
+.nav-links a:hover {
+  background: rgba(255,255,255,0.1) !important;
+  color: #fff !important;
+}
+.nav-links a.active {
+  background: #ff9f5a !important;
+  color: white !important;
+}
+.user-chip-nav {
+  background: rgba(255,159,90,0.15) !important;
+  border-color: rgba(255,159,90,0.3) !important;
+  color: #ff9f5a !important;
+}
+.user-chip-nav:hover { background: rgba(255,159,90,0.25) !important; }
+.avatar-sm {
+  background: linear-gradient(135deg, #ff9f5a, #e07a3a) !important;
+  color: white !important;
+}
+.hamburger span { background: #f2e6d4 !important; }
+
+/* ── Dark mode toggle button ── */
+.theme-toggle {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1.5px solid rgba(255,159,90,0.3);
+  background: rgba(255,159,90,0.12);
+  color: #ff9f5a; font-size: 1rem;
+  cursor: pointer; display: grid; place-items: center;
+  flex-shrink: 0; transition: background 0.2s;
+}
+.theme-toggle:hover { background: rgba(255,159,90,0.25); }
+
+/* ══════════════════════════════════════════════
+   LIGHT MODE (default — B)
+══════════════════════════════════════════════ */
+body {
+  background: #fff5ec !important;
+}
+
+/* ══════════════════════════════════════════════
+   DARK MODE (html.dark — D)
+══════════════════════════════════════════════ */
+html.dark body {
+  background: #2e1810 !important;
+  color: #f2e6d4 !important;
+}
+html.dark header {
+  background: rgba(24,10,4,0.97) !important;
+}
+
+/* Cards & panels */
+html.dark .section-card,
+html.dark .auth-panel,
+html.dark .profile-panel,
+html.dark .order-card,
+html.dark .fav-card,
+html.dark .menu-card,
+html.dark .place-card,
+html.dark .toc,
+html.dark .section { background: #3d2015 !important; color: #f2e6d4 !important; }
+
+html.dark .cart-item { border-color: rgba(255,255,255,0.06) !important; }
+html.dark .cart-emoji { background: rgba(255,159,90,0.15) !important; }
+html.dark .cart-info h4,
+html.dark .order-nama,
+html.dark .profile-name,
+html.dark .stat-box strong { color: #f2e6d4 !important; }
+
+html.dark .cart-info p,
+html.dark .profile-email,
+html.dark .order-id,
+html.dark .track-label,
+html.dark .summary-label,
+html.dark .section p,
+html.dark .section li { color: #b08070 !important; }
+
+html.dark .form-group input,
+html.dark .ongkir-row input,
+html.dark .promo-row input {
+  background: #2e1810 !important;
+  border-color: rgba(255,159,90,0.2) !important;
+  color: #f2e6d4 !important;
+}
+
+html.dark .stat-box { background: #2e1810 !important; }
+html.dark .stat-box span { color: #b08070 !important; }
+
+html.dark .link-item {
+  background: #2e1810 !important;
+  color: #f2e6d4 !important;
+  border-color: transparent !important;
+}
+html.dark .link-item:hover { background: rgba(255,159,90,0.1) !important; }
+html.dark .link-item span:last-child { color: #b08070 !important; }
+
+html.dark .tab-btn {
+  background: #3d2015 !important;
+  color: #b08070 !important;
+  border-color: rgba(255,255,255,0.06) !important;
+}
+html.dark .tab-btn.active { background: #ff9f5a !important; color: white !important; border-color: #ff9f5a !important; }
+
+html.dark .pay-option {
+  border-color: rgba(255,159,90,0.15) !important;
+  background: transparent !important;
+  color: #f2e6d4 !important;
+}
+html.dark .pay-option.selected,
+html.dark .pay-option:hover {
+  border-color: #ff9f5a !important;
+  background: rgba(255,159,90,0.08) !important;
+}
+html.dark .pay-label { color: #f2e6d4 !important; }
+html.dark .pay-desc { color: #b08070 !important; }
+
+html.dark .summary-row { border-color: rgba(255,255,255,0.06) !important; }
+html.dark .fav-body h3 { color: #f2e6d4 !important; }
+html.dark .fav-body p { color: #b08070 !important; }
+html.dark .fav-emoji-wrap { background: rgba(255,159,90,0.1) !important; }
+
+html.dark .modal-box { background: #3d2015 !important; }
+html.dark .confirm-box { background: #3d2015 !important; }
+html.dark .confirm-box h3 { color: #f2e6d4 !important; }
+html.dark .confirm-box p { color: #b08070 !important; }
+html.dark .btn-hapus-tidak { background: #2e1810 !important; color: #f2e6d4 !important; }
+
+html.dark .hero-sub,
+html.dark .hero-badge { color: #b08070 !important; }
+html.dark .section-card h3 { color: #f2e6d4 !important; }
+
+html.dark .filter-panel,
+html.dark .search-box input,
+html.dark .qty-control button { background: #3d2015 !important; color: #f2e6d4 !important; }
+
+html.dark footer,
+html.dark .footer { background: #1a0a05 !important; }
+
+/* ── Teks umum yang gelap di dark mode ── */
+html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5,
+html.dark p, html.dark span, html.dark label, html.dark li,
+html.dark .hero-title, html.dark .hero-sub,
+html.dark .menu-card-name, html.dark .menu-card-meta,
+html.dark .card-rank-badge,
+html.dark .ulasan-link,
+html.dark .place-name, html.dark .place-meta,
+html.dark .jasa-antar-title,
+html.dark .order-nama, html.dark .order-id,
+html.dark .cart-price, html.dark .item-total,
+html.dark .profile-name,
+html.dark .fav-price, html.dark .fav-rating,
+html.dark .page-hero h1, html.dark .page-hero p,
+html.dark .faq-q,
+html.dark .last-updated { color: #f2e6d4 !important; }
+
+/* Teks sekunder / muted */
+html.dark .muted-text, html.dark small,
+html.dark .hero-badge,
+html.dark .menu-tag,
+html.dark .cart-info p,
+html.dark .profile-email,
+html.dark .jasa-antar-sub { color: #b08070 !important; }
+
+/* Input, textarea */
+html.dark input, html.dark textarea, html.dark select {
+  background: #2e1810 !important;
+  border-color: rgba(255,159,90,0.2) !important;
+  color: #f2e6d4 !important;
+}
+html.dark input::placeholder, html.dark textarea::placeholder { color: #7a5040 !important; }
+
+/* Promo row & ongkir */
+html.dark .ongkir-row { background: rgba(155,207,139,0.08) !important; color: #9bcf8b !important; }
+html.dark .promo-msg.ok { background: rgba(155,207,139,0.1) !important; }
+html.dark .promo-msg.err { background: rgba(200,80,80,0.1) !important; }
+
+/* Hero badge */
+html.dark .hero-badge { background: rgba(255,159,90,0.12) !important; border-color: rgba(255,159,90,0.2) !important; color: #ff9f5a !important; }
+
+/* Divider & border */
+html.dark .summary-row,
+html.dark .cart-item,
+html.dark .auth-tabs { border-color: rgba(255,255,255,0.07) !important; }
+
+/* Tabs beranda / pesanan */
+html.dark .tabs-wrap .tab-btn,
+html.dark .tabs .tab-btn { background: #3d2015 !important; color: #b08070 !important; border-color: rgba(255,255,255,0.06) !important; }
+html.dark .tabs-wrap .tab-btn.active,
+html.dark .tabs .tab-btn.active { background: #ff9f5a !important; color: white !important; }
+
+/* Keranjang kosong */
+html.dark .empty-cart strong { color: #f2e6d4 !important; }
+html.dark .empty-cart p { color: #b08070 !important; }
+
+/* Auth tab */
+html.dark .auth-tab { color: #b08070 !important; }
+html.dark .auth-tab.active { color: #ff9f5a !important; border-bottom-color: #ff9f5a !important; }
+
+/* Lokasi / map card */
+html.dark .warung-card { background: #3d2015 !important; }
+html.dark .warung-card h3, html.dark .warung-card p { color: #f2e6d4 !important; }
+
+/* Promo card */
+html.dark .promo-card { background: #3d2015 !important; }
+html.dark .promo-card h3, html.dark .promo-card p { color: #f2e6d4 !important; }
+
+/* FAQ accordion */
+html.dark .faq-item { background: #3d2015 !important; }
+html.dark .faq-q { color: #f2e6d4 !important; }
+html.dark .faq-a { color: #b08070 !important; }
+html.dark .faq-group-title { color: #ff9f5a !important; }
+
+/* CTA box */
+html.dark .cta-box { background: linear-gradient(135deg, rgba(255,159,90,0.2), rgba(224,122,58,0.15)) !important; }
+
+/* Section syarat */
+html.dark .section h2 { color: #f2e6d4 !important; }
+html.dark .toc a { color: #ff9f5a !important; }
+
+/* Ulasan */
+html.dark .ulasan-card, html.dark .review-box { background: #3d2015 !important; color: #f2e6d4 !important; }
+
+/* Informasi */
+html.dark .info-card { background: #3d2015 !important; color: #f2e6d4 !important; }
+
+/* ── Kategori cards (beranda) ── */
+html.dark .cat-card { background: #3d2015 !important; border-color: rgba(255,159,90,0.15) !important; }
+html.dark .cat-card.kuliner    { background: rgba(255,159,90,0.12) !important; border-color: rgba(255,159,90,0.2) !important; }
+html.dark .cat-card.buahtangan { background: rgba(155,207,139,0.1) !important; border-color: rgba(155,207,139,0.18) !important; }
+html.dark .cat-card.jasa       { background: rgba(100,170,220,0.1) !important; border-color: rgba(100,170,220,0.18) !important; }
+html.dark .cat-card .cat-icon  { background: rgba(255,255,255,0.08) !important; }
+html.dark .cat-card h3, html.dark .cat-card p { color: #f2e6d4 !important; }
+
+/* ── Search card (beranda) ── */
+html.dark .search-card {
+  background: #3d2015 !important;
+  border-color: rgba(255,159,90,0.15) !important;
+}
+html.dark .search-card label { color: #b08070 !important; }
+html.dark .search-card input {
+  background: #2e1810 !important;
+  border-color: rgba(255,159,90,0.2) !important;
+  color: #f2e6d4 !important;
+}
+html.dark .search-card input::placeholder { color: #7a5040 !important; }
+html.dark .search-card button { background: #ff9f5a !important; color: white !important; }
+
+/* ── Event cards (beranda & informasi) ── */
+html.dark .event-card { background: #3d2015 !important; }
+html.dark .event-badge { background: rgba(255,159,90,0.18) !important; color: #ff9f5a !important; }
+html.dark .event-name, html.dark .event-body h3 { color: #f2e6d4 !important; }
+html.dark .event-meta, html.dark .event-desc, html.dark .event-body p { color: #b08070 !important; }
+html.dark .event-cover { background: rgba(0,0,0,0.15) !important; }
+
+/* ── Wisata cards (informasi) ── */
+html.dark .wisata-card { background: #3d2015 !important; }
+html.dark .wisata-card h3 { color: #f2e6d4 !important; }
+html.dark .wisata-card p, html.dark .wisata-card small { color: #b08070 !important; }
+
+/* ── Rank cards (menu kuliner) ── */
+html.dark .rank-card { background: #3d2015 !important; }
+html.dark .rank-card h4, html.dark .rank-card .rank-name { color: #f2e6d4 !important; }
+html.dark .rank-card p, html.dark .rank-card small, html.dark .rank-info { color: #b08070 !important; }
+
+/* ── Category filter buttons (menu & buahtangan) ── */
+html.dark .category-buttons button {
+  background: #3d2015 !important;
+  color: #b08070 !important;
+  border-color: rgba(255,159,90,0.15) !important;
+}
+html.dark .category-buttons button.active,
+html.dark .category-buttons button:hover {
+  background: #ff9f5a !important;
+  color: white !important;
+  border-color: #ff9f5a !important;
+}
+
+/* ── Product cards (buahtangan) ── */
+html.dark .product-card { background: #3d2015 !important; }
+html.dark .product-body h3 { color: #f2e6d4 !important; }
+html.dark .product-body p { color: #b08070 !important; }
+html.dark .stok-ada { background: rgba(155,207,139,0.12) !important; color: #9bcf8b !important; }
+html.dark .stok-habis { background: rgba(200,100,100,0.1) !important; color: #e08080 !important; }
+html.dark .btn-fav-produk { background: rgba(255,255,255,0.1) !important; }
+
+/* ── Driver / Pesan Antar form ── */
+html.dark .form-card { background: #3d2015 !important; }
+html.dark .form-card h2 { color: #ff9f5a !important; }
+html.dark .form-card > p { color: #b08070 !important; }
+html.dark .form-card label { color: #b08070 !important; }
+html.dark .summary-card {
+  background: rgba(100,170,220,0.07) !important;
+  border-color: rgba(100,170,220,0.12) !important;
+}
+html.dark .summary-row { color: #b08070 !important; border-color: rgba(255,255,255,0.06) !important; }
+html.dark .summary-row strong, html.dark .summary-value { color: #f2e6d4 !important; }
+html.dark .jasa-antar-icon { background: rgba(255,255,255,0.08) !important; }
+
+/* ── Bundle cards (promo) ── */
+html.dark .bundle-card {
+  background: rgba(255,159,90,0.07) !important;
+  border-color: rgba(255,159,90,0.15) !important;
+}
+html.dark .bundle-card h3, html.dark .bundle-card p { color: #f2e6d4 !important; }
+html.dark .bundle-item {
+  background: #2e1810 !important;
+  color: #b08070 !important;
+  border-color: rgba(255,159,90,0.1) !important;
+}
+
+/* ── Ulasan / review page ── */
+html.dark .review-card { background: #3d2015 !important; }
+html.dark .review-header { background: #3d2015 !important; }
+html.dark .write-box { background: #3d2015 !important; }
+html.dark .review-avg { background: rgba(255,255,255,0.05) !important; }
+html.dark .review-header-nama { color: #f2e6d4 !important; }
+html.dark .review-header-sub, html.dark .review-avg-count { color: #b08070 !important; }
+html.dark .reviewer-name, html.dark .review-date { color: #f2e6d4 !important; }
+html.dark .reviewer-date, html.dark .review-date-label { color: #b08070 !important; }
+html.dark .review-text { color: #b08070 !important; }
+html.dark .write-box h3 { color: #f2e6d4 !important; }
+html.dark .star-picker button { color: #4a2810 !important; }
+html.dark .star-picker button.lit { color: #f5a623 !important; }
+
+/* ── Lokasi / map page ── */
+html.dark .location-card { background: #3d2015 !important; }
+html.dark .location-card h3, html.dark .location-card .card-nama { color: #f2e6d4 !important; }
+html.dark .location-card p, html.dark .location-card .card-sub { color: #b08070 !important; }
+html.dark .search-wrap {
+  background: #3d2015 !important;
+  border-color: rgba(255,159,90,0.15) !important;
+}
+html.dark .search-wrap input {
+  background: transparent !important;
+  color: #f2e6d4 !important;
+}
+html.dark .pill {
+  background: #3d2015 !important;
+  color: #b08070 !important;
+  border-color: rgba(255,159,90,0.15) !important;
+}
+html.dark .pill.active {
+  background: #ff9f5a !important;
+  color: white !important;
+  border-color: #ff9f5a !important;
+}
+
+/* ── Rating badge (beranda menu-card & rank-card) ── */
+html.dark .rating {
+  background: rgba(240,170,0,0.12) !important;
+  color: #e0b000 !important;
+}
+
+/* ── Lokasi: card texts & meta ── */
+html.dark .card-name { color: #f2e6d4 !important; }
+html.dark .card-address { color: #b08070 !important; }
+html.dark .card-divider { background: rgba(255,255,255,0.06) !important; }
+html.dark .card-rating {
+  background: rgba(240,170,0,0.12) !important;
+  color: #e0b000 !important;
+  border-color: rgba(240,170,0,0.15) !important;
+}
+html.dark .meta-chip-label { color: #7a5040 !important; }
+html.dark .meta-chip-val { color: #f2e6d4 !important; }
+
+/* ── Voucher Siap Pakai (promo) ── */
+html.dark .voucher-item {
+  background: #3d2015 !important;
+  border-left-color: #ff9f5a !important;
+}
+html.dark .voucher-left h4 { color: #f2e6d4 !important; }
+html.dark .voucher-left p { color: #b08070 !important; }
+html.dark .voucher-code-sm {
+  background: #2e1810 !important;
+  border-color: rgba(255,159,90,0.3) !important;
+  color: #ff9f5a !important;
+}
+
+/* ── Jasa Antar pill (pesanan) ── */
+html.dark .jasa-antar-card {
+  background: #3d2015 !important;
+  border: 1px solid rgba(255,159,90,0.15) !important;
+}
+html.dark .jasa-antar-title { color: #f2e6d4 !important; }
+
+/* ── Pengaturan: preview & lang ── */
+html.dark .preview-box {
+  background: #2e1810 !important;
+  border: 1px solid rgba(255,159,90,0.1) !important;
+}
+html.dark .preview-box h4 { color: #f2e6d4 !important; }
+html.dark .preview-box p { color: #b08070 !important; }
+html.dark .lang-btn {
+  background: #3d2015 !important;
+  color: #b08070 !important;
+  border-color: rgba(255,159,90,0.15) !important;
+}
+html.dark .lang-btn.active {
+  background: #ff9f5a !important;
+  color: white !important;
+  border-color: transparent !important;
+}
+html.dark .setting-row {
+  border-bottom-color: rgba(255,255,255,0.06) !important;
+}
+
+/* ── Wisata kuliner (informasi) ── */
+html.dark .wisata-card h3 { color: #f2e6d4 !important; }
+html.dark .route-stop { color: #b08070 !important; }
+html.dark .route-arrow { color: #ff9f5a !important; }
+html.dark .wisata-info { color: #b08070 !important; }
+html.dark .wisata-price { color: #ff9f5a !important; }
+html.dark .event-tag { opacity: 0.85 !important; }

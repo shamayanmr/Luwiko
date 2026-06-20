@@ -1,0 +1,552 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luwiko | Promo & Diskon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coklat-tua: #4b2c20;
+      --cream: #f2e6d4;
+      --orange-pastel: #ff9f5a;
+      --hijau-pastel: #9bcf8b;
+      --abu-muda: #f7f2ec;
+      --text: #31201a;
+      --muted: #75534b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--abu-muda) 100%);
+      color: var(--text);
+    }
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(242, 230, 212, 0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(75,44,32,0.1);
+    }
+    .navbar {
+      max-width: 1200px; margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      text-decoration: none; color: var(--coklat-tua);
+      font-weight: 800; font-size: 1.9rem; letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .logo img { width: 72px; height: 72px; border-radius: 18px; object-fit: cover; }
+    .nav-links { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-weight: 600;
+      font-size: 0.88rem; padding: 0.45rem 0.9rem; border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { background: rgba(75,44,32,0.07); color: var(--coklat-tua); }
+    .nav-links a.active { background: var(--orange-pastel); color: white; }
+    .user-chip-nav {
+      display: flex; align-items: center; gap: 0.45rem;
+      background: rgba(75,44,32,0.08); border: 1.5px solid rgba(75,44,32,0.12);
+      border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+      text-decoration: none; color: var(--coklat-tua);
+      font-weight: 700; font-size: 0.85rem; white-space: nowrap; flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .user-chip-nav:hover { background: rgba(75,44,32,0.14); }
+    .avatar-sm {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--orange-pastel); color: white;
+      font-size: 0.75rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .page-wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+    .page-hero { padding: 1.6rem 0 1.2rem; }
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 0.4rem 0 0.4rem; color: var(--coklat-tua); letter-spacing: -0.04em;
+    }
+    /* Promo banner besar */
+    .promo-banner {
+      border-radius: 28px; overflow: hidden;
+      background: linear-gradient(135deg, #3e251e 0%, #b05c2a 100%);
+      color: white; padding: 2.5rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .promo-banner h2 { margin: 0 0 0.5rem; font-size: 2rem; }
+    .promo-banner p { margin: 0 0 1rem; color: rgba(255,255,255,0.85); max-width: 480px; }
+    .voucher-code {
+      background: rgba(255,255,255,0.15); border: 2px dashed rgba(255,255,255,0.4);
+      border-radius: 16px; padding: 0.8rem 1.4rem;
+      font-size: 1.5rem; font-weight: 900; letter-spacing: 0.12em;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .voucher-code:hover { background: rgba(255,255,255,0.22); }
+    .banner-discount {
+      font-size: clamp(3rem, 8vw, 5rem); font-weight: 900;
+      color: var(--orange-pastel); line-height: 1;
+    }
+    /* Section */
+    .section-title {
+      font-size: 1.5rem; color: var(--coklat-tua);
+      margin: 0 0 1.2rem; font-weight: 700;
+    }
+    /* Grid promo cards */
+    .promo-grid {
+      display: grid; gap: 1.2rem;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      margin-bottom: 2.5rem;
+    }
+    .promo-card {
+      background: white; border-radius: 24px;
+      box-shadow: 0 12px 28px rgba(75,44,32,0.09);
+      overflow: hidden; display: grid;
+    }
+    .promo-card-header {
+      padding: 1.4rem 1.4rem 0.8rem;
+      display: flex; justify-content: space-between; align-items: flex-start;
+    }
+    .promo-emoji { font-size: 2.2rem; }
+    .discount-badge {
+      background: var(--orange-pastel); color: white;
+      font-weight: 800; font-size: 1rem;
+      padding: 0.3rem 0.8rem; border-radius: 999px;
+    }
+    .promo-card-body { padding: 0 1.4rem 0.8rem; }
+    .promo-card-body h3 { margin: 0 0 0.4rem; font-size: 1.1rem; color: var(--coklat-tua); }
+    .promo-card-body p { margin: 0 0 0.8rem; color: var(--muted); font-size: 0.9rem; }
+    .promo-period {
+      font-size: 0.8rem; color: var(--muted);
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .promo-card-footer { padding: 0 1.4rem 1.4rem; }
+    .btn-claim {
+      width: 100%; border: none; border-radius: 20px;
+      padding: 0.85rem; font-weight: 700; cursor: pointer;
+      background: var(--hijau-pastel); color: var(--coklat-tua);
+      transition: transform 0.2s;
+    }
+    .btn-claim:hover { transform: translateY(-2px); }
+    .btn-claim.claimed {
+      background: var(--abu-muda); color: var(--muted); cursor: default;
+    }
+    /* Voucher list */
+    .voucher-list { display: grid; gap: 1rem; margin-bottom: 2.5rem; }
+    .voucher-item {
+      background: white; border-radius: 20px;
+      padding: 1.2rem 1.4rem;
+      box-shadow: 0 8px 20px rgba(75,44,32,0.08);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+      border-left: 5px solid var(--orange-pastel);
+    }
+    .voucher-left h4 { margin: 0 0 0.3rem; color: var(--coklat-tua); }
+    .voucher-left p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+    .voucher-code-sm {
+      background: var(--cream); border: 1.5px dashed rgba(75,44,32,0.25);
+      border-radius: 10px; padding: 0.5rem 1rem;
+      font-weight: 800; font-size: 1.05rem; color: var(--coklat-tua);
+      letter-spacing: 0.1em; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .voucher-code-sm:hover { background: rgba(255,159,90,0.12); }
+    /* Paket bundling */
+    .bundle-grid {
+      display: grid; gap: 1.2rem;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      margin-bottom: 2.5rem;
+    }
+    .bundle-card {
+      background: linear-gradient(135deg, rgba(255,159,90,0.08), rgba(155,207,139,0.08));
+      border: 1.5px solid rgba(255,159,90,0.25);
+      border-radius: 24px; padding: 1.5rem;
+    }
+    .bundle-card h3 { margin: 0 0 0.5rem; color: var(--coklat-tua); font-size: 1.15rem; }
+    .bundle-items { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0; }
+    .bundle-item {
+      background: white; border-radius: 12px;
+      padding: 0.35rem 0.7rem; font-size: 0.85rem; color: var(--muted);
+    }
+    .bundle-price-row {
+      display: flex; align-items: center; gap: 0.8rem; margin: 0.8rem 0;
+    }
+    .price-coret {
+      font-size: 0.95rem; color: #aaa; text-decoration: line-through;
+    }
+    .price-bundle { font-weight: 800; font-size: 1.2rem; color: var(--coklat-tua); }
+    .price-save {
+      background: rgba(155,207,139,0.3); color: #2e7d32;
+      font-size: 0.8rem; font-weight: 700;
+      padding: 0.25rem 0.6rem; border-radius: 999px;
+    }
+    .footer {
+      background: var(--coklat-tua); color: #f7efe8;
+      padding: 2rem 1.5rem 2.5rem;
+    }
+    .footer-content {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem;
+    }
+    .footer-content div { min-width: 220px; }
+    .footer h3 { margin-top: 0; font-size: 1.2rem; }
+    .footer p, .footer a, .footer li { color: #d6c2b3; font-size: 0.96rem; }
+    .footer ul { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 0.5rem; }
+    @media (max-width: 680px) {
+      .page-wrap { padding-left: 1rem; padding-right: 1rem; }
+      .promo-banner { flex-direction: column; }
+      .bundle-grid { grid-template-columns: 1fr; }
+      .promo-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .promo-banner { padding: 1.4rem 1.2rem; border-radius: 20px; }
+      .promo-banner h2 { font-size: 1.3rem; }
+      .banner-discount { font-size: clamp(2.5rem, 12vw, 4rem); }
+      .voucher-code { font-size: 1rem; padding: 0.7rem 1rem; }
+      .promo-card { border-radius: 18px; }
+    }
+
+    /* ── Nav right group ── */
+    .nav-right {
+      display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0;
+    }
+
+    /* ── Hamburger ── */
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer;
+      padding: 6px; flex-shrink: 0;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--coklat-tua); border-radius: 99px;
+      transition: transform 0.22s, opacity 0.22s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── Mobile responsive ── */
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .navbar { flex-wrap: wrap; }
+      .nav-links {
+        order: 10; width: 100%;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.15rem;
+        max-height: 0; overflow: hidden;
+        transition: max-height 0.28s ease, padding 0.28s ease;
+        padding: 0;
+      }
+      .nav-links.open {
+        max-height: 200px;
+        padding: 0.5rem 0 0.75rem;
+        border-top: 1px solid rgba(75,44,32,0.08);
+        margin-top: 0.4rem;
+      }
+      .nav-links a {
+        font-size: 0.8rem; font-weight: 600;
+        padding: 0.5rem 0.2rem; border-radius: 10px;
+        color: var(--coklat-tua); text-align: center;
+        display: flex; align-items: center; justify-content: center;
+        min-height: 2.4rem;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .navbar { padding: 0.65rem 1rem; }
+      .logo { font-size: 1.15rem; }
+      .logo img { width: 58px !important; height: 58px !important; }
+      #namaNav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a class="logo" href="index.html">
+        <img src="../assets/Logo Luwiko.png" alt="Luwiko Logo" width="86" height="86" style="border-radius:18px;" />
+        Luwiko
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Beranda</a>
+        <a href="menu.html">Kuliner</a>
+        <a href="buahtangan.html">Buah Tangan</a>
+        <a href="lokasi.html">Peta</a>
+        <a href="driver.html">Pesan Antar</a>
+        <a href="promo.html">Promo</a>
+        <a href="pesanan.html">Pesanan</a>
+        <a href="keranjang.html" id="cartLink">Keranjang</a>
+        <a href="pengaturan.html">Pengaturan</a>
+      </div>
+      <div class="nav-right">
+        <a href="akun.html" class="user-chip-nav">
+          <div class="avatar-sm" id="avatarNav">?</div>
+          <span id="namaNav">Akun</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-wrap">
+      <div class="page-hero">
+        <p style="margin:0 0 0.4rem;font-weight:700;color:var(--orange-pastel);">Hemat Lebih Banyak</p>
+        <h1 class="hero-title">🎉 Promo & Diskon Spesial</h1>
+        <p style="margin:0;color:var(--muted);">Dapatkan penawaran terbaik untuk kuliner dan buah tangan khas Surabaya.</p>
+      </div>
+
+      <!-- Banner utama -->
+      <div class="promo-banner">
+        <div>
+          <p style="margin:0 0 0.4rem;font-size:0.9rem;color:rgba(255,255,255,0.7);font-weight:700;letter-spacing:0.08em;">PROMO SPESIAL HARI INI</p>
+          <h2>Gratis Ongkir Seluruh Surabaya!</h2>
+          <p>Berlaku untuk semua pesanan di atas Rp 50.000. Gunakan kode voucher di bawah ini.</p>
+          <div class="voucher-code" id="mainVoucher" onclick="copyVoucher(this,'GRATIS50')">GRATIS50 — Klik untuk salin</div>
+        </div>
+        <div class="banner-discount">0 Km!</div>
+      </div>
+
+      <!-- Promo aktif -->
+      <h2 class="section-title">🔥 Promo Aktif</h2>
+      <div class="promo-grid">
+
+        <div class="promo-card">
+          <div class="promo-card-header">
+            <span class="promo-emoji">🍲</span>
+            <span class="discount-badge">25% OFF</span>
+          </div>
+          <div class="promo-card-body">
+            <h3>Diskon Rawon & Soto</h3>
+            <p>Nikmati diskon 25% untuk semua menu Rawon dan Soto di semua warung mitra Luwiko.</p>
+            <div class="promo-period">📅 Berlaku s.d. 30 Apr 2026</div>
+          </div>
+          <div class="promo-card-footer">
+            <button class="btn-claim" onclick="claimPromo(this)">Klaim Promo</button>
+          </div>
+        </div>
+
+        <div class="promo-card">
+          <div class="promo-card-header">
+            <span class="promo-emoji">🛍️</span>
+            <span class="discount-badge">15% OFF</span>
+          </div>
+          <div class="promo-card-body">
+            <h3>Diskon Buah Tangan UMKM</h3>
+            <p>Hemat 15% untuk semua produk UMKM lokal Surabaya, min. pembelian Rp 75.000.</p>
+            <div class="promo-period">📅 Berlaku s.d. 25 Apr 2026</div>
+          </div>
+          <div class="promo-card-footer">
+            <button class="btn-claim" onclick="claimPromo(this)">Klaim Promo</button>
+          </div>
+        </div>
+
+        <div class="promo-card">
+          <div class="promo-card-header">
+            <span class="promo-emoji">🌙</span>
+            <span class="discount-badge">30% OFF</span>
+          </div>
+          <div class="promo-card-body">
+            <h3>Flash Sale Malam</h3>
+            <p>Diskon 30% setiap hari pukul 19.00–22.00 WIB untuk pemesanan via aplikasi.</p>
+            <div class="promo-period">📅 Setiap Hari · 19.00–22.00 WIB</div>
+          </div>
+          <div class="promo-card-footer">
+            <button class="btn-claim" onclick="claimPromo(this)">Klaim Promo</button>
+          </div>
+        </div>
+
+        <div class="promo-card">
+          <div class="promo-card-header">
+            <span class="promo-emoji">👤</span>
+            <span class="discount-badge">50% OFF</span>
+          </div>
+          <div class="promo-card-body">
+            <h3>Promo Pengguna Baru</h3>
+            <p>Diskon 50% untuk pesanan pertama, maksimal potongan Rp 25.000. Hanya untuk pengguna baru.</p>
+            <div class="promo-period">📅 Sekali Pakai · Pengguna Baru</div>
+          </div>
+          <div class="promo-card-footer">
+            <button class="btn-claim" onclick="claimPromo(this)">Klaim Promo</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Voucher makanan -->
+      <h2 class="section-title">🎟️ Voucher Siap Pakai</h2>
+      <div class="voucher-list">
+        <div class="voucher-item">
+          <div class="voucher-left">
+            <h4>Gratis Ongkir min. Rp 50.000</h4>
+            <p>Berlaku untuk semua wilayah Surabaya · s.d. 30 Apr 2026</p>
+          </div>
+          <div class="voucher-code-sm" onclick="copyVoucher(this,'GRATIS50')">GRATIS50</div>
+        </div>
+        <div class="voucher-item">
+          <div class="voucher-left">
+            <h4>Potongan Rp 10.000</h4>
+            <p>Min. pembelian Rp 80.000 · Semua kategori · s.d. 28 Apr 2026</p>
+          </div>
+          <div class="voucher-code-sm" onclick="copyVoucher(this,'HEMAT10')">HEMAT10</div>
+        </div>
+        <div class="voucher-item">
+          <div class="voucher-left">
+            <h4>Diskon 20% Buah Tangan</h4>
+            <p>Khusus produk UMKM · Min. Rp 100.000 · s.d. 1 Mei 2026</p>
+          </div>
+          <div class="voucher-code-sm" onclick="copyVoucher(this,'UMKM20')">UMKM20</div>
+        </div>
+        <div class="voucher-item">
+          <div class="voucher-left">
+            <h4>Cashback Rp 15.000 via GoPay</h4>
+            <p>Min. pembelian Rp 60.000 · Bayar via GoPay · s.d. 27 Apr 2026</p>
+          </div>
+          <div class="voucher-code-sm" onclick="copyVoucher(this,'GOPAY15')">GOPAY15</div>
+        </div>
+      </div>
+
+      <!-- Paket bundling -->
+      <h2 class="section-title">📦 Paket Bundling</h2>
+      <div class="bundle-grid">
+        <div class="bundle-card">
+          <h3>🍽️ Paket Makan Siang Keluarga</h3>
+          <p style="margin:0;color:var(--muted);font-size:0.9rem;">Untuk 4 orang, lengkap dengan minuman</p>
+          <div class="bundle-items">
+            <span class="bundle-item">Rawon Suroboyo ×2</span>
+            <span class="bundle-item">Soto Ayam ×2</span>
+            <span class="bundle-item">Es Dawet ×4</span>
+          </div>
+          <div class="bundle-price-row">
+            <span class="price-coret">Rp 196.000</span>
+            <span class="price-bundle">Rp 155.000</span>
+            <span class="price-save">Hemat 21%</span>
+          </div>
+          <button class="btn-claim" onclick="alert('Paket Makan Siang Keluarga berhasil ditambahkan ke keranjang!')">Pesan Paket</button>
+        </div>
+        <div class="bundle-card">
+          <h3>🎁 Paket Wisata Kuliner Surabaya</h3>
+          <p style="margin:0;color:var(--muted);font-size:0.9rem;">Cobain semua kuliner legendaris dalam satu paket</p>
+          <div class="bundle-items">
+            <span class="bundle-item">Rawon Suroboyo</span>
+            <span class="bundle-item">Rujak Cingur</span>
+            <span class="bundle-item">Sate Klopo</span>
+            <span class="bundle-item">Es Dawet</span>
+          </div>
+          <div class="bundle-price-row">
+            <span class="price-coret">Rp 142.000</span>
+            <span class="price-bundle">Rp 109.000</span>
+            <span class="price-save">Hemat 23%</span>
+          </div>
+          <button class="btn-claim" onclick="alert('Paket Wisata Kuliner Surabaya berhasil ditambahkan ke keranjang!')">Pesan Paket</button>
+        </div>
+        <div class="bundle-card">
+          <h3>🏡 Paket Hampers Buah Tangan</h3>
+          <p style="margin:0;color:var(--muted);font-size:0.9rem;">Ideal untuk hadiah atau buah tangan</p>
+          <div class="bundle-items">
+            <span class="bundle-item">Kerupuk Udang</span>
+            <span class="bundle-item">Sambal Petis</span>
+            <span class="bundle-item">Onde-Onde ×10</span>
+            <span class="bundle-item">Wedang Jahe</span>
+          </div>
+          <div class="bundle-price-row">
+            <span class="price-coret">Rp 148.000</span>
+            <span class="price-bundle">Rp 118.000</span>
+            <span class="price-save">Hemat 20%</span>
+          </div>
+          <button class="btn-claim" onclick="alert('Paket Hampers Buah Tangan berhasil ditambahkan ke keranjang!')">Pesan Paket</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <h3>Luwiko</h3>
+        <p>Food delivery makanan khas Surabaya dengan desain modern dan nuansa lokal.</p>
+      </div>
+      <div>
+        <h3>Kontak</h3>
+        <ul>
+          <li>Email: info@luwiko.id</li>
+          <li>Telepon: +62 812-1351-9210</li>
+          <li>Surabaya, Jawa Timur</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ikuti Kami</h3>
+        <div style="display:flex;gap:1rem;margin-top:0.8rem;">
+          <a href="#" style="color:#f2d7c5;text-decoration:none;font-weight:600;">Instagram</a>
+          <a href="#" style="color:#f2d7c5;text-decoration:none;font-weight:600;">Facebook</a>
+          <a href="#" style="color:#f2d7c5;text-decoration:none;font-weight:600;">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Hamburger menu ────────────────────────────────────────────────────────
+    (function() {
+      var btn = document.getElementById('hamburger');
+      var menu = document.getElementById('navLinks');
+      if (btn && menu) {
+        btn.addEventListener('click', function() {
+          btn.classList.toggle('open');
+          menu.classList.toggle('open');
+        });
+        menu.querySelectorAll('a').forEach(function(a) {
+          a.addEventListener('click', function() {
+            btn.classList.remove('open');
+            menu.classList.remove('open');
+          });
+        });
+      }
+    })();
+
+    function claimPromo(btn) {
+      btn.textContent = '✓ Diklaim';
+      btn.classList.add('claimed');
+      btn.disabled = true;
+    }
+
+    function copyVoucher(el, code) {
+      navigator.clipboard.writeText(code).then(() => {
+        const original = el.textContent;
+        el.textContent = '✓ Disalin!';
+        setTimeout(() => { el.textContent = original; }, 1500);
+      }).catch(() => {
+        alert(`Kode voucher: ${code}`);
+      });
+    }
+
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const currentPage = location.pathname.split('/').pop() || 'index.html';
+    navLinks.forEach(link => {
+      if (link.getAttribute('href').split('/').pop() === currentPage) link.classList.add('active');
+    });
+    (function(){
+      const n = sessionStorage.getItem('customer_nama') || 'Akun';
+      const el = document.getElementById('namaNav');
+      const av = document.getElementById('avatarNav');
+      if(el) el.textContent = n;
+      if(av) av.textContent = n.charAt(0).toUpperCase();
+    })();
+  </script>
+  <script>(function(){if(localStorage.getItem("luwiko_theme")==="dark")document.documentElement.classList.add("dark")})()</script>
+</body>
+</html>
+
+
+

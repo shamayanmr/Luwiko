@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luwiko | Syarat & Kebijakan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coklat-tua: #4b2c20;
+      --cream: #f2e6d4;
+      --orange-pastel: #ff9f5a;
+      --hijau-pastel: #9bcf8b;
+      --abu-muda: #f7f2ec;
+      --text: #31201a;
+      --muted: #75534b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--abu-muda);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(242,230,212,0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(75,44,32,0.1);
+    }
+    .navbar {
+      max-width: 1200px; margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      text-decoration: none; color: var(--coklat-tua);
+      font-weight: 800; font-size: 1.9rem; letter-spacing: -0.02em;
+    }
+    .logo img { width: 72px; height: 72px; border-radius: 18px; object-fit: cover; }
+    .nav-links { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-weight: 600;
+      font-size: 0.88rem; padding: 0.45rem 0.9rem; border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { background: rgba(75,44,32,0.07); color: var(--coklat-tua); }
+    .nav-links a.active { background: var(--orange-pastel); color: white; }
+    .user-chip-nav {
+      display: flex; align-items: center; gap: 0.45rem;
+      background: rgba(75,44,32,0.08); border: 1.5px solid rgba(75,44,32,0.12);
+      border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+      text-decoration: none; color: var(--coklat-tua);
+      font-weight: 700; font-size: 0.85rem; white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .avatar-sm {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--orange-pastel); color: white;
+      font-size: 0.75rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 6px;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--coklat-tua); border-radius: 99px;
+      transition: transform 0.22s, opacity 0.22s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .navbar { flex-wrap: wrap; }
+      .nav-links {
+        order: 10; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.15rem;
+        max-height: 0; overflow: hidden;
+        transition: max-height 0.28s ease, padding 0.28s ease; padding: 0;
+      }
+      .nav-links.open { max-height: 200px; padding: 0.5rem 0 0.75rem; border-top: 1px solid rgba(75,44,32,0.08); margin-top: 0.4rem; }
+      .nav-links a { font-size: 0.95rem; padding: 0.75rem 0.5rem; border-radius: 10px; color: var(--coklat-tua); width: 100%; }
+    }
+    @media (max-width: 540px) {
+      .navbar { padding: 0.65rem 1rem; }
+      #namaNav { display: none; }
+    }
+
+    .page-wrap { max-width: 780px; margin: 2.5rem auto; padding: 0 1.5rem 3rem; }
+
+    .page-hero { text-align: center; margin-bottom: 2.5rem; }
+    .page-hero h1 { font-size: 2rem; font-weight: 800; color: var(--coklat-tua); margin-bottom: 0.4rem; }
+    .page-hero p { color: var(--muted); font-size: 0.95rem; }
+
+    .toc {
+      background: white; border-radius: 16px; padding: 1.2rem 1.5rem;
+      margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(75,44,32,0.06);
+    }
+    .toc h4 { font-size: 0.85rem; font-weight: 700; color: var(--muted); margin-bottom: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    .toc ol { padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+    .toc a { color: var(--orange-pastel); font-size: 0.92rem; font-weight: 600; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+
+    .section {
+      background: white; border-radius: 20px; padding: 1.8rem;
+      margin-bottom: 1.2rem; box-shadow: 0 2px 8px rgba(75,44,32,0.06);
+      scroll-margin-top: 80px;
+    }
+    .section h2 {
+      font-size: 1.1rem; font-weight: 800; color: var(--coklat-tua);
+      margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .section p { font-size: 0.93rem; color: var(--muted); line-height: 1.7; margin-bottom: 0.75rem; }
+    .section p:last-child { margin-bottom: 0; }
+    .section ul { padding-left: 1.2rem; display: grid; gap: 0.4rem; margin-top: 0.5rem; }
+    .section ul li { font-size: 0.93rem; color: var(--muted); line-height: 1.6; }
+
+    .last-updated {
+      text-align: center; font-size: 0.82rem; color: var(--muted);
+      margin-top: 2rem; padding-top: 1.5rem;
+      border-top: 1px solid rgba(75,44,32,0.08);
+    }
+
+    footer {
+      background: var(--coklat-tua); color: #f7efe8;
+      padding: 2rem 1.5rem 2.5rem; margin-top: 2rem;
+    }
+    .footer-content {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem;
+    }
+    .footer-content div { min-width: 220px; }
+    footer h3 { margin-top: 0; font-size: 1.2rem; }
+    footer p, footer a, footer li { color: #d6c2b3; font-size: 0.96rem; }
+    footer ul { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 0.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a class="logo" href="index.html">
+        <img src="../assets/Logo Luwiko.png" alt="Luwiko Logo" width="86" height="86" style="border-radius:18px;" />
+        Luwiko
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Beranda</a>
+        <a href="menu.html">Kuliner</a>
+        <a href="buahtangan.html">Buah Tangan</a>
+        <a href="lokasi.html">Peta</a>
+        <a href="driver.html">Pesan Antar</a>
+        <a href="promo.html">Promo</a>
+        <a href="pesanan.html">Pesanan</a>
+        <a href="keranjang.html" id="cartLink">Keranjang</a>
+        <a href="pengaturan.html">Pengaturan</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.5rem;flex-shrink:0;">
+        <a href="akun.html" class="user-chip-nav">
+          <div class="avatar-sm" id="avatarNav">?</div>
+          <span id="namaNav">Akun</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-wrap">
+      <div class="page-hero">
+        <h1>📜 Syarat & Kebijakan</h1>
+        <p>Mohon baca syarat dan ketentuan berikut sebelum menggunakan layanan Luwiko.</p>
+      </div>
+
+      <div class="toc">
+        <h4>Daftar Isi</h4>
+        <ol>
+          <li><a href="#penggunaan">Syarat Penggunaan</a></li>
+          <li><a href="#akun">Akun Pengguna</a></li>
+          <li><a href="#pemesanan">Pemesanan & Pembayaran</a></li>
+          <li><a href="#pengiriman">Pengiriman</a></li>
+          <li><a href="#privasi">Kebijakan Privasi</a></li>
+          <li><a href="#konten">Konten & Ulasan</a></li>
+          <li><a href="#tanggung">Batasan Tanggung Jawab</a></li>
+          <li><a href="#perubahan">Perubahan Kebijakan</a></li>
+        </ol>
+      </div>
+
+      <div class="section" id="penggunaan">
+        <h2>1. Syarat Penggunaan</h2>
+        <p>Dengan mengakses dan menggunakan platform Luwiko, kamu menyetujui untuk terikat dengan syarat dan ketentuan yang berlaku. Layanan ini ditujukan bagi pengguna berusia minimal 17 tahun atau yang memiliki persetujuan dari orang tua/wali.</p>
+        <p>Kamu dilarang menggunakan platform ini untuk tujuan yang melanggar hukum, menipu, atau merugikan pihak lain. Luwiko berhak menangguhkan atau mengakhiri akses akun yang melanggar ketentuan ini.</p>
+      </div>
+
+      <div class="section" id="akun">
+        <h2>2. Akun Pengguna</h2>
+        <p>Kamu bertanggung jawab penuh atas keamanan akun dan kata sandi yang kamu buat. Jangan bagikan kredensial login kepada siapa pun.</p>
+        <ul>
+          <li>Satu orang hanya diperbolehkan memiliki satu akun aktif.</li>
+          <li>Data yang kamu daftarkan harus valid dan akurat.</li>
+          <li>Luwiko berhak memblokir akun yang terindikasi melakukan penyalahgunaan layanan.</li>
+          <li>Jika kamu mencurigai adanya akses tidak sah ke akunmu, segera hubungi kami.</li>
+        </ul>
+      </div>
+
+      <div class="section" id="pemesanan">
+        <h2>3. Pemesanan & Pembayaran</h2>
+        <p>Pesanan yang sudah dikonfirmasi dan dibayar bersifat mengikat. Pembatalan hanya dapat dilakukan selama pesanan masih berstatus <strong>Menunggu</strong>.</p>
+        <ul>
+          <li>Harga yang tertera sudah termasuk PPN jika berlaku.</li>
+          <li>Pembayaran wajib dilakukan dalam batas waktu yang ditentukan.</li>
+          <li>Luwiko tidak bertanggung jawab atas kegagalan transaksi akibat gangguan pada penyedia layanan pembayaran.</li>
+          <li>Pengembalian dana (refund) diproses dalam 3–7 hari kerja setelah klaim disetujui.</li>
+        </ul>
+      </div>
+
+      <div class="section" id="pengiriman">
+        <h2>4. Pengiriman</h2>
+        <p>Estimasi waktu pengiriman bersifat perkiraan dan dapat berubah tergantung kondisi cuaca, lalu lintas, dan ketersediaan kurir. Luwiko berupaya memberikan layanan terbaik namun tidak menjamin ketepatan waktu secara absolut.</p>
+        <ul>
+          <li>Pastikan alamat pengiriman lengkap dan dapat dijangkau kurir.</li>
+          <li>Jika penerima tidak berada di lokasi saat pengiriman, kurir akan menghubungi nomor yang terdaftar.</li>
+          <li>Risiko kerusakan produk selama pengiriman ditanggung sesuai kebijakan mitra terkait.</li>
+        </ul>
+      </div>
+
+      <div class="section" id="privasi">
+        <h2>5. Kebijakan Privasi</h2>
+        <p>Luwiko mengumpulkan data pribadi seperti nama, email, nomor HP, dan alamat pengiriman untuk keperluan operasional layanan. Data ini tidak akan dijual atau dibagikan kepada pihak ketiga tanpa persetujuan eksplisit dari kamu.</p>
+        <p>Data dapat dibagikan kepada mitra kurir dan merchant hanya sebatas informasi yang diperlukan untuk memproses pesanan. Kami menggunakan enkripsi standar industri untuk melindungi data transaksi dan informasi pribadimu.</p>
+        <ul>
+          <li>Kamu dapat meminta penghapusan akun dan data pribadi kapan saja.</li>
+          <li>Cookie digunakan untuk meningkatkan pengalaman pengguna dan tidak menyimpan data sensitif.</li>
+          <li>Luwiko mematuhi regulasi perlindungan data yang berlaku di Indonesia.</li>
+        </ul>
+      </div>
+
+      <div class="section" id="konten">
+        <h2>6. Konten & Ulasan</h2>
+        <p>Ulasan dan komentar yang kamu tulis di platform Luwiko harus bersifat jujur, relevan, dan tidak mengandung konten yang menyinggung, mengancam, atau bersifat SARA.</p>
+        <ul>
+          <li>Luwiko berhak menghapus konten yang melanggar pedoman komunitas.</li>
+          <li>Pengguna dilarang menulis ulasan palsu atau menyesatkan.</li>
+          <li>Dengan mengirim ulasan, kamu memberikan izin kepada Luwiko untuk menampilkannya di platform.</li>
+        </ul>
+      </div>
+
+      <div class="section" id="tanggung">
+        <h2>7. Batasan Tanggung Jawab</h2>
+        <p>Luwiko berperan sebagai platform perantara antara pelanggan, mitra merchant, dan kurir. Luwiko tidak bertanggung jawab atas:</p>
+        <ul>
+          <li>Kualitas produk yang tidak sesuai ekspektasi akibat faktor di luar kendali kami.</li>
+          <li>Kerugian tidak langsung yang timbul dari penggunaan layanan.</li>
+          <li>Gangguan layanan akibat force majeure (bencana alam, pemadaman listrik, dsb).</li>
+          <li>Konten pihak ketiga yang terhubung dari platform Luwiko.</li>
+        </ul>
+      </div>
+
+      <div class="section" id="perubahan">
+        <h2>8. Perubahan Kebijakan</h2>
+        <p>Luwiko berhak mengubah syarat dan ketentuan ini sewaktu-waktu. Perubahan signifikan akan diinformasikan melalui email terdaftar atau notifikasi di aplikasi minimal 7 hari sebelum berlaku.</p>
+        <p>Penggunaan layanan yang berkelanjutan setelah perubahan diberlakukan dianggap sebagai persetujuanmu terhadap syarat yang diperbarui.</p>
+      </div>
+
+      <p class="last-updated">Terakhir diperbarui: Juni 2025 · Berlaku untuk semua pengguna platform Luwiko.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div>
+        <h3>Luwiko</h3>
+        <p>Food delivery makanan khas Surabaya dengan desain modern dan nuansa lokal.</p>
+      </div>
+      <div>
+        <h3>Kontak</h3>
+        <ul>
+          <li>Email: info@luwiko.id</li>
+          <li>Telepon: +62 812-1351-9210</li>
+          <li>Surabaya, Jawa Timur</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ikuti Kami</h3>
+        <div style="display:flex;gap:1rem;margin-top:0.8rem;">
+          <a href="#" style="color:#f2d7c5;text-decoration:none;font-weight:600;">Instagram</a>
+          <a href="#" style="color:#f2d7c5;text-decoration:none;font-weight:600;">Facebook</a>
+          <a href="#" style="color:#f2d7c5;text-decoration:none;font-weight:600;">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const b = document.getElementById('hamburger');
+      const m = document.getElementById('navLinks');
+      if (b && m) {
+        b.addEventListener('click', () => { b.classList.toggle('open'); m.classList.toggle('open'); });
+        m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { b.classList.remove('open'); m.classList.remove('open'); }));
+      }
+      const n = sessionStorage.getItem('customer_nama') || 'Akun';
+      const el = document.getElementById('namaNav');
+      const av = document.getElementById('avatarNav');
+      if (el) el.textContent = n;
+      if (av) av.textContent = n.charAt(0).toUpperCase();
+    })();
+  </script>
+  <script>(function(){if(localStorage.getItem("luwiko_theme")==="dark")document.documentElement.classList.add("dark")})()</script>
+</body>
+</html>

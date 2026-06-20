@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luwiko | Pesanan Saya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coklat-tua: #4b2c20;
+      --coklat-mid: #7f5131;
+      --orange: #ff9f5a;
+      --orange-soft: #fff1e6;
+      --hijau: #9bcf8b;
+      --cream: #f2e6d4;
+      --abu: #f7f2ec;
+      --text: #31201a;
+      --muted: #75534b;
+      --white: #ffffff;
+      --shadow-sm: 0 2px 8px rgba(75,44,32,0.07);
+      --shadow-md: 0 8px 24px rgba(75,44,32,0.11);
+      --shadow-lg: 0 20px 48px rgba(75,44,32,0.15);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--abu);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Navbar ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(242,230,212,0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(75,44,32,0.1);
+    }
+
+    .navbar {
+      max-width: 1200px; margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+
+    .logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      text-decoration: none; color: var(--coklat-tua);
+      font-weight: 800; font-size: 1.9rem; letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .logo img { width: 72px; height: 72px; border-radius: 18px; object-fit: cover; }
+
+    .nav-links { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-weight: 600; font-size: 0.88rem;
+      padding: 0.45rem 0.9rem; border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover { background: rgba(75,44,32,0.07); color: var(--coklat-tua); }
+    .nav-links a.active { background: var(--orange); color: white; }
+    .user-chip-nav {
+      display: flex; align-items: center; gap: 0.45rem;
+      background: rgba(75,44,32,0.08); border: 1.5px solid rgba(75,44,32,0.12);
+      border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+      text-decoration: none; color: var(--coklat-tua);
+      font-weight: 700; font-size: 0.85rem; white-space: nowrap; flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .user-chip-nav:hover { background: rgba(75,44,32,0.14); }
+    .avatar-sm {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--orange); color: white;
+      font-size: 0.75rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* ── Hero ── */
+    .page-hero {
+      max-width: 1200px; margin: 2rem auto 0; padding: 0 1.5rem;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--orange-soft); color: var(--orange);
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;
+      padding: 0.35rem 0.85rem; border-radius: 999px;
+      border: 1px solid rgba(255,159,90,0.3);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      color: var(--coklat-tua); margin-bottom: 0.4rem;
+    }
+
+    .hero-sub { color: var(--muted); font-size: 0.95rem; }
+
+    /* ── Tabs ── */
+    .tabs-wrap {
+      max-width: 1200px; margin: 1.6rem auto 0; padding: 0 1.5rem;
+      display: flex; gap: 0.5rem;
+    }
+
+    .tab-btn {
+      padding: 0.6rem 1.4rem; border: 1.5px solid rgba(75,44,32,0.12);
+      border-radius: 999px; font-weight: 700; font-size: 0.88rem;
+      cursor: pointer; background: var(--white); color: var(--muted);
+      font-family: inherit; transition: all 0.18s;
+    }
+
+    .tab-btn:hover { border-color: var(--orange); color: var(--orange); }
+
+    .tab-btn.active {
+      background: var(--coklat-tua); color: white; border-color: var(--coklat-tua);
+    }
+
+    /* ── Orders grid ── */
+    .orders-wrap {
+      max-width: 1200px; margin: 1.4rem auto 3rem;
+      padding: 0 1.5rem; display: grid; gap: 1.1rem;
+    }
+
+    /* ── Order Card ── */
+    .order-card {
+      background: var(--white); border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(75,44,32,0.07);
+      overflow: hidden;
+    }
+
+    .order-card.success { border-color: var(--hijau); }
+
+    .card-top {
+      padding: 1.3rem 1.5rem 1.1rem;
+      display: flex; justify-content: space-between;
+      align-items: flex-start; gap: 0.8rem; flex-wrap: wrap;
+    }
+
+    .order-id {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em;
+      color: var(--muted); margin-bottom: 0.25rem;
+    }
+
+    .order-nama {
+      font-size: 1.05rem; font-weight: 800; color: var(--coklat-tua);
+    }
+
+    /* Status badges */
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.32rem 0.85rem; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; white-space: nowrap; flex-shrink: 0;
+    }
+
+    .status-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
+
+    .status-menunggu   { background: rgba(255,193,7,0.15);  color: #8a6500; }
+    .status-menunggu::before   { background: #f5b800; }
+    .status-diproses   { background: rgba(255,159,90,0.15); color: #b35000; }
+    .status-diproses::before   { background: var(--orange); }
+    .status-dikirim    { background: rgba(123,188,213,0.18); color: #1a6a8a; }
+    .status-dikirim::before    { background: #3a8fb5; }
+    .status-selesai    { background: rgba(155,207,139,0.2); color: #2e7d32; }
+    .status-selesai::before    { background: #4caf50; }
+    .status-dibatalkan { background: rgba(200,80,80,0.12);  color: #a33; }
+    .status-dibatalkan::before { background: #c05050; }
+
+    /* Tracking bar */
+    .tracking-wrap {
+      padding: 0 1.5rem 1.1rem;
+    }
+
+    .tracking-bar {
+      display: flex; align-items: flex-start;
+    }
+
+    .track-step {
+      display: flex; flex-direction: column; align-items: center;
+      flex: 1; position: relative;
+    }
+
+    .track-dot {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--abu); border: 2px solid rgba(75,44,32,0.15);
+      z-index: 1; display: grid; place-items: center;
+    }
+
+    .track-dot.done {
+      background: var(--hijau); border-color: var(--hijau);
+    }
+
+    .track-dot.done::after {
+      content: '✓'; font-size: 0.65rem; color: white; font-weight: 800;
+    }
+
+    .track-dot.active {
+      background: var(--orange); border-color: var(--orange);
+      box-shadow: 0 0 0 4px rgba(255,159,90,0.22);
+    }
+
+    .track-dot.active::after {
+      content: '●'; font-size: 0.5rem; color: white;
+    }
+
+    .track-label {
+      font-size: 0.7rem; color: var(--muted); margin-top: 0.4rem;
+      text-align: center; white-space: nowrap; font-weight: 600;
+    }
+
+    .track-label.active-label { color: var(--orange); font-weight: 700; }
+    .track-label.done-label   { color: #4caf50; }
+
+    .track-line {
+      flex: 1; height: 2px;
+      background: rgba(75,44,32,0.1);
+      margin-top: 10px;
+    }
+
+    .track-line.done { background: var(--hijau); }
+
+    /* Items */
+    .order-items {
+      padding: 0 1.5rem 1.1rem;
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+    }
+
+    .order-item-chip {
+      background: var(--orange-soft);
+      border: 1px solid rgba(255,159,90,0.2);
+      border-radius: 10px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.83rem; color: var(--coklat-tua); font-weight: 600;
+    }
+
+    /* Jasa Antar card */
+    .jasa-antar-card {
+      display: flex; align-items: center; gap: 0.65rem;
+      background: #e8edf5;
+      border-radius: 50px;
+      padding: 0.85rem 1.3rem;
+      width: 100%;
+    }
+
+    .jasa-antar-icon {
+      width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+      background: #fff;
+      display: grid; place-items: center; font-size: 1rem;
+    }
+
+    .jasa-antar-title { font-weight: 600; color: #3a3a3a; font-size: 0.95rem; }
+
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: #25d366; color: white;
+      border: none; border-radius: 12px;
+      padding: 0.35rem 0.85rem;
+      font-weight: 700; font-size: 0.8rem;
+      text-decoration: none; white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+
+    .btn-wa:hover { opacity: 0.88; }
+
+    /* Card footer */
+    .card-foot {
+      padding: 0.9rem 1.5rem;
+      background: var(--abu);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.8rem;
+      border-top: 1px solid rgba(75,44,32,0.07);
+    }
+
+    .order-total {
+      font-size: 1rem; font-weight: 800; color: var(--coklat-tua);
+    }
+
+    .order-date {
+      font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem;
+    }
+
+    .order-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    .btn-action {
+      border: none; border-radius: 12px;
+      padding: 0.55rem 1.1rem; font-weight: 700; font-size: 0.82rem;
+      cursor: pointer; font-family: inherit; transition: opacity 0.2s;
+    }
+
+    .btn-action:hover { opacity: 0.82; }
+    .btn-reorder { background: var(--coklat-tua); color: white; }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center; padding: 4rem 1rem; color: var(--muted);
+    }
+
+    .empty-state .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .empty-state p { font-size: 0.95rem; }
+    .empty-state a { color: var(--orange); font-weight: 700; text-decoration: none; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--coklat-tua); color: #f7efe8;
+      padding: 2.4rem 1.5rem 3rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between;
+    }
+
+    footer h3 { font-size: 1rem; margin-bottom: 0.75rem; }
+    footer p, footer li { color: #c9b3a3; font-size: 0.88rem; line-height: 1.7; }
+    footer ul { list-style: none; }
+    footer a { color: #c9b3a3; text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    footer a:hover { color: white; }
+
+    .footer-socials { display: flex; gap: 0.6rem; margin-top: 0.6rem; }
+
+    .social-btn {
+      padding: 0.38rem 0.85rem; border-radius: 999px;
+      background: rgba(255,255,255,0.1); color: #f2d7c5 !important;
+      font-size: 0.8rem; font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: background 0.2s !important;
+    }
+
+    .social-btn:hover { background: rgba(255,255,255,0.2) !important; }
+
+    /* ── Nav right group ── */
+    .nav-right {
+      display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0;
+    }
+
+    /* ── Hamburger ── */
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer;
+      padding: 6px; flex-shrink: 0;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--coklat-tua); border-radius: 99px;
+      transition: transform 0.22s, opacity 0.22s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── Mobile responsive ── */
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .navbar { flex-wrap: wrap; }
+      .nav-links {
+        order: 10; width: 100%;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.15rem;
+        max-height: 0; overflow: hidden;
+        transition: max-height 0.28s ease, padding 0.28s ease;
+        padding: 0;
+      }
+      .nav-links.open {
+        max-height: 200px;
+        padding: 0.5rem 0 0.75rem;
+        border-top: 1px solid rgba(75,44,32,0.08);
+        margin-top: 0.4rem;
+      }
+      .nav-links a {
+        font-size: 0.8rem; font-weight: 600;
+        padding: 0.5rem 0.2rem; border-radius: 10px;
+        color: var(--coklat-tua); text-align: center;
+        display: flex; align-items: center; justify-content: center;
+        min-height: 2.4rem;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .navbar { padding: 0.65rem 1rem; }
+      .logo { font-size: 1.15rem; }
+      .logo img { width: 58px !important; height: 58px !important; }
+      #namaNav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a class="logo" href="index.html">
+        <img src="../assets/Logo Luwiko.png" alt="Luwiko Logo" width="86" height="86" />
+        Luwiko
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Beranda</a>
+        <a href="menu.html">Kuliner</a>
+        <a href="buahtangan.html">Buah Tangan</a>
+        <a href="lokasi.html">Peta</a>
+        <a href="driver.html">Pesan Antar</a>
+        <a href="promo.html">Promo</a>
+        <a href="pesanan.html">Pesanan</a>
+        <a href="keranjang.html" id="cartLink">Keranjang</a>
+        <a href="pengaturan.html">Pengaturan</a>
+      </div>
+      <div class="nav-right">
+        <a href="akun.html" class="user-chip-nav">
+          <div class="avatar-sm" id="avatarNav">?</div>
+          <span id="namaNav">Akun</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="page-hero">
+      <div class="hero-badge">📦 Pantau Semua Pesananmu</div>
+      <h1 class="hero-title">Pesanan Saya</h1>
+      <p class="hero-sub">Lihat status pesanan aktif dan riwayat transaksimu di sini.</p>
+    </div>
+
+    <div class="orders-wrap" style="margin-top:1.4rem;margin-bottom:0;">
+      <a class="jasa-antar-card" href="driver.html" style="text-decoration:none;">
+        <div class="jasa-antar-icon">🛵</div>
+        <div class="jasa-antar-title">Jasa Antar</div>
+      </a>
+    </div>
+
+    <div class="tabs-wrap">
+      <button class="tab-btn active" data-tab="aktif">Pesanan Aktif</button>
+      <button class="tab-btn" data-tab="riwayat">Riwayat</button>
+    </div>
+
+    <div class="orders-wrap" id="tab-aktif">
+      <div class="empty-state">
+        <div class="empty-icon">⏳</div>
+        <p>Memuat pesanan...</p>
+      </div>
+    </div>
+
+    <div class="orders-wrap" id="tab-riwayat" style="display:none;"></div>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h3>Luwiko</h3>
+        <p>Food delivery makanan khas Surabaya<br>dengan nuansa tradisional dan budaya lokal.</p>
+      </div>
+      <div>
+        <h3>Kontak</h3>
+        <ul>
+          <li>info@luwiko.id</li>
+          <li>+62 812-1351-9210</li>
+          <li>Surabaya, Jawa Timur</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ikuti Kami</h3>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">Instagram</a>
+          <a href="#" class="social-btn">Facebook</a>
+          <a href="#" class="social-btn">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Hamburger menu ────────────────────────────────────────────────────────
+    (function() {
+      var btn = document.getElementById('hamburger');
+      var menu = document.getElementById('navLinks');
+      if (btn && menu) {
+        btn.addEventListener('click', function() {
+          btn.classList.toggle('open');
+          menu.classList.toggle('open');
+        });
+        menu.querySelectorAll('a').forEach(function(a) {
+          a.addEventListener('click', function() {
+            btn.classList.remove('open');
+            menu.classList.remove('open');
+          });
+        });
+      }
+    })();
+
+    const fmt = n => 'Rp ' + Number(n).toLocaleString('id-ID');
+
+    const STATUS_MAP = {
+      menunggu:   { label: 'Menunggu',   cls: 'status-menunggu',   step: 0 },
+      diproses:   { label: 'Diproses',   cls: 'status-diproses',   step: 1 },
+      dikirim:    { label: 'Dikirim',    cls: 'status-dikirim',    step: 1 },
+      selesai:    { label: 'Selesai',    cls: 'status-selesai',    step: 2 },
+      dibatalkan: { label: 'Dibatalkan', cls: 'status-dibatalkan', step: -1 },
+    };
+
+    function buildTrackingBar(step) {
+      const steps = ['Dipesan', 'Diproses', 'Selesai'];
+      return steps.map((s, i) => {
+        const dotCls   = i < step ? 'done' : i === step ? 'active' : '';
+        const labelCls = i < step ? 'done-label' : i === step ? 'active-label' : '';
+        const line     = i < steps.length - 1
+          ? `<div class="track-line ${i < step ? 'done' : ''}"></div>`
+          : '';
+        return `<div class="track-step">
+          <div class="track-dot ${dotCls}"></div>
+          <div class="track-label ${labelCls}">${s}</div>
+        </div>${line}`;
+      }).join('');
+    }
+
+    function buildCard(p) {
+      const s     = STATUS_MAP[p.status] || { label: p.status, cls: '', step: 0 };
+      const items = p.items.map(i =>
+        `<span class="order-item-chip">${i.nama_item} ×${i.jumlah}</span>`
+      ).join('');
+      const waktu = p.waktu
+        ? new Date(p.waktu).toLocaleString('id-ID', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' })
+        : '-';
+
+      const trackingHtml = s.step >= 0 ? `
+        <div class="tracking-wrap">
+          <div class="tracking-bar">${buildTrackingBar(s.step)}</div>
+        </div>` : '';
+
+      return `
+        <div class="order-card">
+          <div class="card-top">
+            <div>
+              <div class="order-id">#LWK-${String(p.id).padStart(4,'0')}</div>
+              <div class="order-nama">${p.umkm_nama || 'Pesanan'}</div>
+            </div>
+            <span class="status-badge ${s.cls}">${s.label}</span>
+          </div>
+          ${trackingHtml}
+          <div class="order-items">${items}</div>
+          <div class="card-foot">
+            <div>
+              <div class="order-total">${fmt(p.total)}</div>
+              <div class="order-date">${waktu} · ${p.metode_bayar}</div>
+            </div>
+            <div class="order-actions">
+              ${p.status === 'selesai' ? `<button class="btn-action btn-reorder" onclick="reorder(${p.id})">🔁 Pesan Lagi</button>` : ''}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    async function resolveCustomerId() {
+      let id = sessionStorage.getItem('customer_id');
+      if (id) return id;
+      const email = sessionStorage.getItem('customer_email');
+      if (!email) return null;
+      try {
+        const r = await fetch('/api/sesi?role=customer&email=' + encodeURIComponent(email));
+        const d = await r.json();
+        if (d.sukses) { sessionStorage.setItem('customer_id', d.id); return d.id; }
+      } catch {}
+      return null;
+    }
+
+    function showNoOrdersPage(message) {
+      const tabAktif = document.getElementById('tab-aktif');
+      const tabRiwayat = document.getElementById('tab-riwayat');
+      tabAktif.style.display = 'grid';
+      tabAktif.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">🛒</div>
+          <p>${message}</p>
+          <p><a href="menu.html">Jelajahi menu</a> atau <a href="buahtangan.html">Buah Tangan</a> sekarang.</p>
+        </div>`;
+      tabRiwayat.innerHTML = `<div class="empty-state"><div class="empty-icon">📋</div><p>Belum ada riwayat pesanan.</p></div>`;
+      tabRiwayat.style.display = 'none';
+      document.querySelector('.tabs-wrap').style.display = 'flex';
+    }
+
+    async function loadPesanan() {
+      const customerId = await resolveCustomerId();
+      const tabAktif   = document.getElementById('tab-aktif');
+      const tabRiwayat = document.getElementById('tab-riwayat');
+
+      const params   = new URLSearchParams(location.search);
+      const newId    = params.get('id');
+      const newTotal = params.get('total');
+
+      if (newId) {
+        tabAktif.innerHTML = `
+          <div class="order-card success">
+            <div class="card-top">
+              <div>
+                <div class="order-id">#LWK-${String(newId).padStart(4,'0')}</div>
+                <div class="order-nama">✅ Pesanan berhasil dibuat!</div>
+              </div>
+              <span class="status-badge status-menunggu">Menunggu</span>
+            </div>
+            <div class="tracking-wrap">
+              <div class="tracking-bar">${buildTrackingBar(0)}</div>
+            </div>
+            <div class="card-foot">
+              <div>
+                <div class="order-total">${fmt(newTotal)}</div>
+                <div class="order-date">Pesanan kamu sedang diproses oleh penjual.</div>
+              </div>
+            </div>
+          </div>`;
+        history.replaceState(null, '', 'pesanan.html');
+      }
+
+      if (!customerId) {
+        if (!newId) {
+          tabAktif.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">🔐</div>
+              <p>Login untuk melihat pesananmu. <a href="login.html">Masuk sekarang</a></p>
+            </div>`;
+          tabRiwayat.innerHTML = '';
+        }
+        return;
+      }
+
+      try {
+        const res  = await fetch('/api/pesanan?customer_id=' + customerId);
+        const list = await res.json();
+
+        const aktif   = list.filter(p => !['selesai','dibatalkan'].includes(p.status));
+        const riwayat = list.filter(p =>  ['selesai','dibatalkan'].includes(p.status));
+
+        if (!newId && !aktif.length && !riwayat.length) {
+          showNoOrdersPage('Belum ada pesanan aktif. Silakan pesan makanan atau buah tangan terlebih dahulu.');
+          return;
+        }
+
+        if (!newId) {
+          tabAktif.innerHTML = aktif.length
+            ? aktif.map(buildCard).join('')
+            : `<div class="empty-state"><div class="empty-icon">🛵</div><p>Tidak ada pesanan aktif.</p></div>`;
+        } else if (aktif.length) {
+          tabAktif.innerHTML += aktif.map(buildCard).join('');
+        }
+
+        tabRiwayat.innerHTML = riwayat.length
+          ? riwayat.map(buildCard).join('')
+          : `<div class="empty-state"><div class="empty-icon">📋</div><p>Belum ada riwayat pesanan.</p></div>`;
+
+      } catch {
+        tabAktif.innerHTML = `<div class="empty-state"><div class="empty-icon">⚠️</div><p>Gagal memuat pesanan. Pastikan server berjalan.</p></div>`;
+      }
+    }
+
+    async function reorder(pesananId) {
+      try {
+        const res  = await fetch('/api/pesanan/' + pesananId);
+        const data = await res.json();
+        if (!data.sukses) return;
+        const cart = JSON.parse(localStorage.getItem('luwiko_keranjang') || '[]');
+        for (const item of data.pesanan.items) {
+          const tipe = item.menu_id ? 'menu' : 'produk';
+          const id   = item.menu_id || item.produk_id;
+          const existing = cart.find(c => c.id === id && c.tipe === tipe);
+          if (existing) existing.jumlah += item.jumlah;
+          else cart.push({ id, tipe, nama: item.nama_item, harga: item.harga_satuan, emoji: '', umkm_id: null, umkm_nama: '', jumlah: item.jumlah });
+        }
+        localStorage.setItem('luwiko_keranjang', JSON.stringify(cart));
+        window.location.href = 'keranjang.html';
+      } catch { alert('Gagal memuat pesanan.'); }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        document.getElementById('tab-aktif').style.display   = tab === 'aktif'   ? 'grid' : 'none';
+        document.getElementById('tab-riwayat').style.display = tab === 'riwayat' ? 'grid' : 'none';
+      });
+    });
+
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const currentPage = location.pathname.split('/').pop() || 'index.html';
+    navLinks.forEach(link => {
+      if (link.getAttribute('href').split('/').pop() === currentPage) link.classList.add('active');
+    });
+
+    loadPesanan();
+    (function(){
+      const n = sessionStorage.getItem('customer_nama') || 'Akun';
+      const el = document.getElementById('namaNav');
+      const av = document.getElementById('avatarNav');
+      if(el) el.textContent = n;
+      if(av) av.textContent = n.charAt(0).toUpperCase();
+    })();
+  </script>
+  <script>(function(){if(localStorage.getItem("luwiko_theme")==="dark")document.documentElement.classList.add("dark")})()</script>
+</body>
+</html>

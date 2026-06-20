@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luwiko | Lokasi Warung Surabaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      --coklat-tua: #4b2c20;
+      --coklat-mid: #7f5131;
+      --orange: #ff9f5a;
+      --orange-soft: #fff1e6;
+      --cream: #f2e6d4;
+      --abu: #f7f2ec;
+      --text: #31201a;
+      --muted: #75534b;
+      --white: #ffffff;
+      --shadow-sm: 0 2px 8px rgba(75,44,32,0.08);
+      --shadow-md: 0 8px 24px rgba(75,44,32,0.12);
+      --shadow-lg: 0 20px 48px rgba(75,44,32,0.16);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--abu);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Navbar ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(242, 230, 212, 0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(75,44,32,0.1);
+    }
+
+    .navbar {
+      max-width: 1200px; margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+
+    .logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      text-decoration: none; color: var(--coklat-tua);
+      font-weight: 800; font-size: 1.9rem; letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .logo img { width: 72px; height: 72px; border-radius: 18px; object-fit: cover; }
+
+    .nav-links { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-weight: 600; font-size: 0.88rem;
+      padding: 0.45rem 0.9rem; border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover { background: rgba(75,44,32,0.07); color: var(--coklat-tua); }
+    .nav-links a.active { background: var(--orange); color: white; }
+    .user-chip-nav {
+      display: flex; align-items: center; gap: 0.45rem;
+      background: rgba(75,44,32,0.08); border: 1.5px solid rgba(75,44,32,0.12);
+      border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+      text-decoration: none; color: var(--coklat-tua);
+      font-weight: 700; font-size: 0.85rem; white-space: nowrap; flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .user-chip-nav:hover { background: rgba(75,44,32,0.14); }
+    .avatar-sm {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--orange); color: white;
+      font-size: 0.75rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      max-width: 1200px; margin: 2.4rem auto 0;
+      padding: 0 1.5rem;
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 1.5rem; flex-wrap: wrap;
+    }
+
+    .hero-left {}
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--orange-soft); color: var(--orange);
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em;
+      padding: 0.35rem 0.85rem; border-radius: 999px;
+      border: 1px solid rgba(255,159,90,0.3);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      color: var(--coklat-tua); line-height: 1.15;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero p {
+      color: var(--muted); font-size: 0.97rem;
+      max-width: 560px; line-height: 1.65;
+    }
+
+    .hero-stats {
+      display: flex; gap: 1.6rem; flex-shrink: 0;
+    }
+
+    .stat { text-align: center; }
+
+    .stat-num {
+      font-size: 1.8rem; font-weight: 800;
+      color: var(--coklat-tua); letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-top: 0.2rem; }
+
+    /* ── Filter Bar ── */
+    .filter-bar {
+      max-width: 1200px; margin: 1.8rem auto 0;
+      padding: 0 1.5rem;
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      flex: 1; min-width: 220px;
+      display: flex; align-items: center; gap: 0;
+      background: var(--white); border-radius: 999px;
+      border: 1.5px solid rgba(75,44,32,0.12);
+      box-shadow: var(--shadow-sm);
+      padding: 0.2rem 0.2rem 0.2rem 1.1rem;
+      transition: border-color 0.2s;
+    }
+
+    .search-wrap:focus-within { border-color: var(--orange); }
+
+    .search-wrap input {
+      flex: 1; border: none; outline: none; background: transparent;
+      font-size: 0.93rem; color: var(--text); font-family: inherit;
+    }
+
+    .search-wrap input::placeholder { color: #b09080; }
+
+    .search-wrap button {
+      border: none; border-radius: 999px; padding: 0.6rem 1.1rem;
+      background: var(--orange); color: white;
+      font-weight: 700; font-size: 0.85rem; cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .search-wrap button:hover { opacity: 0.88; }
+
+    .area-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    .pill {
+      border: 1.5px solid rgba(75,44,32,0.13);
+      background: var(--white); color: var(--muted);
+      padding: 0.5rem 1rem; border-radius: 999px;
+      font-size: 0.83rem; font-weight: 700; cursor: pointer;
+      transition: all 0.18s; white-space: nowrap;
+    }
+
+    .pill:hover { border-color: var(--orange); color: var(--orange); }
+    .pill.active { background: var(--coklat-tua); color: white; border-color: var(--coklat-tua); }
+
+    /* ── Map ── */
+    .map-wrap {
+      max-width: 1200px; margin: 1.4rem auto 0;
+      padding: 0 1.5rem;
+    }
+
+    #map {
+      width: 100%; height: 460px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(75,44,32,0.08);
+    }
+
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px !important;
+      box-shadow: 0 8px 28px rgba(75,44,32,0.2) !important;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+      border: none !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+    }
+
+    .leaflet-popup-content { margin: 0 !important; }
+    .leaflet-popup-tip { background: white !important; }
+
+    .popup-inner {
+      padding: 1rem 1.1rem;
+    }
+
+    .popup-tag {
+      display: inline-block;
+      background: var(--orange-soft); color: var(--orange);
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em;
+      padding: 0.2rem 0.6rem; border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .popup-nama { font-weight: 800; color: var(--coklat-tua); font-size: 0.98rem; margin-bottom: 0.25rem; }
+    .popup-alamat { color: var(--muted); font-size: 0.82rem; margin-bottom: 0.5rem; }
+
+    .popup-row {
+      display: flex; gap: 0.8rem;
+      font-size: 0.8rem; color: #5e433b;
+    }
+
+    .popup-chip {
+      display: flex; align-items: center; gap: 0.3rem;
+      background: var(--abu); padding: 0.25rem 0.55rem;
+      border-radius: 999px; font-weight: 600;
+    }
+
+    /* ── Cards ── */
+    .section-label {
+      max-width: 1200px; margin: 2.4rem auto 1rem;
+      padding: 0 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .section-label h2 {
+      font-size: 1.15rem; font-weight: 800;
+      color: var(--coklat-tua); letter-spacing: -0.01em;
+    }
+
+    .section-label span { font-size: 0.83rem; color: var(--muted); font-weight: 600; }
+
+    .cards-grid {
+      max-width: 1200px; margin: 0 auto 3rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .location-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(75,44,32,0.07);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+    }
+
+    .location-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .location-card.highlighted {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(255,159,90,0.25), var(--shadow-md);
+    }
+
+    .card-accent {
+      height: 5px;
+      background: linear-gradient(90deg, var(--orange), #ffb87a);
+    }
+
+    .card-body { padding: 1.2rem 1.3rem; }
+
+    .card-top {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 0.8rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .card-icon {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: var(--orange-soft);
+      display: grid; place-items: center;
+      font-size: 1.4rem; flex-shrink: 0;
+    }
+
+    .card-rating {
+      display: flex; align-items: center; gap: 0.25rem;
+      background: #fff8e6; color: #b07800;
+      font-size: 0.78rem; font-weight: 800;
+      padding: 0.3rem 0.65rem; border-radius: 999px;
+      border: 1px solid rgba(176,120,0,0.15);
+    }
+
+    .card-name {
+      font-size: 1.05rem; font-weight: 800;
+      color: var(--coklat-tua); margin-bottom: 0.25rem;
+      line-height: 1.25;
+    }
+
+    .card-address {
+      font-size: 0.83rem; color: var(--muted);
+      display: flex; align-items: flex-start; gap: 0.3rem;
+    }
+
+    .card-divider {
+      height: 1px; background: rgba(75,44,32,0.07);
+      margin: 0.9rem 0;
+    }
+
+    .card-meta {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .meta-chip {
+      display: flex; flex-direction: column; gap: 0.1rem;
+    }
+
+    .meta-chip-label {
+      font-size: 0.7rem; color: var(--muted);
+      font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+
+    .meta-chip-val {
+      font-size: 0.88rem; color: var(--coklat-tua); font-weight: 700;
+    }
+
+    .card-footer {
+      padding: 0.85rem 1.3rem;
+      background: var(--abu);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .status-dot {
+      display: flex; align-items: center; gap: 0.4rem;
+      font-size: 0.8rem; font-weight: 700;
+    }
+
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+    }
+
+    .dot.buka { background: #4caf50; box-shadow: 0 0 0 3px rgba(76,175,80,0.2); }
+    .dot.tutup { background: #aaa; }
+
+    .btn-map {
+      border: none; border-radius: 999px;
+      padding: 0.45rem 1rem;
+      background: var(--coklat-tua); color: white;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      font-family: inherit; transition: opacity 0.2s;
+      display: flex; align-items: center; gap: 0.3rem;
+    }
+
+    .btn-map:hover { opacity: 0.82; }
+
+    .btn-cart-loc {
+      border: none; border-radius: 999px;
+      padding: 0.45rem 1rem;
+      background: #9bcf8b; color: var(--coklat-tua);
+      font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      font-family: inherit; transition: opacity 0.2s;
+    }
+    .btn-cart-loc:hover { opacity: 0.82; }
+
+    .no-result {
+      grid-column: 1 / -1; text-align: center;
+      padding: 3rem 1rem; color: var(--muted);
+    }
+
+    .no-result .nr-icon { font-size: 2.8rem; margin-bottom: 0.8rem; }
+    .no-result p { font-size: 0.95rem; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--coklat-tua); color: #f7efe8;
+      padding: 2.4rem 1.5rem 3rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; gap: 2rem;
+      justify-content: space-between;
+    }
+
+    footer h3 { font-size: 1rem; margin-bottom: 0.75rem; }
+    footer p, footer li, footer a { color: #c9b3a3; font-size: 0.88rem; line-height: 1.7; }
+    footer ul { list-style: none; }
+    footer a { text-decoration: none; transition: color 0.2s; }
+    footer a:hover { color: white; }
+
+    .footer-socials { display: flex; gap: 0.8rem; margin-top: 0.5rem; }
+
+    .social-btn {
+      padding: 0.4rem 0.9rem; border-radius: 999px;
+      background: rgba(255,255,255,0.1); color: #f2d7c5 !important;
+      font-size: 0.82rem; font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: background 0.2s !important;
+    }
+
+    .social-btn:hover { background: rgba(255,255,255,0.2) !important; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .hero { flex-direction: column; align-items: flex-start; }
+      .hero-stats { gap: 1.2rem; }
+      #map { height: 320px; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Nav right group ── */
+    .nav-right {
+      display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0;
+    }
+
+    /* ── Hamburger ── */
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer;
+      padding: 6px; flex-shrink: 0;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--coklat-tua); border-radius: 99px;
+      transition: transform 0.22s, opacity 0.22s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── Mobile responsive ── */
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .navbar { flex-wrap: wrap; }
+      .nav-links {
+        order: 10; width: 100%;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.15rem;
+        max-height: 0; overflow: hidden;
+        transition: max-height 0.28s ease, padding 0.28s ease;
+        padding: 0;
+      }
+      .nav-links.open {
+        max-height: 200px;
+        padding: 0.5rem 0 0.75rem;
+        border-top: 1px solid rgba(75,44,32,0.08);
+        margin-top: 0.4rem;
+      }
+      .nav-links a {
+        font-size: 0.8rem; font-weight: 600;
+        padding: 0.5rem 0.2rem; border-radius: 10px;
+        color: var(--coklat-tua); text-align: center;
+        display: flex; align-items: center; justify-content: center;
+        min-height: 2.4rem;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .navbar { padding: 0.65rem 1rem; }
+      .logo { font-size: 1.15rem; }
+      .logo img { width: 58px !important; height: 58px !important; }
+      #namaNav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a class="logo" href="index.html">
+        <img src="../assets/Logo Luwiko.png" alt="Luwiko" width="86" height="86" />
+        Luwiko
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Beranda</a>
+        <a href="menu.html">Kuliner</a>
+        <a href="buahtangan.html">Buah Tangan</a>
+        <a href="lokasi.html">Peta</a>
+        <a href="driver.html">Pesan Antar</a>
+        <a href="promo.html">Promo</a>
+        <a href="pesanan.html">Pesanan</a>
+        <a href="keranjang.html" id="cartLink">Keranjang</a>
+        <a href="pengaturan.html">Pengaturan</a>
+      </div>
+      <div class="nav-right">
+        <a href="akun.html" class="user-chip-nav">
+          <div class="avatar-sm" id="avatarNav">?</div>
+          <span id="namaNav">Akun</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-badge">📍 Lokasi Warung Surabaya</div>
+        <h1>Temukan warung<br>khas Surabaya.</h1>
+        <p>Warung makan terbaik khas Surabaya lengkap dengan peta, jam buka, dan rating nyata dari Google Maps.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">25</div>
+          <div class="stat-label">Warung</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5</div>
+          <div class="stat-label">Kategori</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">4.5</div>
+          <div class="stat-label">Avg. Rating</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter -->
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <input id="searchInput" type="text" placeholder="Cari nama warung atau area..." />
+        <button id="searchButton" type="button">Cari</button>
+      </div>
+      <div class="area-pills" id="areaPills">
+        <button class="pill active" data-area="all">Semua</button>
+        <button class="pill" data-area="rawon">Rawon</button>
+        <button class="pill" data-area="lontong balap">Lontong Balap</button>
+        <button class="pill" data-area="rujak cingur">Rujak Cingur</button>
+        <button class="pill" data-area="sate klopo">Sate Klopo</button>
+        <button class="pill" data-area="soto ayam">Soto Ayam</button>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div class="map-wrap">
+      <div id="map"></div>
+    </div>
+
+    <!-- Cards -->
+    <div class="section-label">
+      <h2>Daftar Warung</h2>
+      <span id="countLabel">25 warung ditemukan</span>
+    </div>
+
+    <div class="cards-grid" id="locationGrid"></div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h3>Luwiko</h3>
+        <p>Food delivery makanan khas Surabaya<br>dengan nuansa tradisional dan budaya lokal.</p>
+      </div>
+      <div>
+        <h3>Kontak</h3>
+        <ul>
+          <li>Email: info@luwiko.id</li>
+          <li>Telepon: +62 812-1351-9210</li>
+          <li>Alamat: Surabaya, Jawa Timur</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ikuti Kami</h3>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">Instagram</a>
+          <a href="#" class="social-btn">Facebook</a>
+          <a href="#" class="social-btn">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // ── Hamburger menu ────────────────────────────────────────────────────────
+    (function() {
+      var btn = document.getElementById('hamburger');
+      var menu = document.getElementById('navLinks');
+      if (btn && menu) {
+        btn.addEventListener('click', function() {
+          btn.classList.toggle('open');
+          menu.classList.toggle('open');
+        });
+        menu.querySelectorAll('a').forEach(function(a) {
+          a.addEventListener('click', function() {
+            btn.classList.remove('open');
+            menu.classList.remove('open');
+          });
+        });
+      }
+    })();
+
+    const WARUNG_DATA = [
+      // Rawon
+      { nama:'Rawon Pak Pangat',                        kategori:'rawon',        emoji:'🍲', harga:22000, rating:4.5, ulasan:7762,  kecamatan:'Gayungan',         alamat:'Jl. Ketintang Baru Sel. I No.15',     catatan:'Banyak varian rawon',           jam:'07:00 – 21:00', lat:-7.3207, lng:112.7198 },
+      { nama:'Nasi Pecel Rawon Pucang Moro Seneng',     kategori:'rawon',        emoji:'🍲', harga:18000, rating:4.5, ulasan:5799,  kecamatan:'Gubeng',            alamat:'Jl. Pucang Anom No.17',               catatan:'Buka malam, pecel+rawon',       jam:'17:00 – 23:00', lat:-7.2889, lng:112.7612 },
+      { nama:'Rawon Kalkulator',                        kategori:'rawon',        emoji:'🍲', harga:15000, rating:4.4, ulasan:8890,  kecamatan:'Wonokromo',         alamat:'Sentra PKL Taman Bungkul, Jl. Progo', catatan:'Legendaris, sejak 1975',        jam:'09:00 – 21:00', lat:-7.3005, lng:112.7393 },
+      { nama:'Rawon Setan – Embong Malang',             kategori:'rawon',        emoji:'🍲', harga:30000, rating:4.2, ulasan:9927,  kecamatan:'Genteng',           alamat:'Jl. Embong Malang No.78/I',           catatan:'Buka sampai dini hari',         jam:'20:00 – 04:00', lat:-7.2578, lng:112.7365 },
+      { nama:'Rawon Mas Popon',                         kategori:'rawon',        emoji:'🍲', harga:20000, rating:4.7, ulasan:39,    kecamatan:'Tambaksari',        alamat:'Gersikan II No.19, Pacar Keling',     catatan:'Buka 24 jam',                   jam:'24 Jam',        lat:-7.2563, lng:112.7576 },
+      // Lontong Balap
+      { nama:'Lontong Balap Cak No',                    kategori:'lontong balap',emoji:'🍜', harga:12000, rating:4.7, ulasan:185,   kecamatan:'Sawahan',           alamat:'Jl. Bromo No.7',                      catatan:'Murah, ada sate kerang',        jam:'07:00 – 14:00', lat:-7.2821, lng:112.7247 },
+      { nama:'Lontong Balap Pak H. Woko',               kategori:'lontong balap',emoji:'🍜', harga:15000, rating:4.5, ulasan:533,   kecamatan:'Tambaksari',        alamat:'Jl. Kalasan No.30, Pacar Keling',     catatan:'Lontong balap & kupang',        jam:'07:00 – 15:00', lat:-7.2545, lng:112.7591 },
+      { nama:'Lontong Balap Rajawali',                  kategori:'lontong balap',emoji:'🍜', harga:15000, rating:4.4, ulasan:1330,  kecamatan:'Krembangan',        alamat:'Jl. Krembangan Timur No.32D',         catatan:'Terkenal, di jalan utama',      jam:'07:00 – 15:00', lat:-7.2345, lng:112.7327 },
+      { nama:'Lontong Balap Pak Gendut (PKL Kranggan)', kategori:'lontong balap',emoji:'🍜', harga:12000, rating:4.2, ulasan:2942,  kecamatan:'Bubutan',           alamat:'Jl. Kranggan No.60',                  catatan:'Sejak 1959',                    jam:'07:00 – 15:00', lat:-7.2483, lng:112.7330 },
+      { nama:'Lontong Balap Asli Pak Gendut',           kategori:'lontong balap',emoji:'🍜', harga:15000, rating:4.1, ulasan:3070,  kecamatan:'Genteng',           alamat:'Jl. Embong Malang No.38',             catatan:'Dekat Tunjungan Plaza',         jam:'07:00 – 15:00', lat:-7.2571, lng:112.7355 },
+      // Rujak Cingur
+      { nama:'Rujak Cingur Joko Dolog',                 kategori:'rujak cingur', emoji:'🥗', harga:20000, rating:4.6, ulasan:277,   kecamatan:'Genteng',           alamat:'Jl. Taman Apsari, Embong Kaliasin',   catatan:'Legendaris sejak 1965',         jam:'08:00 – 16:00', lat:-7.2570, lng:112.7397 },
+      { nama:'Warung Cak No (Rujak Cingur TVRI)',       kategori:'rujak cingur', emoji:'🥗', harga:18000, rating:4.6, ulasan:1516,  kecamatan:'Dukuhpakis',        alamat:'Jl. Raya Dukuh Kupang No.214',        catatan:'Porsi besar',                   jam:'08:00 – 17:00', lat:-7.3021, lng:112.7118 },
+      { nama:'Rujak Cingur Genteng Durasim',            kategori:'rujak cingur', emoji:'🥗', harga:22000, rating:4.5, ulasan:1640,  kecamatan:'Genteng',           alamat:'Jl. Genteng Durasim No.29',           catatan:'Sejak 1942',                    jam:'09:00 – 20:00', lat:-7.2559, lng:112.7378 },
+      { nama:'Rujak Cingur Mbah Niah',                  kategori:'rujak cingur', emoji:'🥗', harga:18000, rating:4.9, ulasan:51,    kecamatan:'Semampir',          alamat:'Jl. Ketapang Besar, Ampel',           catatan:'Buka malam, area Ampel',        jam:'17:00 – 23:00', lat:-7.2310, lng:112.7435 },
+      { nama:'Rujak Cingur Delta (Kayoon)',              kategori:'rujak cingur', emoji:'🥗', harga:20000, rating:4.3, ulasan:385,   kecamatan:'Genteng',           alamat:'Jl. Kayoon, Embong Kaliasin',         catatan:'Banyak menu khas Surabaya',     jam:'09:00 – 20:00', lat:-7.2555, lng:112.7410 },
+      // Sate Klopo
+      { nama:'Sate Kelopo Tiara',                       kategori:'sate klopo',   emoji:'🍢', harga:28000, rating:4.6, ulasan:1080,  kecamatan:'Tambaksari',        alamat:'Jl. Pacar Kembang No.21',             catatan:'Pelayanan ramah',               jam:'16:00 – 23:00', lat:-7.2548, lng:112.7584 },
+      { nama:'Sate Kelopo Ondomohen Bu Asih',           kategori:'sate klopo',   emoji:'🍢', harga:35000, rating:4.4, ulasan:10479, kecamatan:'Genteng',           alamat:'Jl. Walikota Mustajab No.36',         catatan:'Ikonik, banyak varian sate',   jam:'16:00 – 23:00', lat:-7.2583, lng:112.7351 },
+      { nama:"Sate Pak Mat Jami'i",                     kategori:'sate klopo',   emoji:'🍢', harga:25000, rating:4.3, ulasan:273,   kecamatan:'Gubeng',            alamat:'Jl. Raya Menur No.2c',                catatan:'Dekat Unair',                   jam:'15:00 – 22:00', lat:-7.2740, lng:112.7662 },
+      { nama:'Sate Klopo Kak Mad',                      kategori:'sate klopo',   emoji:'🍢', harga:28000, rating:4.2, ulasan:546,   kecamatan:'Gubeng',            alamat:'Jl. Pucang Anom Tim. No.17A',         catatan:'Salah satu paling terkenal',   jam:'15:00 – 22:00', lat:-7.2877, lng:112.7628 },
+      { nama:'Sate Klopo Kalasan Cak Pras',             kategori:'sate klopo',   emoji:'🍢', harga:22000, rating:4.9, ulasan:28,    kecamatan:'Tambaksari',        alamat:'Jl. Kalasan No.32, Pacar Keling',     catatan:'Harga ramah kantong',           jam:'16:00 – 22:00', lat:-7.2543, lng:112.7592 },
+      // Soto Ayam
+      { nama:'Soto Ayam Lamongan Cak Har',              kategori:'soto ayam',    emoji:'🍵', harga:22000, rating:4.5, ulasan:23602, kecamatan:'Sukolilo',          alamat:'Jl. Dr. Ir. H. Soekarno No.220',      catatan:'Paling populer di Surabaya',   jam:'07:00 – 21:00', lat:-7.2840, lng:112.7955 },
+      { nama:'Soto Ayam "Cak To" Undaan Wetan',         kategori:'soto ayam',    emoji:'🍵', harga:18000, rating:4.7, ulasan:5794,  kecamatan:'Genteng',           alamat:'Jl. Undaan Wetan No.36',              catatan:'Ayam kampung, buka pagi',      jam:'06:00 – 14:00', lat:-7.2578, lng:112.7415 },
+      { nama:'Soto Ayam Lamongan Cak Kan',              kategori:'soto ayam',    emoji:'🍵', harga:18000, rating:4.4, ulasan:3203,  kecamatan:'Tenggilis Mejoyo',  alamat:'Jl. Raya Prapen, Panjang Jiwo',       catatan:'Kuah kental, koya melimpah',   jam:'07:00 – 21:00', lat:-7.3204, lng:112.7756 },
+      { nama:'Soto Ayam Lamongan Cak Tono',             kategori:'soto ayam',    emoji:'🍵', harga:20000, rating:4.4, ulasan:797,   kecamatan:'Gubeng',            alamat:'Jl. Kertajaya No.139',                catatan:'Porsi besar, buka malam',      jam:'11:00 – 23:00', lat:-7.2748, lng:112.7628 },
+      { nama:'Soto Ayam Lamongan Cak Yadi',             kategori:'soto ayam',    emoji:'🍵', harga:15000, rating:4.7, ulasan:100,   kecamatan:'Gubeng',            alamat:'Jl. Manyar Sambongan',                catatan:'Buka 24 jam',                   jam:'24 Jam',        lat:-7.2618, lng:112.7639 },
+    ];
+
+    const pinIcon = (active = false) => L.divIcon({
+      className: '',
+      html: `<div style="
+        width:36px;height:36px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+        background:${active ? '#4b2c20' : '#ff9f5a'};
+        border:3px solid white;
+        box-shadow:0 4px 16px rgba(75,44,32,${active ? '0.5' : '0.3'});
+        transition:background 0.2s;
+      "></div>`,
+      iconSize: [36, 36], iconAnchor: [18, 36], popupAnchor: [0, -38],
+    });
+
+    const map = L.map('map', { zoomControl: false }).setView([-7.2892, 112.7508], 13);
+
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://openstreetmap.org">OpenStreetMap</a>',
+      maxZoom: 19,
+    }).addTo(map);
+
+    const markers = WARUNG_DATA.map((w, i) => {
+      const m = L.marker([w.lat, w.lng], { icon: pinIcon(false) })
+        .addTo(map)
+        .bindPopup(`
+          <div class="popup-inner">
+            <div class="popup-tag">${w.kecamatan}</div>
+            <div class="popup-nama">${w.nama}</div>
+            <div class="popup-alamat">📍 ${w.alamat}, Surabaya</div>
+            <div class="popup-row">
+              <div class="popup-chip">🕐 ${w.jam}</div>
+              <div class="popup-chip">⭐ ${w.rating}</div>
+            </div>
+            <div class="popup-row" style="margin-top:0.3rem;font-size:0.8rem;color:#75534b;">${w.catatan}</div>
+            <button onclick="addToCartByIdx(${i})" style="margin-top:0.75rem;width:100%;border:none;border-radius:10px;padding:0.55rem 0;background:#9bcf8b;color:#4b2c20;font-weight:700;font-size:0.85rem;cursor:pointer;font-family:inherit;">+ Keranjang</button>
+          </div>
+        `, { maxWidth: 260 });
+
+      m.on('click', () => highlightCard(i));
+      return m;
+    });
+
+    // Render cards from data
+    (function renderCards() {
+      const grid = document.getElementById('locationGrid');
+      grid.innerHTML = WARUNG_DATA.map((w, i) => `
+        <article class="location-card" data-idx="${i}" data-kategori="${w.kategori}" data-tags="${w.kategori} ${w.nama} ${w.kecamatan} ${w.alamat}">
+          <div class="card-accent"></div>
+          <div class="card-body">
+            <div class="card-top">
+              <div class="card-icon">${w.emoji}</div>
+              <div class="card-rating">★ ${w.rating}</div>
+            </div>
+            <div class="card-name">${w.nama}</div>
+            <div class="card-address">📍 ${w.alamat}, ${w.kecamatan}</div>
+            <div class="card-divider"></div>
+            <div class="card-meta">
+              <div class="meta-chip">
+                <span class="meta-chip-label">Jam Buka</span>
+                <span class="meta-chip-val">${w.jam}</span>
+              </div>
+              <div class="meta-chip">
+                <span class="meta-chip-label">Ulasan</span>
+                <span class="meta-chip-val">${w.ulasan.toLocaleString('id-ID')}</span>
+              </div>
+            </div>
+            <div style="font-size:0.8rem;color:#75534b;margin-top:0.4rem;">${w.catatan}</div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-cart-loc" onclick="addToCartByIdx(${i})">+ Keranjang</button>
+            <button class="btn-map" onclick="flyToWarung(${i})">🗺 Lihat Peta</button>
+          </div>
+        </article>`).join('');
+    })();
+
+    let activeIdx = null;
+
+    function highlightCard(idx) {
+      document.querySelectorAll('.location-card').forEach(c => c.classList.remove('highlighted'));
+      if (activeIdx !== null) markers[activeIdx].setIcon(pinIcon(false));
+
+      const card = document.querySelector(`.location-card[data-idx="${idx}"]`);
+      if (card) {
+        card.classList.add('highlighted');
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      markers[idx].setIcon(pinIcon(true));
+      activeIdx = idx;
+    }
+
+    function flyToWarung(idx) {
+      const w = WARUNG_DATA[idx];
+      map.flyTo([w.lat, w.lng], 16, { duration: 1.2 });
+      setTimeout(() => markers[idx].openPopup(), 1300);
+      highlightCard(idx);
+      document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // ── Cart ─────────────────────────────────────────────────────────────────
+    function addToCartByIdx(i) {
+      if (sessionStorage.getItem('customer_login') !== 'true') {
+        window.location.href = 'login.html?redirect=lokasi.html';
+        return;
+      }
+      const w    = WARUNG_DATA[i];
+      const cart = JSON.parse(localStorage.getItem('luwiko_keranjang') || '[]');
+      const existing = cart.find(c => c.tipe === 'ranking' && c.nama === w.nama);
+      if (existing) {
+        existing.jumlah++;
+      } else {
+        cart.push({ id: null, tipe: 'ranking', nama: w.nama, harga: w.harga, emoji: w.emoji, umkm_nama: w.kategori, jumlah: 1 });
+      }
+      localStorage.setItem('luwiko_keranjang', JSON.stringify(cart));
+      showCartToast(w.nama);
+    }
+
+    function showCartToast(nama) {
+      let t = document.getElementById('cartToast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'cartToast';
+        t.style.cssText = 'position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:#4b2c20;color:#fff;padding:0.75rem 1.5rem;border-radius:999px;font-weight:700;font-size:0.9rem;z-index:9999;transition:opacity 0.4s;pointer-events:none;white-space:nowrap;';
+        document.body.appendChild(t);
+      }
+      t.textContent = nama + ' ditambahkan ke keranjang';
+      t.style.opacity = '1';
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.opacity = '0'; }, 2500);
+    }
+
+    // Filter
+    const pills   = document.querySelectorAll('#areaPills .pill');
+    const countEl = document.getElementById('countLabel');
+
+    function filterCards() {
+      const query     = document.getElementById('searchInput').value.trim().toLowerCase();
+      const activeKat = document.querySelector('#areaPills .pill.active').dataset.area;
+      const cards     = Array.from(document.querySelectorAll('.location-card'));
+      let visible = 0;
+
+      cards.forEach(card => {
+        const tags = card.dataset.tags.toLowerCase();
+        const kat  = card.dataset.kategori;
+        const show = (activeKat === 'all' || kat === activeKat) &&
+                     (query === '' || tags.includes(query));
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+
+        const idx = parseInt(card.dataset.idx);
+        if (markers[idx]?._icon) markers[idx]._icon.style.opacity = show ? '1' : '0.25';
+      });
+
+      countEl.textContent = `${visible} warung ditemukan`;
+
+      const noResult = document.getElementById('noResult');
+      if (visible === 0 && !noResult) {
+        const el = document.createElement('div');
+        el.id = 'noResult'; el.className = 'no-result';
+        el.innerHTML = '<div class="nr-icon">🔍</div><p>Warung tidak ditemukan. Coba kata kunci lain.</p>';
+        document.getElementById('locationGrid').appendChild(el);
+      } else if (visible > 0 && noResult) {
+        noResult.remove();
+      }
+    }
+
+    pills.forEach(p => p.addEventListener('click', () => {
+      pills.forEach(b => b.classList.remove('active'));
+      p.classList.add('active');
+      filterCards();
+    }));
+
+    document.getElementById('searchButton').addEventListener('click', filterCards);
+    document.getElementById('searchInput').addEventListener('keyup', e => {
+      if (e.key === 'Enter') filterCards();
+    });
+    document.getElementById('searchInput').addEventListener('input', filterCards);
+  </script>
+  <script>
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const currentPage = location.pathname.split('/').pop() || 'index.html';
+    navLinks.forEach(link => {
+      if (link.getAttribute('href').split('/').pop() === currentPage)
+        link.classList.add('active');
+    });
+    (function(){
+      const n = sessionStorage.getItem('customer_nama') || 'Akun';
+      const el = document.getElementById('namaNav');
+      const av = document.getElementById('avatarNav');
+      if(el) el.textContent = n;
+      if(av) av.textContent = n.charAt(0).toUpperCase();
+    })();
+  </script>
+  <script>(function(){if(localStorage.getItem("luwiko_theme")==="dark")document.documentElement.classList.add("dark")})()</script>
+</body>
+</html>

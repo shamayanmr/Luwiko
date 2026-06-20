@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luwiko | Ulasan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coklat-tua:   #4b2c20;
+      --coklat-mid:   #7f5131;
+      --orange-pastel:#ff9f5a;
+      --hijau-pastel: #9bcf8b;
+      --cream:        #f2e6d4;
+      --abu-muda:     #f7f2ec;
+      --text:         #31201a;
+      --muted:        #75534b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #fff5ec 0%, #fff0e4 100%);
+      color: var(--text);
+      min-height: 100dvh;
+    }
+
+    /* ── Navbar ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,245,236,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(75,44,32,0.08);
+    }
+    .navbar {
+      max-width: 1180px; margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      text-decoration: none; color: var(--coklat-tua);
+      font-weight: 800; font-size: 1.9rem; letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .logo img { width: 72px; height: 72px; border-radius: 18px; object-fit: cover; }
+    .nav-links {
+      display: flex; align-items: center; gap: 0.3rem; list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-weight: 600; font-size: 0.9rem;
+      padding: 0.45rem 0.75rem; border-radius: 10px;
+      transition: background 0.18s, color 0.18s;
+    }
+    .nav-links a:hover, .nav-links a.active { background: var(--cream); color: var(--coklat-tua); }
+    .nav-right { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+    .user-chip-nav {
+      display: flex; align-items: center; gap: 0.5rem;
+      text-decoration: none; color: var(--coklat-tua);
+      font-weight: 600; font-size: 0.88rem;
+      background: var(--cream); border-radius: 99px;
+      padding: 0.35rem 0.85rem 0.35rem 0.35rem;
+    }
+    .avatar-sm {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--orange-pastel); color: #fff;
+      font-weight: 800; font-size: 0.85rem;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 6px;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--coklat-tua); border-radius: 99px;
+      transition: transform 0.22s, opacity 0.22s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── Hero ── */
+    .page-hero {
+      max-width: 1180px; margin: 0 auto;
+      padding: 3rem 1.5rem 2rem;
+    }
+    .page-hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800; color: var(--coklat-tua);
+      letter-spacing: -0.03em; margin-bottom: 0.5rem;
+    }
+    .page-hero p { color: var(--muted); font-size: 1rem; max-width: 560px; }
+
+    /* ── Category filter ── */
+    .cat-bar {
+      max-width: 1180px; margin: 0 auto;
+      padding: 0 1.5rem 1.5rem;
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+    }
+    .cat-bar button {
+      border: none; border-radius: 999px;
+      padding: 0.5rem 1.1rem; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; transition: background 0.18s, color 0.18s;
+      background: var(--cream); color: var(--muted);
+      font-family: inherit;
+    }
+    .cat-bar button.active { background: var(--orange-pastel); color: #fff; }
+
+    /* ── Place grid ── */
+    .place-grid {
+      max-width: 1180px; margin: 0 auto;
+      padding: 0 1.5rem 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .place-card {
+      background: #fff; border-radius: 18px;
+      padding: 1.2rem; cursor: pointer;
+      border: 2px solid transparent;
+      box-shadow: 0 2px 12px rgba(75,44,32,0.07);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .place-card:hover { transform: translateY(-3px); box-shadow: 0 6px 24px rgba(75,44,32,0.13); }
+    .place-card.selected { border-color: var(--orange-pastel); box-shadow: 0 6px 24px rgba(255,159,90,0.25); }
+    .place-emoji {
+      font-size: 1.7rem;
+      width: 52px; height: 52px;
+      display: grid; place-items: center;
+      background: rgba(255,159,90,0.12);
+      border-radius: 14px; margin-bottom: 0.8rem;
+    }
+    .place-nama { font-weight: 700; font-size: 0.95rem; color: var(--coklat-tua); margin-bottom: 0.3rem; }
+    .place-sub  { font-size: 0.8rem; color: var(--muted); }
+    .place-stars { color: var(--orange-pastel); font-size: 0.88rem; font-weight: 700; margin-top: 0.4rem; }
+
+    /* ── Review section ── */
+    .review-section {
+      max-width: 780px; margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+    }
+    .review-header {
+      background: #fff; border-radius: 20px;
+      padding: 1.5rem 1.8rem; margin-bottom: 1.5rem;
+      box-shadow: 0 2px 16px rgba(75,44,32,0.08);
+      display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap;
+    }
+    .review-header-emoji { font-size: 2.2rem; }
+    .review-header-info { flex: 1; }
+    .review-header-nama { font-size: 1.2rem; font-weight: 800; color: var(--coklat-tua); }
+    .review-header-sub  { font-size: 0.87rem; color: var(--muted); margin-top: 0.2rem; }
+    .review-avg {
+      text-align: center;
+      background: var(--abu-muda); border-radius: 14px;
+      padding: 0.75rem 1.2rem;
+    }
+    .review-avg-num { font-size: 2rem; font-weight: 800; color: var(--coklat-tua); line-height: 1; }
+    .review-avg-stars { color: var(--orange-pastel); font-size: 1rem; margin: 0.2rem 0; }
+    .review-avg-count { font-size: 0.75rem; color: var(--muted); }
+
+    /* ── Write review ── */
+    .write-box {
+      background: #fff; border-radius: 20px;
+      padding: 1.5rem 1.8rem; margin-bottom: 1.5rem;
+      box-shadow: 0 2px 16px rgba(75,44,32,0.08);
+    }
+    .write-box h3 { font-size: 1rem; font-weight: 800; color: var(--coklat-tua); margin-bottom: 1rem; }
+    .star-picker {
+      display: flex; gap: 0.4rem; margin-bottom: 1rem;
+    }
+    .star-picker button {
+      font-size: 1.6rem; background: none; border: none;
+      cursor: pointer; color: #d0c0b4; transition: color 0.15s, transform 0.15s;
+      padding: 0; line-height: 1;
+    }
+    .star-picker button.lit { color: #f5a623; }
+    .star-picker button:hover { transform: scale(1.2); }
+    .write-box textarea {
+      width: 100%; border: 1.5px solid #e1cec2;
+      border-radius: 14px; padding: 0.85rem 1rem;
+      font-size: 0.95rem; font-family: inherit;
+      color: var(--text); background: var(--abu-muda);
+      resize: vertical; min-height: 90px;
+      transition: border-color 0.2s;
+    }
+    .write-box textarea:focus { outline: none; border-color: var(--orange-pastel); }
+    .btn-submit-ulasan {
+      margin-top: 0.8rem; border: none; border-radius: 14px;
+      padding: 0.85rem 1.6rem; font-weight: 700; font-size: 0.95rem;
+      background: var(--orange-pastel); color: #fff;
+      cursor: pointer; font-family: inherit;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .btn-submit-ulasan:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(255,159,90,0.35); }
+    .login-prompt {
+      font-size: 0.9rem; color: var(--muted); text-align: center; padding: 0.5rem 0;
+    }
+    .login-prompt a { color: var(--orange-pastel); font-weight: 700; text-decoration: none; }
+
+    /* ── Review cards ── */
+    .review-list { display: grid; gap: 1rem; }
+    .review-card {
+      background: #fff; border-radius: 16px;
+      padding: 1.2rem 1.5rem;
+      box-shadow: 0 2px 10px rgba(75,44,32,0.06);
+    }
+    .review-card-top {
+      display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.7rem;
+    }
+    .reviewer-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--orange-pastel); color: #fff;
+      font-weight: 800; font-size: 0.95rem;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .reviewer-nama  { font-weight: 700; font-size: 0.93rem; color: var(--coklat-tua); }
+    .reviewer-tanggal { font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
+    .review-stars { color: #f5a623; font-size: 0.9rem; margin-left: auto; flex-shrink: 0; }
+    .review-komentar { font-size: 0.93rem; color: #5a3d33; line-height: 1.6; }
+    .empty-ulasan { text-align: center; padding: 2.5rem 1rem; color: var(--muted); font-size: 0.95rem; }
+
+    /* ── Footer ── */
+    .footer { background: var(--coklat-tua); color: #f7efe8; padding: 2rem 1.5rem 2.5rem; }
+    .footer-content {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem;
+    }
+    .footer-content div { min-width: 220px; }
+    .footer h3 { margin-top: 0; font-size: 1.2rem; }
+    .footer p, .footer a, .footer li { color: #d6c2b3; font-size: 0.96rem; }
+
+    /* ── Alert ── */
+    .alert {
+      border-radius: 12px; padding: 0.75rem 1rem;
+      font-size: 0.88rem; margin-bottom: 0.8rem; display: none;
+    }
+    .alert-err { background: rgba(224,82,82,0.1); border: 1px solid rgba(224,82,82,0.25); color: #c0392b; }
+    .alert-ok  { background: rgba(155,207,139,0.15); border: 1px solid rgba(155,207,139,0.4); color: #2e7d32; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .navbar { flex-wrap: wrap; }
+      .nav-links {
+        order: 10; width: 100%;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.15rem;
+        max-height: 0; overflow: hidden;
+        transition: max-height 0.28s ease, padding 0.28s ease;
+        padding: 0;
+      }
+      .nav-links.open {
+        max-height: 200px; padding: 0.5rem 0 0.75rem;
+        border-top: 1px solid rgba(75,44,32,0.08);
+        margin-top: 0.4rem;
+      }
+      .nav-links a { font-size: 0.8rem; font-weight: 600; padding: 0.5rem 0.2rem; border-radius: 10px; color: var(--coklat-tua); text-align: center; display: flex; align-items: center; justify-content: center; min-height: 2.4rem; }
+      .place-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 540px) {
+      .navbar { padding: 0.65rem 1rem; }
+      .logo { font-size: 1.15rem; }
+      .logo img { width: 58px !important; height: 58px !important; }
+      #namaNav { display: none; }
+      .place-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+      .review-header { padding: 1.2rem; }
+      .write-box { padding: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <a class="logo" href="index.html">
+      <img src="../assets/Logo Luwiko.png" alt="Luwiko Logo" width="86" height="86" style="border-radius:18px;" />Luwiko
+    </a>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">Beranda</a>
+        <a href="menu.html">Kuliner</a>
+        <a href="buahtangan.html">Buah Tangan</a>
+        <a href="lokasi.html">Peta</a>
+        <a href="driver.html">Pesan Antar</a>
+        <a href="promo.html">Promo</a>
+        <a href="pesanan.html">Pesanan</a>
+        <a href="keranjang.html" id="cartLink">Keranjang</a>
+        <a href="pengaturan.html">Pengaturan</a>
+      </div>
+    <div class="nav-right">
+      <a href="akun.html" class="user-chip-nav">
+        <div class="avatar-sm" id="avatarNav">?</div>
+        <span id="namaNav">Akun</span>
+      </a>
+        <button class="hamburger" id="hamburger" aria-label="Buka menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="page-hero">
+    <p style="font-weight:700;color:var(--orange-pastel);margin-bottom:0.5rem;">Suara Pelanggan</p>
+    <h1>Ulasan Tempat Kuliner</h1>
+    <p>Baca pengalaman nyata dari pelanggan lain, atau bagikan ulasanmu sendiri.</p>
+  </div>
+
+  <div class="cat-bar" id="catBar">
+    <button class="active" data-cat="all">Semua</button>
+    <button data-cat="rawon">Rawon 🍲</button>
+    <button data-cat="lontong balap">Lontong Balap 🍜</button>
+    <button data-cat="rujak cingur">Rujak Cingur 🥗</button>
+    <button data-cat="sate klopo">Sate Klopo 🍢</button>
+    <button data-cat="soto ayam">Soto Ayam 🍵</button>
+  </div>
+
+  <div class="place-grid" id="placeGrid"></div>
+
+  <div class="review-section" id="reviewSection" style="display:none;">
+    <div class="review-header" id="reviewHeader"></div>
+
+    <div class="write-box" id="writeBox">
+      <h3>Tulis Ulasan</h3>
+      <div class="alert alert-err" id="alertErr"></div>
+      <div class="alert alert-ok"  id="alertOk"></div>
+      <div id="writeInner"></div>
+    </div>
+
+    <div class="review-list" id="reviewList"></div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div>
+      <h3>Luwiko</h3>
+      <p>Food delivery makanan khas Surabaya dengan nuansa tradisional dan sentuhan budaya lokal.</p>
+    </div>
+    <div>
+      <h3>Kontak</h3>
+      <ul>
+        <li>Email: info@luwiko.id</li>
+        <li>Telepon: +62 812-1351-9210</li>
+        <li>Alamat: Surabaya, Jawa Timur</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Ikuti Kami</h3>
+      <div style="display:flex;gap:1rem;margin-top:0.8rem;">
+        <a href="#" style="color:#f2d7c5;text-decoration:none;font-weight:600;">Instagram</a>
+        <a href="#" style="color:#f2d7c5;text-decoration:none;font-weight:600;">Facebook</a>
+        <a href="#" style="color:#f2d7c5;text-decoration:none;font-weight:600;">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Hamburger ─────────────────────────────────────────────────────────────
+  (function() {
+    var btn  = document.getElementById('hamburger');
+    var menu = document.getElementById('navLinks');
+    if (btn && menu) {
+      btn.addEventListener('click', function() {
+        btn.classList.toggle('open');
+        menu.classList.toggle('open');
+      });
+      menu.querySelectorAll('a').forEach(function(a) {
+        a.addEventListener('click', function() {
+          btn.classList.remove('open');
+          menu.classList.remove('open');
+        });
+      });
+    }
+  })();
+
+  // ── Session ───────────────────────────────────────────────────────────────
+  const customerId   = sessionStorage.getItem('customer_id');
+  const customerNama = sessionStorage.getItem('customer_nama') || '';
+  const isLoggedIn   = sessionStorage.getItem('customer_login') === 'true';
+
+  (function() {
+    const avatar = document.getElementById('avatarNav');
+    const namaEl = document.getElementById('namaNav');
+    if (isLoggedIn && customerNama) {
+      if (avatar) avatar.textContent = customerNama[0].toUpperCase();
+      if (namaEl) namaEl.textContent = customerNama.split(' ')[0];
+    }
+  })();
+
+  // ── Data ──────────────────────────────────────────────────────────────────
+  const RANKING_DATA = {
+    'rawon': {
+      label: 'Rawon', emoji: '🍲',
+      data: [
+        { rank:1, nama:'Rawon Pak Pangat',                    harga:22000, rating:4.5, ulasan:7762,  kecamatan:'Gayungan' },
+        { rank:2, nama:'Nasi Pecel Rawon Pucang Moro Seneng', harga:18000, rating:4.5, ulasan:5799,  kecamatan:'Gubeng' },
+        { rank:3, nama:'Rawon Kalkulator',                     harga:15000, rating:4.4, ulasan:8890,  kecamatan:'Wonokromo' },
+        { rank:4, nama:'Rawon Setan – Embong Malang',          harga:30000, rating:4.2, ulasan:9927,  kecamatan:'Genteng' },
+        { rank:5, nama:'Rawon Mas Popon',                      harga:20000, rating:4.7, ulasan:39,    kecamatan:'Tambaksari' },
+      ]
+    },
+    'lontong balap': {
+      label: 'Lontong Balap', emoji: '🍜',
+      data: [
+        { rank:1, nama:'Lontong Balap Cak No',                         harga:12000, rating:4.7, ulasan:185,  kecamatan:'Sawahan' },
+        { rank:2, nama:'Lontong Balap & Lontong Kupang Pak H. Woko',   harga:15000, rating:4.5, ulasan:533,  kecamatan:'Tambaksari' },
+        { rank:3, nama:'Lontong Balap Rajawali',                        harga:15000, rating:4.4, ulasan:1330, kecamatan:'Krembangan' },
+        { rank:4, nama:'Lontong Balap Pak Gendut (PKL Kranggan)',       harga:12000, rating:4.2, ulasan:2942, kecamatan:'Bubutan' },
+        { rank:5, nama:'Lontong Balap Asli Pak Gendut',                 harga:15000, rating:4.1, ulasan:3070, kecamatan:'Genteng' },
+      ]
+    },
+    'rujak cingur': {
+      label: 'Rujak Cingur', emoji: '🥗',
+      data: [
+        { rank:1, nama:'Rujak Cingur Joko Dolog',                       harga:20000, rating:4.6, ulasan:277,  kecamatan:'Genteng' },
+        { rank:2, nama:'Warung Cak No (Rujak Cingur TVRI)',              harga:18000, rating:4.6, ulasan:1516, kecamatan:'Dukuhpakis' },
+        { rank:3, nama:'Rujak Cingur & Sop Buntut Genteng Durasim',     harga:22000, rating:4.5, ulasan:1640, kecamatan:'Genteng' },
+        { rank:4, nama:'Rujak Cingur Mbah Niah',                         harga:18000, rating:4.9, ulasan:51,   kecamatan:'Semampir' },
+        { rank:5, nama:'Rujak Cingur Delta (Kayoon)',                    harga:20000, rating:4.3, ulasan:385,  kecamatan:'Genteng' },
+      ]
+    },
+    'sate klopo': {
+      label: 'Sate Klopo', emoji: '🍢',
+      data: [
+        { rank:1, nama:'Sate Kelopo Tiara',                              harga:28000, rating:4.6, ulasan:1080,  kecamatan:'Tambaksari' },
+        { rank:2, nama:'Sate Kelopo Ondomohen Bu Asih',                  harga:35000, rating:4.4, ulasan:10479, kecamatan:'Genteng' },
+        { rank:3, nama:"Sate Pak Mat Jami'i",                            harga:25000, rating:4.3, ulasan:273,   kecamatan:'Gubeng' },
+        { rank:4, nama:'Sate Klopo Kak Mad',                             harga:28000, rating:4.2, ulasan:546,   kecamatan:'Gubeng' },
+        { rank:5, nama:'Sate Klopo Kalasan Cak Pras',                    harga:22000, rating:4.9, ulasan:28,    kecamatan:'Tambaksari' },
+      ]
+    },
+    'soto ayam': {
+      label: 'Soto Ayam', emoji: '🍵',
+      data: [
+        { rank:1, nama:'Soto Ayam Lamongan Cak Har',                     harga:22000, rating:4.5, ulasan:23602, kecamatan:'Sukolilo' },
+        { rank:2, nama:'Soto Ayam "Cak To" Undaan Wetan',                harga:18000, rating:4.7, ulasan:5794,  kecamatan:'Genteng' },
+        { rank:3, nama:'Soto Ayam Lamongan Cak Kan',                     harga:18000, rating:4.4, ulasan:3203,  kecamatan:'Tenggilis Mejoyo' },
+        { rank:4, nama:'Soto Ayam Lamongan Cak Tono',                    harga:20000, rating:4.4, ulasan:797,   kecamatan:'Gubeng' },
+        { rank:5, nama:'Soto Ayam Lamongan Cak Yadi',                    harga:15000, rating:4.7, ulasan:100,   kecamatan:'Gubeng' },
+      ]
+    },
+  };
+
+  // ── Build place list ───────────────────────────────────────────────────────
+  let allPlaces = [];
+  Object.entries(RANKING_DATA).forEach(([tipe, cat]) => {
+    cat.data.forEach(p => allPlaces.push({ ...p, tipe, label: cat.label, emoji: cat.emoji }));
+  });
+
+  let activeCat    = 'all';
+  let selectedPlace = null;
+  let selectedRating = 0;
+
+  function starStr(n, total = 5) {
+    return '★'.repeat(Math.round(n)) + '☆'.repeat(total - Math.round(n));
+  }
+
+  function renderPlaces() {
+    const grid = document.getElementById('placeGrid');
+    const filtered = activeCat === 'all' ? allPlaces : allPlaces.filter(p => p.tipe === activeCat);
+    grid.innerHTML = filtered.map(p => `
+      <div class="place-card ${selectedPlace && selectedPlace.nama === p.nama ? 'selected' : ''}"
+           data-nama="${p.nama.replace(/"/g,'&quot;')}" data-tipe="${p.tipe}"
+           onclick="selectPlace(this, '${p.nama.replace(/'/g,"\\'").replace(/"/g,'&quot;')}', '${p.tipe}')">
+        <div class="place-emoji">${p.emoji}</div>
+        <div class="place-nama">${p.nama}</div>
+        <div class="place-sub">${p.kecamatan} · ${p.label}</div>
+        <div class="place-stars">${starStr(p.rating)} ${p.rating}</div>
+      </div>
+    `).join('');
+  }
+
+  function selectPlace(el, nama, tipe) {
+    document.querySelectorAll('.place-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    const place = allPlaces.find(p => p.nama === nama);
+    selectedPlace = place;
+    selectedRating = 0;
+    loadReviews(nama, tipe, place);
+    setTimeout(() => document.getElementById('reviewSection').scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
+
+  async function loadReviews(nama, tipe, place) {
+    const section = document.getElementById('reviewSection');
+    section.style.display = 'block';
+
+    // header
+    document.getElementById('reviewHeader').innerHTML = `
+      <div class="review-header-emoji">${place.emoji}</div>
+      <div class="review-header-info">
+        <div class="review-header-nama">${place.nama}</div>
+        <div class="review-header-sub">${place.kecamatan} · ${place.label} · Harga mulai Rp ${place.harga.toLocaleString('id-ID')}</div>
+      </div>
+      <div class="review-avg" id="reviewAvg">
+        <div class="review-avg-num">–</div>
+        <div class="review-avg-stars">☆☆☆☆☆</div>
+        <div class="review-avg-count">0 ulasan</div>
+      </div>
+    `;
+
+    // write box
+    renderWriteBox();
+    resetAlert();
+
+    // fetch reviews
+    try {
+      const res  = await fetch(`/api/ulasan?target_nama=${encodeURIComponent(nama)}`);
+      const list = await res.json();
+      renderReviewList(list);
+      updateAvg(list);
+    } catch {
+      document.getElementById('reviewList').innerHTML = '<p class="empty-ulasan">Gagal memuat ulasan.</p>';
+    }
+  }
+
+  function updateAvg(list) {
+    const avgEl = document.getElementById('reviewAvg');
+    if (!avgEl) return;
+    if (list.length === 0) {
+      avgEl.innerHTML = `<div class="review-avg-num">–</div><div class="review-avg-stars">☆☆☆☆☆</div><div class="review-avg-count">Belum ada ulasan</div>`;
+      return;
+    }
+    const avg = list.reduce((s, r) => s + r.rating, 0) / list.length;
+    avgEl.innerHTML = `
+      <div class="review-avg-num">${avg.toFixed(1)}</div>
+      <div class="review-avg-stars">${starStr(avg)}</div>
+      <div class="review-avg-count">${list.length} ulasan</div>
+    `;
+  }
+
+  function renderWriteBox() {
+    const inner = document.getElementById('writeInner');
+    if (!isLoggedIn) {
+      inner.innerHTML = `<p class="login-prompt">Silakan <a href="login.html?redirect=ulasan.html">masuk</a> untuk menulis ulasan.</p>`;
+      return;
+    }
+    selectedRating = 0;
+    inner.innerHTML = `
+      <div class="star-picker" id="starPicker">
+        ${[1,2,3,4,5].map(i => `<button type="button" data-val="${i}" onclick="setRating(${i})">★</button>`).join('')}
+      </div>
+      <textarea id="komentarInput" placeholder="Ceritakan pengalamanmu di sini…" rows="3"></textarea>
+      <button class="btn-submit-ulasan" onclick="submitUlasan()">Kirim Ulasan</button>
+    `;
+  }
+
+  function setRating(val) {
+    selectedRating = val;
+    document.querySelectorAll('#starPicker button').forEach(btn => {
+      btn.classList.toggle('lit', Number(btn.dataset.val) <= val);
+    });
+  }
+
+  async function submitUlasan() {
+    resetAlert();
+    if (!selectedPlace) return;
+    if (selectedRating === 0) { showErr('Pilih bintang dulu.'); return; }
+    const komentar = (document.getElementById('komentarInput').value || '').trim();
+
+    try {
+      const res  = await fetch('/api/ulasan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customer_id:   customerId,
+          customer_nama: customerNama,
+          target_nama:   selectedPlace.nama,
+          target_tipe:   selectedPlace.tipe,
+          rating:        selectedRating,
+          komentar
+        })
+      });
+      const data = await res.json();
+      if (!data.sukses) { showErr(data.pesan || 'Gagal mengirim ulasan.'); return; }
+      showOk('Ulasan berhasil dikirim!');
+      document.getElementById('writeInner').innerHTML = `<p class="login-prompt" style="color:var(--muted);">Terima kasih atas ulasanmu ✓</p>`;
+      // reload reviews
+      const res2 = await fetch(`/api/ulasan?target_nama=${encodeURIComponent(selectedPlace.nama)}`);
+      const list  = await res2.json();
+      renderReviewList(list);
+      updateAvg(list);
+    } catch {
+      showErr('Gagal terhubung ke server.');
+    }
+  }
+
+  function renderReviewList(list) {
+    const el = document.getElementById('reviewList');
+    if (list.length === 0) {
+      el.innerHTML = '<p class="empty-ulasan">Belum ada ulasan untuk tempat ini. Jadilah yang pertama!</p>';
+      return;
+    }
+    el.innerHTML = list.map(r => `
+      <div class="review-card">
+        <div class="review-card-top">
+          <div class="reviewer-avatar">${(r.customer_nama || '?')[0].toUpperCase()}</div>
+          <div>
+            <div class="reviewer-nama">${r.customer_nama}</div>
+            <div class="reviewer-tanggal">${r.tanggal}</div>
+          </div>
+          <div class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+        </div>
+        ${r.komentar ? `<div class="review-komentar">${r.komentar}</div>` : ''}
+      </div>
+    `).join('');
+  }
+
+  function showErr(msg) {
+    const el = document.getElementById('alertErr');
+    el.textContent = msg; el.style.display = 'block';
+  }
+  function showOk(msg) {
+    const el = document.getElementById('alertOk');
+    el.textContent = msg; el.style.display = 'block';
+  }
+  function resetAlert() {
+    document.getElementById('alertErr').style.display = 'none';
+    document.getElementById('alertOk').style.display  = 'none';
+  }
+
+  // ── Category filter ────────────────────────────────────────────────────────
+  document.querySelectorAll('#catBar button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#catBar button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      selectedPlace = null;
+      document.getElementById('reviewSection').style.display = 'none';
+      renderPlaces();
+    });
+  });
+
+  // ── Init ──────────────────────────────────────────────────────────────────
+  renderPlaces();
+
+  // Auto-buka tempat dari URL param ?nama=
+  const paramNama = new URLSearchParams(location.search).get('nama');
+  if (paramNama) {
+    const place = allPlaces.find(p => p.nama === paramNama);
+    if (place) {
+      // Aktifkan kategori yang sesuai
+      activeCat = place.tipe;
+      document.querySelectorAll('#catBar button').forEach(b => {
+        b.classList.toggle('active', b.dataset.cat === place.tipe);
+      });
+      renderPlaces();
+      // Tandai kartu yang dipilih
+      const card = Array.from(document.querySelectorAll('.place-card'))
+        .find(c => c.dataset.nama === place.nama);
+      if (card) {
+        card.classList.add('selected');
+        selectedPlace = place;
+        loadReviews(place.nama, place.tipe, place);
+        setTimeout(() => document.getElementById('reviewSection').scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
+      }
+    }
+  }
+</script>
+  <script>(function(){if(localStorage.getItem("luwiko_theme")==="dark")document.documentElement.classList.add("dark")})()</script>
+</body>
+</html>
